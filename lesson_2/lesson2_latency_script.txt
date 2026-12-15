@@ -1,0 +1,18 @@
+LESSON 2 · MEASURE LATENCY AND SKEW - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Lesson two: how long does the clock take to reach each sink?
+[0:04.43]  Watch, then drag to try it.
+[0:08.60]  Here is our chip: a grid twelve wide and eight tall. The star is the clock source.
+[0:14.90]  Six sinks, A to F, need the clock. Each wire step costs one unit of delay.
+[0:24.60]  Wires run along the grid, so we measure with Manhattan distance: across plus up.
+[0:32.20]  From the clock to A: three across plus one and a half up equals four point five. The straight line is a trap.
+[0:39.90]  Your turn: what is the latency of B?
+[0:46.60]  Do it for every sink: A is 4.5, B is 5, C is 6, D is 3, E is 2, F is 1.
+[0:53.40]  The longer the path, the later the clock arrives.
+[0:58.90]  Find the latest and the earliest sink.
+[1:04.60]  Skew is the gap between the latest and the earliest arrival: max minus min.
+[1:11.80]  Six minus one equals five. We want this close to zero.
+[1:17.40]  Now experiment: move the sinks and get the skew down to three.
+[1:22.60]  Great! You can now compute latency, find max and min, and read the skew.
+[1:29.90]  Next: sharing wires with a hub to balance the tree.

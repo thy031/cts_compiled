@@ -1,0 +1,18 @@
+LESSON 4 · THE H-TREE - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Lesson four: the H-tree.
+[0:04.50]  Watch, then drag to try it.
+[0:08.60]  Draw the first H. The clock sits at the centre, six, four. Go three left and three right.
+[0:16.00]  From each fork go two up and two down. That gives four leaves, each five units from the clock.
+[0:23.00]  Your turn: how long is the path to leaf D?
+[0:30.60]  Repeat inside each quadrant. Each new level adds one and a half plus one, so two and a half.
+[0:37.40]  Sixteen sinks all sit seven and a half from the clock. The backbone is width plus height over two, times one minus two to the minus m.
+[0:45.40]  Your turn: what is the backbone length at depth three?
+[0:52.60]  Now attach real sinks. Each goes to the leaf of its own quadrant: a horizontal leg, then a vertical leg.
+[1:00.00]  The legs are three, two, three, two, three and four. Add the backbone, five: arrivals eight, seven, eight, seven, eight, nine.
+[1:07.66]  Skew is two. Sink F sits on the line x equals six. Which leaf does it attach to?
+[1:14.60]  Why bother? Direct wires to sixteen sinks arrive between two and a half and seven and a half: skew five.
+[1:22.00]  The H-tree makes all sixteen arrive at seven and a half. Skew zero, but some sinks arrive later.
+[1:32.60]  Remember: a shared backbone, equal legs, then a short attachment to each sink.
+[1:40.00]  Next: how to group sinks with means and medians.

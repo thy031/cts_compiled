@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDA CTS Course · Table of Contents (Lessons 2–7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="toc.html">
+        <span class="badge-star">★</span>
+        <span data-i18n="brand">EDA CTS Capstone · Lessons 2–7</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="toc.html" class="active-nav" data-i18n="navToc">📚 Full GitHub Repo (toc.html)</a>
+        <a href="lesson02.html">L2</a>
+        <a href="lesson03.html">L3</a>
+        <a href="lesson04.html">L4</a>
+        <a href="lesson05.html">L5</a>
+        <a href="lesson06.html">L6</a>
+        <a href="lesson07.html">L7</a>
+        <a href="index.html" class="btn btn-sm" data-i18n="navAllInOne">🧩 Single-Page View</a>
+      </nav>
+      <div class="lang-switch" role="tablist" aria-label="Language Switch">
+        <button type="button" data-ui-lang="en" aria-selected="true">EN</button>
+        <button type="button" data-ui-lang="zh" aria-selected="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow" data-i18n="tocEyebrow">Course Directory · Modular Multi-Page Layout</span>
+      <h1><span data-i18n="tocTitle1">Clock Tree Synthesis </span><span class="grad-text" data-i18n="tocTitleGrad">Table of Contents (Lessons 2–7)</span></h1>
+      <p class="lead" data-i18n-html="tocLead">
+        Click any lesson title below to open its dedicated standalone page (<code>lesson02.html</code> – <code>lesson07.html</code>) complete with its own interactive drag lab, Lesson 4 style Python runner, video checkpoint, and full GitHub repo directory (<code>toc.html</code>).
+      </p>
+      <div class="formula-strip">
+        <span class="formula-chip">6 Standalone Lesson Pages</span>
+        <span class="formula-chip">EN / 中文 Bilingual Switch</span>
+        <span class="formula-chip">Interactive 12×8 Grid + Python Runner per Lesson</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow" data-i18n="repoEyebrow">Course Modules & Direct Links</span>
+      <h2 style="margin:0.15rem 0 0.85rem" data-i18n="repoHeading">Select a Lesson Page (Lessons 2–7)</h2>
+      <div class="repo-grid" id="toc-grid">
+        <article class="repo-card">
+          <h3><a href="lesson02.html">Lesson 2 · Placement Sinks & Manhattan Latency</a></h3>
+          <p>Extract sink coordinates (A–F) and measure direct Manhattan distance from CLK (6, 4).</p>
+          <a class="btn btn-primary btn-sm" href="lesson02.html">Open lesson02.html →</a>
+        </article>
+        <article class="repo-card">
+          <h3><a href="lesson03.html">Lesson 3 · Steiner Hub & Skew Equalization</a></h3>
+          <p>Slide the shared Steiner hub from (3, 4) to (3, 3) to equalize branches A and C at 8.0.</p>
+          <a class="btn btn-primary btn-sm" href="lesson03.html">Open lesson03.html →</a>
+        </article>
+        <article class="repo-card">
+          <h3><a href="lesson04.html">Lesson 4 · Recursive H-Tree Topology</a></h3>
+          <p>Build symmetric H-tree backbones and compute quadrant attachment tails.</p>
+          <a class="btn btn-primary btn-sm" href="lesson04.html">Open lesson04.html →</a>
+        </article>
+        <article class="repo-card">
+          <h3><a href="lesson05.html">Lesson 5 · Method of Means & Medians (MMM)</a></h3>
+          <p>Recursively split sinks at the median rank and place roots at the center of mass.</p>
+          <a class="btn btn-primary btn-sm" href="lesson05.html">Open lesson05.html →</a>
+        </article>
+        <article class="repo-card">
+          <h3><a href="lesson06.html">Lesson 6 · Zero-Skew Pairwise Merge</a></h3>
+          <p>Compute exact tapping point s = (L + d_B − d_A) / 2 to merge subtrees with zero skew.</p>
+          <a class="btn btn-primary btn-sm" href="lesson06.html">Open lesson06.html →</a>
+        </article>
+        <article class="repo-card">
+          <h3><a href="lesson07.html">Lesson 7 · Clock Network Branch-Point Extraction</a></h3>
+          <p>Deduplicate graph edges and identify internal Steiner branch points with deg(v) ≥ 3.</p>
+          <a class="btn btn-primary btn-sm" href="lesson07.html">Open lesson07.html →</a>
+        </article>
+        <article class="repo-card">
+          <h3><a href="toc.html">Full GitHub Repo · Course Directory (toc.html)</a></h3>
+          <p>Browse all course modules, standalone lesson HTML pages, and repository resources.</p>
+          <a class="btn btn-ghost btn-sm" href="toc.html">Open toc.html →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

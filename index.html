@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDA CTS Capstone · Lessons 2–7 Interactive Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E9F7FF;
+      --card: #FFFFFF;
+      --ink: #1F2A5A;
+      --soft: #5C6B9C;
+      --line: #DCE7FF;
+      --pink: #FF5C93;
+      --blue: #3D7BFF;
+      --green: #2BBF7E;
+      --amber: #FFB300;
+      --purple: #9B5DFF;
+      --shadow: 0 12px 30px rgba(31, 42, 90, 0.10);
+      --r: 22px;
+      --sidebar-w: 295px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #CBEBFF 0%, #EEF9FF 45%, #FFF7DC 100%);
+      min-height: 100vh;
+      display: flex;
+    }
+    h1, h2, h3, h4 { font-family: 'Fredoka', system-ui, sans-serif; letter-spacing: -0.01em; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+
+    /* Left Sticky Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-right: 3px solid var(--line);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      padding: 1.15rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      z-index: 40;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .badge-star {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--amber));
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: flex;
+      background: #EEF3FF;
+      padding: 3px;
+      border-radius: 999px;
+      width: 100%;
+    }
+    .lang-switch button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--soft);
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    .lang-switch button[aria-selected="true"] {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(31, 42, 90, 0.12);
+    }
+
+    .side-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+      margin-top: 0.25rem;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .side-link {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 0.55rem 0.75rem;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .side-link:hover {
+      background: #F2F7FF;
+      border-color: var(--line);
+    }
+    .side-link.active {
+      background: #EEF4FF;
+      border-color: var(--blue);
+      box-shadow: 0 4px 12px rgba(61, 123, 255, 0.12);
+    }
+    .side-link-top {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--blue);
+    }
+    .side-link-sub {
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--soft);
+    }
+    .side-sublinks {
+      padding-left: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      border-left: 2px solid var(--line);
+      margin-left: 0.5rem;
+    }
+    .side-sublinks a {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--soft);
+      padding: 0.2rem 0.45rem;
+      border-radius: 8px;
+    }
+    .side-sublinks a:hover {
+      color: var(--ink);
+      background: #F4F8FF;
+    }
+
+    /* Main Content Container */
+    .content-wrap {
+      flex: 1;
+      min-width: 0;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 5rem;
+    }
+
+    /* Hero & Cards */
+    .hero, .card {
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 26px;
+      padding: 1.65rem 1.85rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #FFE5EF;
+      color: var(--pink);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+    .eyebrow.blue { background: #E3EEFF; color: var(--blue); }
+    .eyebrow.green { background: #DCF9EC; color: #136B44; }
+    .eyebrow.amber { background: #FFF2C6; color: #854D0E; }
+
+    .hero h1 { margin: 0.2rem 0 0.6rem; font-size: clamp(1.85rem, 3.6vw, 2.65rem); }
+    .grad-text {
+      background: linear-gradient(90deg, var(--pink), #FF8E3C, var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { color: var(--soft); font-size: 1rem; line-height: 1.62; max-width: 78ch; }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.15rem;
+    }
+    .pillar-box {
+      border-radius: 18px;
+      padding: 0.95rem 1.05rem;
+      border: 2px solid var(--line);
+      background: #F8FBFF;
+    }
+    .pillar-box.y { background: #FFF7DC; border-color: #FDE68A; }
+    .pillar-box.p { background: #FFEAF2; border-color: #FBCFE8; }
+    .pillar-box.g { background: #E3FCEF; border-color: #A7F3D0; }
+    .pillar-box.b { background: #E6F0FF; border-color: #BFDBFE; }
+    .pillar-title { font-weight: 800; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--ink); }
+    .pillar-desc { font-size: 0.83rem; color: var(--soft); line-height: 1.45; }
+
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .formula-chip {
+      background: #F4F8FF;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 0.42rem 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Compiled Overview Video Stage */
+    .compiled-vid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .compiled-vid-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      background: #0F172A;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+    .compiled-vid-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 540px;
+      background: #000;
+    }
+    .compiled-vid-bar {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: #F4F8FF;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    /* Lesson Header Divider & Clickable Lesson Title Link */
+    .lesson-header-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F2F7FF 100%);
+      border: 3px solid var(--blue);
+      border-radius: 24px;
+      padding: 1.35rem 1.75rem;
+      margin: 2.25rem 0 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .lesson-header-banner h2 {
+      margin: 0.25rem 0 0.4rem;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    }
+    .lesson-title-link {
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 0.15s ease;
+    }
+    .lesson-title-link:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+    .lesson-file-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #E3EEFF;
+      color: var(--blue);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.55rem 1.08rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-pink { background: var(--pink); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-ghost { background: #EEF4FF; color: var(--ink); }
+    .btn-sm { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
+
+    /* Full-Width Walkthrough Box */
+    .video-box {
+      border-radius: 18px;
+      border: 2.5px solid var(--line);
+      background: #0F172A;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .video-screen {
+      padding: 1.2rem 1.35rem;
+      color: #fff;
+      background: radial-gradient(circle at top right, #1E3A8A, #0F172A 70%);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .video-controls {
+      background: #1E293B;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive 12x8 Lab */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .metric-box {
+      background: #F7FAFF;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 0.65rem 0.9rem;
+    }
+    .metric-lbl { font-size: 0.74rem; font-weight: 700; color: var(--soft); text-transform: uppercase; }
+    .metric-val { font-size: 1.38rem; font-weight: 800; margin-top: 0.1rem; font-family: 'JetBrains Mono', monospace; }
+    .ok-txt { color: var(--green); }
+    .warn-txt { color: #C27800; }
+    .bad-txt { color: var(--pink); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .lab-split {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .lab-split { grid-template-columns: 1fr; } }
+
+    .cts-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      background: #FFFDF7;
+      display: block;
+      touch-action: none;
+      user-select: none;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--soft);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+    .inspector-box {
+      background: #F9FBFF;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 0.95rem 1.05rem;
+    }
+    .inspector-box h3 { margin: 0 0 0.4rem; font-size: 1.08rem; }
+    .sink-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.45rem;
+    }
+    .sink-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.24rem 0.58rem;
+      border-radius: 10px;
+      background: #EEF4FF;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .sink-tag.max { background: #FFE1EC; color: #9E1B4B; }
+    .sink-tag.min { background: #D7F7E8; color: #136B44; }
+
+    /* Live Synchronized Captions Panel Below Lab */
+    .live-captions-panel {
+      margin-top: 1.05rem;
+      border-radius: 18px;
+      background: #121938;
+      color: #FFFFFF;
+      padding: 0.95rem 1.15rem;
+      border: 2.5px solid #2A3975;
+    }
+    .cap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .cap-badge {
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .cap-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+    .cap-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #F8FAFC;
+      margin: 0.25rem 0 0.65rem;
+    }
+    .cap-cues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .cap-cue-btn {
+      border: 1.5px solid #334155;
+      background: #1E293B;
+      color: #CBD5E1;
+      border-radius: 999px;
+      padding: 0.24rem 0.65rem;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cap-cue-btn.active {
+      background: var(--blue);
+      border-color: #93C5FD;
+      color: #fff;
+    }
+
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: 0;
+        border-bottom: 3px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Left Navigation Sidebar -->
+  <aside class="sidebar" aria-label="Course Lessons Navigation">
+    <a class="brand" href="toc.html">
+      <span class="badge-star">★</span>
+      <span data-i18n="brand">EDA CTS Suite · L2–L7</span>
+    </a>
+
+    <div class="lang-switch" role="tablist" aria-label="Language Switch">
+      <button type="button" role="tab" data-ui-lang="en" aria-selected="true">English</button>
+      <button type="button" role="tab" data-ui-lang="zh" aria-selected="false">中文</button>
+    </div>
+
+    <a class="btn btn-primary btn-sm" href="toc.html" style="justify-content:center;width:100%" data-i18n="btnFullRepo">📚 Full GitHub Repo → toc.html</a>
+
+    <div class="side-label" data-i18n="sideCourseOverview">Course Overview</div>
+    <nav class="side-nav">
+      <a class="side-link active" href="#course-intro" data-nav-target="course-intro">
+        <span class="side-link-top" data-i18n="sideIntroTop">Introduction · Why CTS?</span>
+        <span class="side-link-sub" data-i18n="sideIntroSub">Clock Timing, Setup & Hold</span>
+      </a>
+      <a class="side-link" href="#compiled-overview-video" data-nav-target="compiled-overview-video">
+        <span class="side-link-top" data-i18n="sideVidTop">Compiled Overview Video</span>
+        <span class="side-link-sub" data-i18n="sideVidSub">CTS Course Synthesis (L2–L7)</span>
+      </a>
+
+      <div class="side-label" data-i18n="sideLessonsLabel">Course Lessons (2–7)</div>
+
+      <a class="side-link" href="#lesson-2" data-nav-target="lesson-2">
+        <span class="side-link-top" data-i18n="l2NavTop">Lesson 2</span>
+        <span class="side-link-sub" data-i18n="l2NavSub">Placement Sinks & Latency</span>
+      </a>
+      <div class="side-sublinks">
+        <a href="#lesson-2-media" data-i18n="subMedia">Interactive Walkthrough</a>
+        <a href="#lesson-2-lab" data-i18n="subLab">Interactive Grid Lab</a>
+      </div>
+
+      <a class="side-link" href="#lesson-3" data-nav-target="lesson-3">
+        <span class="side-link-top" data-i18n="l3NavTop">Lesson 3</span>
+        <span class="side-link-sub" data-i18n="l3NavSub">Steiner Hub & Skew (A=C)</span>
+      </a>
+      <a class="side-link" href="#lesson-4" data-nav-target="lesson-4">
+        <span class="side-link-top" data-i18n="l4NavTop">Lesson 4</span>
+        <span class="side-link-sub" data-i18n="l4NavSub">Recursive H-Tree Path</span>
+      </a>
+      <a class="side-link" href="#lesson-5" data-nav-target="lesson-5">
+        <span class="side-link-top" data-i18n="l5NavTop">Lesson 5</span>
+        <span class="side-link-sub" data-i18n="l5NavSub">Method of Means & Medians</span>
+      </a>
+      <a class="side-link" href="#lesson-6" data-nav-target="lesson-6">
+        <span class="side-link-top" data-i18n="l6NavTop">Lesson 6</span>
+        <span class="side-link-sub" data-i18n="l6NavSub">Zero-Skew Pairwise Merge</span>
+      </a>
+      <a class="side-link" href="#lesson-7" data-nav-target="lesson-7">
+        <span class="side-link-top" data-i18n="l7NavTop">Lesson 7</span>
+        <span class="side-link-sub" data-i18n="l7NavSub">Branch-Point Extraction</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content-wrap">
+    <!-- Top Course Introduction Section -->
+    <section class="hero" id="course-intro">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+        <span class="eyebrow" style="margin-bottom:0" data-i18n="introEyebrow">EDA Physical Design · Clock Tree Synthesis (CTS)</span>
+        <a class="btn btn-ghost btn-sm" href="toc.html" data-i18n="btnFullRepo">📚 Full GitHub Repo → toc.html</a>
+      </div>
+      <h1 style="margin-top:0.55rem"><span data-i18n="introTitle1">Why </span><span class="grad-text" data-i18n="introTitleGrad">Clock Tree Synthesis</span><span data-i18n="introTitle2"> Matters</span></h1>
+      <p class="lead" data-i18n-html="introLead">
+        In modern synchronous digital chips, millions of flip-flops rely on a single periodic clock edge to capture and launch data in lockstep. Sitting directly between <strong>Cell Placement</strong> and <strong>Signal Routing</strong>, <strong>Clock Tree Synthesis (CTS)</strong> constructs a balanced distribution network from the clock root <code>CLK (6, 4)</code> to every sequential sink so the clock signal arrives simultaneously across the silicon die.
+      </p>
+
+      <div class="pillar-grid">
+        <div class="pillar-box y">
+          <div class="pillar-title" data-i18n="p1Title">1. Synchronous Heartbeat</div>
+          <div class="pillar-desc" data-i18n="p1Desc">Delivers the clock edge from a single root source to thousands of register clock pins across the chip.</div>
+        </div>
+        <div class="pillar-box p">
+          <div class="pillar-title" data-i18n="p2Title">2. Setup & Hold Timing Safety</div>
+          <div class="pillar-desc" data-i18n="p2Desc">Excessive clock skew causes setup violations (missed cycle deadlines) or catastrophic hold violations (data race-through).</div>
+        </div>
+        <div class="pillar-box g">
+          <div class="pillar-title" data-i18n="p3Title">3. Zero-Skew Tree Topologies</div>
+          <div class="pillar-desc" data-i18n="p3Desc">Uses Steiner hubs, recursive H-trees, MMM bipartitioning, and zero-skew merging to equalize arrival times.</div>
+        </div>
+        <div class="pillar-box b">
+          <div class="pillar-title" data-i18n="p4Title">4. Wirelength & Buffer Discipline</div>
+          <div class="pillar-desc" data-i18n="p4Desc">Balances insertion delay and branch degree without wasting metal routing tracks or excessive dynamic power.</div>
+        </div>
+      </div>
+
+      <div class="formula-strip">
+        <span class="formula-chip">L2–L3: skew = max(t_i) − min(t_i)</span>
+        <span class="formula-chip">L4: L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ)</span>
+        <span class="formula-chip">L5: Cut = median(axis), Root = mean(S)</span>
+        <span class="formula-chip">L6: s = (L + d_B − d_A) / 2</span>
+        <span class="formula-chip">L7: Branch ⇔ deg(v) ≥ 3</span>
+      </div>
+    </section>
+
+    <!-- Compiled Overview Video Section -->
+    <section class="card" id="compiled-overview-video">
+      <div class="compiled-vid-head">
+        <div>
+          <span class="eyebrow blue" style="margin-bottom:0.35rem" data-i18n="ovVidEyebrow">Master Course Video · lesson/cts_overview_narrated.mp4</span>
+          <h2 style="margin:0.15rem 0 0" data-i18n="ovVidTitle">Compiled CTS Overview Video (Lessons 2–7 Synthesis)</h2>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-amber btn-sm" id="btn-ov-play" data-i18n="ovVidPlay">▶ Play / Pause</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-ov-fs" data-i18n="ovVidFs">⛶ Fullscreen</button>
+        </div>
+      </div>
+      <p class="lead" style="margin:0 0 0.9rem" data-i18n="ovVidDesc">
+        Watch the narrated synthesis video connecting all six CTS stages—from initial sink placement and Steiner hub balancing to recursive H-trees, MMM partitioning, zero-skew merging, and branch-point extraction.
+      </p>
+
+      <div class="compiled-vid-wrap" id="ov-vid-stage">
+        <video id="compiled-overview-player" controls playsinline preload="metadata" src="lesson/cts_overview_narrated.mp4">
+          <track id="ov-track-en" kind="subtitles" srclang="en" label="English" src="lesson/cts_overview.en.vtt" default />
+          <track id="ov-track-zh" kind="subtitles" srclang="zh" label="中文" src="lesson/cts_overview.zh.vtt" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <div class="compiled-vid-bar">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+          <span style="font-size:0.78rem;font-weight:800;color:var(--soft);text-transform:uppercase" data-i18n="ovJumpLbl">Video Checkpoints:</span>
+          <button type="button" class="btn btn-primary btn-sm" data-ov-seek="0">0:00 · Intro</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-ov-seek="20">0:20 · L2–L3 Skew</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-ov-seek="45">0:45 · L4–L5 Trees</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-ov-seek="70">1:10 · L6–L7 Merge & Graph</button>
+        </div>
+        <span id="ov-vid-status" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--soft)">0:00</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Lessons Container (Lessons 2 through 7) -->
+    <div id="lessons-container"></div>
+  </main>
+
+  <script>
+    let currentLang = "en";
+
+    const UI = {
+      en: {
+        docTitle: "EDA CTS Capstone · Lessons 2–7 Interactive Suite",
+        brand: "EDA CTS Suite · L2–L7",
+        btnFullRepo: "📚 Full GitHub Repo → toc.html",
+        openStandalone: "Open lesson page & quiz →",
+        sideCourseOverview: "Course Overview",
+        sideIntroTop: "Introduction · Why CTS?",
+        sideIntroSub: "Clock Timing, Setup & Hold",
+        sideVidTop: "Compiled Overview Video",
+        sideVidSub: "CTS Course Synthesis (L2–L7)",
+        sideLessonsLabel: "Course Lessons (2–7)",
+        subMedia: "Interactive Walkthrough",
+        subLab: "Interactive Grid Lab",
+        introEyebrow: "EDA Physical Design · Clock Tree Synthesis (CTS)",
+        introTitle1: "Why ",
+        introTitleGrad: "Clock Tree Synthesis",
+        introTitle2: " Matters",
+        introLead: "In modern synchronous digital chips, millions of flip-flops rely on a single periodic clock edge to capture and launch data in lockstep. Sitting directly between <strong>Cell Placement</strong> and <strong>Signal Routing</strong>, <strong>Clock Tree Synthesis (CTS)</strong> constructs a balanced distribution network from the clock root <code>CLK (6, 4)</code> to every sequential sink so the clock signal arrives simultaneously across the silicon die.",
+        p1Title: "1. Synchronous Heartbeat",
+        p1Desc: "Delivers the clock edge from a single root source to thousands of register clock pins across the chip.",
+        p2Title: "2. Setup & Hold Timing Safety",
+        p2Desc: "Excessive clock skew causes setup violations (missed cycle deadlines) or catastrophic hold violations (data race-through).",
+        p3Title: "3. Zero-Skew Tree Topologies",
+        p3Desc: "Uses Steiner hubs, recursive H-trees, MMM bipartitioning, and zero-skew merging to equalize arrival times.",
+        p4Title: "4. Wirelength & Buffer Discipline",
+        p4Desc: "Balances insertion delay and branch degree without wasting metal routing tracks or excessive dynamic power.",
+        ovVidEyebrow: "Master Course Video · lesson/cts_overview_narrated.mp4",
+        ovVidTitle: "Compiled CTS Overview Video (Lessons 2–7 Synthesis)",
+        ovVidDesc: "Watch the narrated synthesis video connecting all six CTS stages—from initial sink placement and Steiner hub balancing to recursive H-trees, MMM partitioning, zero-skew merging, and branch-point extraction.",
+        ovVidPlay: "▶ Play / Pause",
+        ovVidFs: "⛶ Fullscreen",
+        ovJumpLbl: "Video Checkpoints:",
+        vidWalkLabel: "Interactive Lesson Walkthrough",
+        vidPlayBtn: "▶ Play Walkthrough",
+        vidPauseBtn: "⏸ Pause",
+        vidRestartBtn: "↺ Restart",
+        labEyebrow: "Interactive 12×8 Manhattan Routing Lab",
+        labHint: "Drag the yellow Steiner hub / merge tap or any blue sink (A–F) directly on the 12×8 grid.",
+        lblMax: "Max Latency",
+        lblMin: "Min Latency",
+        lblSkew: "Global Skew",
+        lblSpec: "Lesson Metric",
+        btnHubUp: "Hub Y +0.5 ↑",
+        btnHubDown: "Hub Y −0.5 ↓",
+        btnHubLeft: "Hub X −0.5 ←",
+        btnHubRight: "Hub X +0.5 →",
+        btnResetGrid: "↺ Reset Grid",
+        legClk: "CLK Root (6,4)",
+        legHub: "Steiner Hub / Merge Tap",
+        legSink: "Register Sinks (A–F)",
+        legSel: "Selected / Branch Node",
+        inspHeading: "Live Node & Path Inspector",
+        sinkTagsHeading: "All Sinks (Click to Highlight)",
+        capHeader: "LIVE WALKTHROUGH CAPTIONS"
+      },
+      zh: {
+        docTitle: "EDA 时钟树综合 (CTS) · 第 2–7 课交互式实验套件",
+        brand: "EDA 时钟树套件 · 第 2–7 课",
+        btnFullRepo: "📚 完整 GitHub 仓库目录 → toc.html",
+        openStandalone: "打开独立课程与测验页 →",
+        sideCourseOverview: "课程总览",
+        sideIntroTop: "课程导论 · 为何需要 CTS？",
+        sideIntroSub: "时钟时序、建立与保持时间",
+        sideVidTop: "总览合成视频",
+        sideVidSub: "第 2–7 课知识串联总览",
+        sideLessonsLabel: "课程章节（第 2–7 课）",
+        subMedia: "交互式课程演练",
+        subLab: "12×8 交互拖拽实验",
+        introEyebrow: "EDA 物理设计 · 时钟树综合 (CTS)",
+        introTitle1: "为什么",
+        introTitleGrad: "时钟树综合 (CTS)",
+        introTitle2: "至关重要？",
+        introLead: "在现代同步数字芯片中，数百万个触发器依赖同一个周期性时钟边沿同步锁存和发送数据。<strong>时钟树综合（CTS）</strong>位于<strong>单元布局（Placement）</strong>与<strong>信号布线（Routing）</strong>之间，负责从时钟根节点 <code>CLK (6, 4)</code> 构建平衡的时钟分配网络，确保时钟边沿几乎同时到达芯片上的每一个寄存器接收端。",
+        p1Title: "1. 芯片的同步心跳",
+        p1Desc: "将时钟信号从单一时钟源可靠地分配至全芯片成千上万个寄存器时钟引脚。",
+        p2Title: "2. 建立与保持时序安全",
+        p2Desc: "过大的时钟偏斜（Skew）会导致建立时间违例（周期超时）或致命的保持时间违例（数据竞争穿透）。",
+        p3Title: "3. 零偏斜树拓扑结构",
+        p3Desc: "利用斯坦纳枢纽、递归 H 树、均值中位数法（MMM）和零偏斜合并来均衡各分支到达时间。",
+        p4Title: "4. 线长与缓冲器控制",
+        p4Desc: "在最小化偏斜的同时控制插入延迟与分支度数，避免浪费金属布线资源和动态功耗。",
+        ovVidEyebrow: "课程总览解说视频 · lesson/cts_overview_narrated.mp4",
+        ovVidTitle: "CTS 课程总览合成视频（第 2–7 课知识串联）",
+        ovVidDesc: "观看全流程解说视频，串联从寄存器布局与斯坦纳枢纽平衡，到递归 H 树、MMM 二分法、零偏斜成对合并以及分支点提取的完整物理设计流程。",
+        ovVidPlay: "▶ 播放 / 暂停",
+        ovVidFs: "⛶ 全屏播放",
+        ovJumpLbl: "视频时间检查点：",
+        vidWalkLabel: "交互式课程动画演练",
+        vidPlayBtn: "▶ 播放演练",
+        vidPauseBtn: "⏸ 暂停",
+        vidRestartBtn: "↺ 重新开始",
+        labEyebrow: "交互式 12×8 曼哈顿布线网格实验",
+        labHint: "直接在 12×8 网格上拖动黄色斯坦纳枢纽 / 合并抽头，或拖动任意蓝色寄存器接收端（A–F）。",
+        lblMax: "最大延迟",
+        lblMin: "最小延迟",
+        lblSkew: "全局时钟偏斜",
+        lblSpec: "本课核心指标",
+        btnHubUp: "枢纽 Y +0.5 ↑",
+        btnHubDown: "枢纽 Y −0.5 ↓",
+        btnHubLeft: "枢纽 X −0.5 ←",
+        btnHubRight: "枢纽 X +0.5 →",
+        btnResetGrid: "↺ 重置网格坐标",
+        legClk: "时钟源 CLK (6,4)",
+        legHub: "斯坦纳枢纽 / 合并点",
+        legSink: "寄存器接收端 (A–F)",
+        legSel: "当前选中 / 分支节点",
+        inspHeading: "实时节点与路径检查器",
+        sinkTagsHeading: "全部接收端（点击高亮路径）",
+        capHeader: "实时演练同步字幕"
+      }
+    };
+
+    const LESSONS = [
+      {
+        id: "lesson-2",
+        href: "lesson_2/lesson02.html",
+        mode: "l2",
+        num: 2,
+        en: {
+          navTop: "Lesson 2",
+          navSub: "Placement Sinks & Latency",
+          eyebrow: "Lesson 2 · Placement Database & Manhattan Distance",
+          title: "Lesson 2 · Placement Sinks, Direct Spokes & Skew Baseline",
+          desc: "Extract register sink coordinates (A–F) from the placement database and measure direct Manhattan distance |Δx| + |Δy| from CLK (6, 4).",
+          vidTitle: "Lesson 2 Walkthrough: Direct Manhattan Spokes",
+          vidSummary: "Observe how unbuffered direct routes from CLK (6,4) create a large arrival spread between nearby sink F (1.0) and distant sink C (6.0).",
+          cues: [
+            { t: "0:00", text: "Every flip-flop A–F sits at placed coordinates on our 12×8 chip grid.", action: "reset" },
+            { t: "0:18", text: "Wires route orthogonally: Manhattan distance = |x − 6| + |y − 4|.", action: "selectC" },
+            { t: "0:36", text: "Sink C at (1,5) takes 5 + 1 = 6.0 steps, while F at (6,3) takes only 1.0 step.", action: "selectF" },
+            { t: "0:54", text: "Global clock skew = max(6.0) − min(1.0) = 5.0 units without tree balancing.", action: "selectA" }
+          ]
+        },
+        zh: {
+          navTop: "第 2 课",
+          navSub: "布局接收端与曼哈顿延迟",
+          eyebrow: "第 2 课 · 布局数据库与曼哈顿距离模型",
+          title: "第 2 课 · 寄存器接收端提取、直连路径与偏斜基线",
+          desc: "从布局数据库中提取寄存器接收端坐标（A–F），并计算从时钟源 CLK (6, 4) 出发的曼哈顿延迟 |Δx| + |Δy|。",
+          vidTitle: "第 2 课演练：直连曼哈顿路径与偏斜测量",
+          vidSummary: "观察从 CLK (6,4) 直接连接到各接收端时，近端 F (1.0) 与远端 C (6.0) 之间产生的巨大到达时间差。",
+          cues: [
+            { t: "0:00", text: "六个触发器 A–F 分布在 12×8 芯片网格的已布局坐标上。", action: "reset" },
+            { t: "0:18", text: "芯片金属线正交走线：曼哈顿距离 = |x − 6| + |y − 4|。", action: "selectC" },
+            { t: "0:36", text: "接收端 C(1,5) 需要 5 + 1 = 6.0 步，而 F(6,3) 仅需 1.0 步。", action: "selectF" },
+            { t: "0:54", text: "未经平衡时，全局时钟偏斜 skew = max(6.0) − min(1.0) = 5.0 个单位。", action: "selectA" }
+          ]
+        }
+      },
+      {
+        id: "lesson-3",
+        href: "lesson_3/lesson03.html",
+        mode: "l3",
+        num: 3,
+        en: {
+          navTop: "Lesson 3",
+          navSub: "Steiner Hub & Skew (A=C)",
+          eyebrow: "Lesson 3 · Shared Steiner Hubs & Branch Equalization",
+          title: "Lesson 3 · Steiner Hub Routing & Equalizing Branches A and C",
+          desc: "Share a trunk wire from CLK (6, 4) to a draggable Steiner hub, then slide the hub downward from (3, 4) to (3, 3) so sinks A and C arrive simultaneously at 8.0.",
+          vidTitle: "Lesson 3 Walkthrough: Sliding the Steiner Hub to (3, 3)",
+          vidSummary: "See how moving a shared branch point by 1 vertical unit removes 1 step from branch A and adds 1 step to branch C, closing a 2-unit gap.",
+          cues: [
+            { t: "0:00", text: "With Hub at (3,4), CLK→Hub is 3. Sink A gets 3 + 5 = 8.0; Sink C gets 3 + 3 = 6.0.", action: "hub34" },
+            { t: "0:45", text: "Branch mismatch |Latency(A) − Latency(C)| = 2.0 units.", action: "selectA" },
+            { t: "1:41", text: "Slide the yellow HUB down 1 grid unit from (3,4) to (3,3).", action: "hub33" },
+            { t: "1:55", text: "Now CLK→Hub is 4, Hub→A is 4, and Hub→C is 4. Both A and C equal 8.0!", action: "selectC" }
+          ]
+        },
+        zh: {
+          navTop: "第 3 课",
+          navSub: "斯坦纳枢纽与分支平衡",
+          eyebrow: "第 3 课 · 共享斯坦纳枢纽与分支等长调节",
+          title: "第 3 课 · 斯坦纳枢纽布线与平衡接收端 A、C 延迟",
+          desc: "从 CLK (6, 4) 引出共享主干至可拖动的斯坦纳枢纽，将枢纽从 (3, 4) 向下滑至 (3, 3)，使接收端 A 和 C 同时在 8.0 到达。",
+          vidTitle: "第 3 课演练：滑动斯坦纳枢纽至 (3, 3) 消除偏斜",
+          vidSummary: "观察将共享分支点向下移动 1 格如何使 A 路径缩短 1 格、C 路径增加 1 格，从而消除 2 个单位的延迟差。",
+          cues: [
+            { t: "0:00", text: "枢纽位于 (3,4) 时，CLK→Hub 为 3；A 延迟为 3 + 5 = 8.0，C 延迟为 3 + 3 = 6.0。", action: "hub34" },
+            { t: "0:45", text: "此时 A 与 C 的分支延迟差 |Latency(A) − Latency(C)| = 2.0。", action: "selectA" },
+            { t: "1:41", text: "将黄色枢纽 HUB 从 (3,4) 向下拖动 1 格到 (3,3)。", action: "hub33" },
+            { t: "1:55", text: "现在 CLK→Hub 为 4，Hub→A 为 4，Hub→C 也为 4，A 与 C 均精确等于 8.0！", action: "selectC" }
+          ]
+        }
+      },
+      {
+        id: "lesson-4",
+        href: "lesson_4/lesson04.html",
+        mode: "l4",
+        num: 4,
+        en: {
+          navTop: "Lesson 4",
+          navSub: "Recursive H-Tree Path",
+          eyebrow: "Lesson 4 · Symmetric Recursive H-Tree Topology",
+          title: "Lesson 4 · Recursive H-Tree Backbone & Quadrant Attachments",
+          desc: "Construct a geometric H-tree on a W×H chip. Level 1 splits horizontally by W/4 and vertically by H/4 to reach four quadrant centers with identical backbone length.",
+          vidTitle: "Lesson 4 Walkthrough: Geometric Symmetry of the H-Tree",
+          vidSummary: "Explore how recursive halving produces backbone length L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ) and zero skew for regular sink arrays.",
+          cues: [
+            { t: "0:00", text: "On a 12×8 chip, root (6,4) walks ±3 horizontally and ±2 vertically to 4 quadrant leaves.", action: "h1" },
+            { t: "0:48", text: "Each level-1 leaf at (3,2), (9,2), (3,6), (9,6) has backbone length 3 + 2 = 5.0.", action: "h1" },
+            { t: "2:02", text: "Subdividing each 6×4 quadrant adds 1.5 + 1.0 = 2.5 units (total 7.5 for 16 leaves).", action: "h2" },
+            { t: "4:43", text: "Moving a sink off-leaf adds attachment tail length |Δx| + |Δy| to the equal backbone.", action: "selectD" }
+          ]
+        },
+        zh: {
+          navTop: "第 4 课",
+          navSub: "递归 H 树对称时钟路径",
+          eyebrow: "第 4 课 · 几何对称递归 H 树拓扑",
+          title: "第 4 课 · 递归 H 树主干与象限中心接入线",
+          desc: "在 W×H 芯片上构建几何对称的 H 树。第 1 层沿水平方向走 W/4、垂直方向走 H/4，以完全相等的主干长度到达四个象限中心。",
+          vidTitle: "第 4 课演练：递归 H 树的几何对称性",
+          vidSummary: "了解递归二分如何生成主干总长 L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ)，并在规则阵列上实现零时钟偏斜。",
+          cues: [
+            { t: "0:00", text: "在 12×8 芯片上，根节点 (6,4) 左右各走 3、上下各走 2，到达四个象限叶中心。", action: "h1" },
+            { t: "0:48", text: "四个一级叶节点 (3,2)、(9,2)、(3,6)、(9,6) 的主干长度均为 3 + 2 = 5.0。", action: "h1" },
+            { t: "2:02", text: "在每个 6×4 象限内继续递归细分会增加 1.5 + 1.0 = 2.5 步（16 叶总长 7.5）。", action: "h2" },
+            { t: "4:43", text: "若接收端偏离叶中心，则需在等长主干上额外累加接入尾段 |Δx| + |Δy|。", action: "selectD" }
+          ]
+        }
+      },
+      {
+        id: "lesson-5",
+        href: "lesson_5/lesson05.html",
+        mode: "l5",
+        num: 5,
+        en: {
+          navTop: "Lesson 5",
+          navSub: "Method of Means & Medians",
+          eyebrow: "Lesson 5 · Top-Down Geometric Bipartitioning (MMM)",
+          title: "Lesson 5 · Method of Means & Medians (MMM)",
+          desc: "Handle non-uniform sink distributions by sorting sinks along alternating axes, splitting at the median rank, and placing each subtree root at the center of mass (mean).",
+          vidTitle: "Lesson 5 Walkthrough: Median Cuts & Center-of-Mass Roots",
+          vidSummary: "Learn how median partitioning keeps the binary clock tree balanced in depth while mean coordinates minimize total wirelength.",
+          cues: [
+            { t: "0:00", text: "Sort all sinks by X coordinate and cut at the median rank into Left and Right subsets.", action: "mmm" },
+            { t: "1:01", text: "Compute the arithmetic mean (x̄, ȳ) of each subset to place its local branch root.", action: "mmm" },
+            { t: "1:36", text: "Alternate cutting direction from X to Y on the next recursion level.", action: "selectB" },
+            { t: "2:45", text: "Balanced rank splits keep binary tree depth shallow even for irregular sink clusters.", action: "selectE" }
+          ]
+        },
+        zh: {
+          navTop: "第 5 课",
+          navSub: "均值与中位数法 (MMM)",
+          eyebrow: "第 5 课 · 自顶向下几何二分法 (MMM)",
+          title: "第 5 课 · 均值与中位数法（Method of Means & Medians）",
+          desc: "针对非均匀分布的寄存器接收端，沿交替坐标轴按中位数秩划分集合，并将每棵子树的根节点放置在质心（算术平均坐标）处。",
+          vidTitle: "第 5 课演练：中位数切分与质心根节点定位",
+          vidSummary: "了解中位数划分如何保持二叉树深度平衡，同时利用坐标均值最小化时钟树总布线长度。",
+          cues: [
+            { t: "0:00", text: "按 X 坐标对所有接收端排序，并在中位数处切分为左右两个等规模子集。", action: "mmm" },
+            { t: "1:01", text: "分别计算每个子集的坐标算术平均值 (x̄, ȳ)，作为该子树的分支根节点。", action: "mmm" },
+            { t: "1:36", text: "在下一层递归中将切分方向从 X 轴切换为 Y 轴。", action: "selectB" },
+            { t: "2:45", text: "等规模二分使二叉树保持最浅深度，从而有效控制非均匀布局下的偏斜。", action: "selectE" }
+          ]
+        }
+      },
+      {
+        id: "lesson-6",
+        href: "lesson_6/lesson06.html",
+        mode: "l6",
+        num: 6,
+        en: {
+          navTop: "Lesson 6",
+          navSub: "Zero-Skew Pairwise Merge",
+          eyebrow: "Lesson 6 · Bottom-Up Deferred-Merge Embedding (DME)",
+          title: "Lesson 6 · Zero-Skew Pairwise Merge & Tapping Point Formula",
+          desc: "Merge two subtrees with internal delays d_A and d_B separated by Manhattan distance L by placing the parent tapping point at distance s = (L + d_B − d_A) / 2 from A.",
+          vidTitle: "Lesson 6 Walkthrough: Sliding the Tapping Point for Zero Skew",
+          vidSummary: "When subtree A has extra internal delay, shifting the merge tap closer to A shortens wire A and lengthens wire B until both arrive together.",
+          cues: [
+            { t: "0:00", text: "Suppose route length L = 8, subtree A delay d_A = 4, and subtree B delay d_B = 0.", action: "zsm" },
+            { t: "1:21", text: "At the midpoint (s = 4), A arrives at 4 + 4 = 8 while B arrives at 4 + 0 = 4 (skew = 4).", action: "zsm" },
+            { t: "2:16", text: "Apply s = (8 + 0 − 4) / 2 = 2.0: move the tap 2 units toward slower subtree A!", action: "zsmBalanced" },
+            { t: "4:13", text: "Both paths now equal 2 + 4 = 6.0 and 6 + 0 = 6.0 — exact zero skew!", action: "zsmBalanced" }
+          ]
+        },
+        zh: {
+          navTop: "第 6 课",
+          navSub: "零偏斜成对合并 (ZST)",
+          eyebrow: "第 6 课 · 自底向上延迟合并嵌入 (DME)",
+          title: "第 6 课 · 零偏斜成对合并与抽头位置公式",
+          desc: "给定两棵内部延迟分别为 d_A 和 d_B、曼哈顿距离为 L 的子树，将父合并抽头放置在距离 A 为 s = (L + d_B − d_A) / 2 处即可实现精确零偏斜。",
+          vidTitle: "第 6 课演练：移动合并抽头实现精确零偏斜",
+          vidSummary: "当子树 A 内部延迟较大时，将合并点向 A 侧移动可缩短 A 侧导线并延长 B 侧导线，使两路信号同时到达。",
+          cues: [
+            { t: "0:00", text: "设总路径长 L = 8，子树 A 内部延迟 d_A = 4，子树 B 内部延迟 d_B = 0。", action: "zsm" },
+            { t: "1:21", text: "若在中点 (s = 4) 合并，A 到达时间为 4 + 4 = 8，B 为 4 + 0 = 4（偏斜为 4）。", action: "zsm" },
+            { t: "2:16", text: "代入公式 s = (8 + 0 − 4) / 2 = 2.0：将合并抽头向较慢的 A 侧移动 2 格！", action: "zsmBalanced" },
+            { t: "4:13", text: "此时 A 路径为 2 + 4 = 6.0，B 路径为 6 + 0 = 6.0 —— 实现精确零偏斜！", action: "zsmBalanced" }
+          ]
+        }
+      },
+      {
+        id: "lesson-7",
+        href: "lesson_7/lesson07.html",
+        mode: "l7",
+        num: 7,
+        en: {
+          navTop: "Lesson 7",
+          navSub: "Branch-Point Extraction",
+          eyebrow: "Lesson 7 · Graph Topology & Degree Classification",
+          title: "Lesson 7 · Clock Network Graph & Branch-Point Extraction (deg ≥ 3)",
+          desc: "Represent the clock network as an undirected graph G = (V, E). Count incident edges per vertex in O(V + E) time to separate leaf pins (deg = 1), wire bends (deg = 2), and true branch points (deg ≥ 3).",
+          vidTitle: "Lesson 7 Walkthrough: Counting Connections, Not Strokes",
+          vidSummary: "Learn why geometric wire crossings without a shared vertex are not branch points, and how the Handshaking Lemma (Σ deg = 2|E|) validates tree integrity.",
+          cues: [
+            { t: "0:00", text: "A corner bend has degree 2; a crossing of two separate wires has no shared node.", action: "l7" },
+            { t: "0:53", text: "A true clock split (T-junction or Steiner fork) has degree ≥ 3 incident edges.", action: "l7" },
+            { t: "1:08", text: "One pass over E edges computes every degree; total degree sum always equals 2|E|.", action: "l7" },
+            { t: "1:59", text: "Always deduplicate edges and verify |E| = |V| − 1 so no cycles exist in the clock tree.", action: "l7" }
+          ]
+        },
+        zh: {
+          navTop: "第 7 课",
+          navSub: "分支点提取与图度数统计",
+          eyebrow: "第 7 课 · 时钟网络图拓扑与节点度数分类",
+          title: "第 7 课 · 时钟树图模型与分支点提取（deg ≥ 3）",
+          desc: "将时钟网络抽象为无向图 G = (V, E)。在 O(V + E) 时间内统计每个顶点的关联边数，区分叶节点（deg = 1）、导线拐角（deg = 2）与真实时钟分支点（deg ≥ 3）。",
+          vidTitle: "第 7 课演练：统计图连接关系而非笔画交叉",
+          vidSummary: "理解为何没有共享顶点的几何交叉不是分支点，以及如何利用握手定理（Σ deg = 2|E|）检验时钟树连通无环性。",
+          cues: [
+            { t: "0:00", text: "普通导线拐角的度数为 2；两条互不相连的交叉导线不共享图节点。", action: "l7" },
+            { t: "0:53", text: "真正的时钟分叉点（T 型接头或斯坦纳分叉）具有度数 deg(v) ≥ 3。", action: "l7" },
+            { t: "1:08", text: "单遍扫描所有边即可得出全部节点度数，且所有度数之和恒等于 2|E|。", action: "l7" },
+            { t: "1:59", text: "统计前必须去除重复边，并检查 |E| = |V| − 1 以确保时钟树无环。", action: "l7" }
+          ]
+        }
+      }
+    ];
+
+    const LAB_STATES = {};
+    LESSONS.forEach(L => {
+      LAB_STATES[L.id] = {
+        clk: { x: 6, y: 4 },
+        hub: L.mode === "l6" ? { x: 4, y: 4 } : { x: 3, y: 4 },
+        sinks: {
+          A: { x: 1, y: 1, viaHub: true },
+          B: { x: 8, y: 1, viaHub: false },
+          C: { x: 1, y: 5, viaHub: true },
+          D: { x: 8, y: 5, viaHub: false },
+          E: { x: 5, y: 3, viaHub: false },
+          F: { x: 6, y: 3, viaHub: false }
+        },
+        selected: "A",
+        cueIdx: 0,
+        playing: false,
+        timer: null
+      };
+    });
+
+    const PAD_L = 42, PAD_T = 26, CW = 46, CH = 46;
+    const manhattan = (p, q) => Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
+
+    function computeLessonStats(L) {
+      const st = LAB_STATES[L.id];
+      const lat = {};
+      Object.entries(st.sinks).forEach(([k, s]) => {
+        if (L.mode === "l2") {
+          lat[k] = manhattan(st.clk, s);
+        } else if (L.mode === "l4") {
+          const lx = s.x >= 6 ? 9 : 3;
+          const ly = s.y >= 4 ? 6 : 2;
+          lat[k] = +(5.0 + Math.abs(s.x - lx) + Math.abs(s.y - ly)).toFixed(1);
+        } else if (L.mode === "l6") {
+          const dInternal = s.viaHub ? 2.0 : 0.0;
+          lat[k] = +(manhattan(st.hub, s) + dInternal).toFixed(1);
+        } else {
+          lat[k] = s.viaHub ? +(manhattan(st.clk, st.hub) + manhattan(st.hub, s)).toFixed(1) : +manhattan(st.clk, s).toFixed(1);
+        }
+      });
+      const vals = Object.values(lat);
+      const maxL = Math.max(...vals);
+      const minL = Math.min(...vals);
+      const skew = +(maxL - minL).toFixed(1);
+      let specVal = Math.abs(lat.A - lat.C).toFixed(1);
+      if (L.mode === "l4") specVal = "5.0";
+      if (L.mode === "l5") specVal = "(4.8, 3.0)";
+      if (L.mode === "l6") specVal = `(${st.hub.x}, ${st.hub.y})`;
+      if (L.mode === "l7") specVal = "deg ≥ 3";
+      return { lat, maxL, minL, skew, specVal };
+    }
+
+    function renderLessonSVG(L) {
+      const svg = document.getElementById(`svg-${L.id}`);
+      if (!svg) return;
+      const st = LAB_STATES[L.id];
+      const stats = computeLessonStats(L);
+      const gx = x => PAD_L + x * CW;
+      const gy = y => PAD_T + (8 - y) * CH;
+
+      let out = "";
+      for (let c = 0; c <= 12; c++) {
+        out += `<line x1="${gx(c)}" y1="${gy(8)}" x2="${gx(c)}" y2="${gy(0)}" stroke="#E2E8F0" stroke-width="1.2"/>`;
+        if (c % 2 === 0) out += `<text x="${gx(c)}" y="${gy(0) + 18}" text-anchor="middle" font-size="11" fill="#64748B" font-family="JetBrains Mono">${c}</text>`;
+      }
+      for (let r = 0; r <= 8; r++) {
+        out += `<line x1="${gx(0)}" y1="${gy(r)}" x2="${gx(12)}" y2="${gy(r)}" stroke="#E2E8F0" stroke-width="1.2"/>`;
+        if (r % 2 === 0) out += `<text x="${gx(0) - 12}" y="${gy(r) + 4}" text-anchor="end" font-size="11" fill="#64748B" font-family="JetBrains Mono">${r}</text>`;
+      }
+
+      if (L.mode === "l4") {
+        out += `<line x1="${gx(3)}" y1="${gy(4)}" x2="${gx(9)}" y2="${gy(4)}" stroke="#2BBF7E" stroke-width="4.5"/>`;
+        out += `<line x1="${gx(3)}" y1="${gy(2)}" x2="${gx(3)}" y2="${gy(6)}" stroke="#2BBF7E" stroke-width="4.5"/>`;
+        out += `<line x1="${gx(9)}" y1="${gy(2)}" x2="${gx(9)}" y2="${gy(6)}" stroke="#2BBF7E" stroke-width="4.5"/>`;
+      } else if (L.mode === "l5") {
+        out += `<line x1="${gx(5.5)}" y1="${gy(8)}" x2="${gx(5.5)}" y2="${gy(0)}" stroke="#9B5DFF" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+      }
+
+      if (L.mode !== "l2" && L.mode !== "l4") {
+        const balanced = Math.abs(stats.lat.A - stats.lat.C) === 0;
+        const wCol = balanced ? "#2BBF7E" : "#3D7BFF";
+        out += `<polyline points="${gx(st.clk.x)},${gy(st.clk.y)} ${gx(st.hub.x)},${gy(st.clk.y)} ${gx(st.hub.x)},${gy(st.hub.y)}" fill="none" stroke="${wCol}" stroke-width="4" stroke-linecap="round"/>`;
+      }
+
+      Object.entries(st.sinks).forEach(([id, s]) => {
+        let start = st.clk;
+        if (L.mode === "l4") {
+          start = { x: s.x >= 6 ? 9 : 3, y: s.y >= 4 ? 6 : 2 };
+        } else if (L.mode !== "l2" && s.viaHub) {
+          start = st.hub;
+        }
+        const isSel = st.selected === id;
+        const col = isSel ? "#FF5C93" : (L.mode === "l4" ? "#9B5DFF" : "#3D7BFF");
+        const dash = L.mode === "l2" ? `stroke-dasharray="5,4"` : "";
+        out += `<polyline points="${gx(start.x)},${gy(start.y)} ${gx(start.x)},${gy(s.y)} ${gx(s.x)},${gy(s.y)}" fill="none" stroke="${col}" stroke-width="${isSel ? 4.2 : 2.8}" ${dash} stroke-linecap="round"/>`;
+      });
+
+      Object.entries(st.sinks).forEach(([id, s]) => {
+        const isSel = st.selected === id;
+        out += `
+          <g class="drag-node" data-lesson="${L.id}" data-target="${id}" style="cursor:grab;">
+            ${isSel ? `<circle cx="${gx(s.x)}" cy="${gy(s.y)}" r="18" fill="none" stroke="#FF5C93" stroke-width="2.4" stroke-dasharray="3,2"/>` : ""}
+            <circle cx="${gx(s.x)}" cy="${gy(s.y)}" r="13" fill="#3D7BFF" stroke="#1E3A8A" stroke-width="2.2"/>
+            <text x="${gx(s.x)}" y="${gy(s.y) + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Fredoka">${id}</text>
+            <text x="${gx(s.x)}" y="${gy(s.y) - 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2A5A" font-family="JetBrains Mono">${stats.lat[id].toFixed(1)}</text>
+          </g>
+        `;
+      });
+
+      if (L.mode !== "l2") {
+        const hubLbl = L.mode === "l6" ? "TAP" : (L.mode === "l5" ? "MEAN" : "HUB");
+        out += `
+          <g class="drag-node" data-lesson="${L.id}" data-target="hub" style="cursor:grab;">
+            <circle cx="${gx(st.hub.x)}" cy="${gy(st.hub.y)}" r="16" fill="#FACC15" stroke="#854D0E" stroke-width="2.6"/>
+            <text x="${gx(st.hub.x)}" y="${gy(st.hub.y) + 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1F2A5A" font-family="JetBrains Mono">${hubLbl}</text>
+            <text x="${gx(st.hub.x)}" y="${gy(st.hub.y) - 20}" text-anchor="middle" font-size="10" font-weight="700" fill="#854D0E" font-family="JetBrains Mono">(${st.hub.x},${st.hub.y})</text>
+          </g>
+        `;
+      }
+
+      const cx = gx(st.clk.x), cy = gy(st.clk.y);
+      const pts = [0,1,2,3,4].map(k => {
+        const a = -Math.PI/2 + k*2*Math.PI/5;
+        return `${(cx + 16*Math.cos(a)).toFixed(1)},${(cy + 16*Math.sin(a)).toFixed(1)}`;
+      }).join(" ");
+      out += `
+        <g>
+          <polygon points="${pts}" fill="#FACC15" stroke="#854D0E" stroke-width="2.4"/>
+          <text x="${cx}" y="${cy - 20}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1F2A5A" font-family="JetBrains Mono">CLK (6,4)</text>
+        </g>
+      `;
+
+      svg.innerHTML = out;
+    }
+
+    function updateLessonLabUI(L) {
+      const st = LAB_STATES[L.id];
+      const stats = computeLessonStats(L);
+
+      document.getElementById(`m1-${L.id}`).textContent = stats.maxL.toFixed(1);
+      document.getElementById(`m2-${L.id}`).textContent = stats.minL.toFixed(1);
+      const skewEl = document.getElementById(`m3-${L.id}`);
+      skewEl.textContent = stats.skew.toFixed(1);
+      skewEl.className = "metric-val " + (stats.skew <= 2 ? "ok-txt" : (stats.skew <= 5 ? "warn-txt" : "bad-txt"));
+      document.getElementById(`m4-${L.id}`).textContent = stats.specVal;
+
+      const s = st.sinks[st.selected];
+      const lat = stats.lat[st.selected];
+      const insp = document.getElementById(`insp-${L.id}`);
+      if (insp) {
+        insp.innerHTML = currentLang === "zh"
+          ? `选中接收端：<strong>${st.selected} (${s.x}, ${s.y})</strong><br>当前总延迟：<strong>${lat.toFixed(1)}</strong> 单位<br>枢纽坐标：<strong>(${st.hub.x}, ${st.hub.y})</strong> · 全局偏斜：<strong>${stats.skew.toFixed(1)}</strong>`
+          : `Selected Sink: <strong>${st.selected} (${s.x}, ${s.y})</strong><br>Path Latency: <strong>${lat.toFixed(1)}</strong> units<br>Hub/Tap: <strong>(${st.hub.x}, ${st.hub.y})</strong> · Global Skew: <strong>${stats.skew.toFixed(1)}</strong>`;
+      }
+
+      const tagsEl = document.getElementById(`tags-${L.id}`);
+      if (tagsEl) {
+        tagsEl.innerHTML = Object.entries(stats.lat).map(([k, v]) => {
+          const cls = v === stats.maxL ? "max" : (v === stats.minL ? "min" : "");
+          return `<span class="sink-tag ${cls}" data-sel-lesson="${L.id}" data-sel-sink="${k}">${k}: ${v.toFixed(1)}</span>`;
+        }).join("");
+        tagsEl.querySelectorAll("[data-sel-sink]").forEach(el => {
+          el.addEventListener("click", () => {
+            LAB_STATES[L.id].selected = el.dataset.selSink;
+            updateLessonLabUI(L);
+          });
+        });
+      }
+
+      renderLessonSVG(L);
+    }
+
+    function applyWalkthroughAction(L, action) {
+      const st = LAB_STATES[L.id];
+      if (action === "reset" || action === "hub34") st.hub = { x: 3, y: 4 };
+      else if (action === "hub33") { st.hub = { x: 3, y: 3 }; st.selected = "A"; }
+      else if (action === "selectA") st.selected = "A";
+      else if (action === "selectB") st.selected = "B";
+      else if (action === "selectC") st.selected = "C";
+      else if (action === "selectD") st.selected = "D";
+      else if (action === "selectE") st.selected = "E";
+      else if (action === "selectF") st.selected = "F";
+      else if (action === "zsm") st.hub = { x: 4, y: 4 };
+      else if (action === "zsmBalanced") st.hub = { x: 2, y: 4 };
+      updateLessonLabUI(L);
+    }
+
+    function renderCaptions(L) {
+      const st = LAB_STATES[L.id];
+      const loc = L[currentLang];
+      const cue = loc.cues[st.cueIdx] || loc.cues[0];
+      const timeEl = document.getElementById(`cap-time-${L.id}`);
+      const textEl = document.getElementById(`cap-text-${L.id}`);
+      const cuesEl = document.getElementById(`cap-cues-${L.id}`);
+      if (timeEl) timeEl.textContent = `[${cue.t}]`;
+      if (textEl) textEl.textContent = cue.text;
+      if (cuesEl) {
+        cuesEl.innerHTML = loc.cues.map((c, i) =>
+          `<button type="button" class="cap-cue-btn ${i === st.cueIdx ? "active" : ""}" data-cue-lesson="${L.id}" data-cue-idx="${i}">${c.t}</button>`
+        ).join("");
+        cuesEl.querySelectorAll("[data-cue-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.cueIdx);
+            st.cueIdx = idx;
+            applyWalkthroughAction(L, loc.cues[idx].action);
+            renderCaptions(L);
+          });
+        });
+      }
+    }
+
+    function buildAllLessons() {
+      const container = document.getElementById("lessons-container");
+      const u = UI[currentLang];
+
+      container.innerHTML = LESSONS.map(L => {
+        const loc = L[currentLang];
+        return `
+          <article id="${L.id}" class="lesson-block">
+            <div class="lesson-header-banner">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap">
+                <span class="eyebrow blue" style="margin-bottom:0">${loc.eyebrow}</span>
+                <a class="btn btn-primary btn-sm" href="${L.href}">${u.openStandalone} <code>${L.href}</code></a>
+              </div>
+              <h2 style="margin-top:0.45rem">
+                <a class="lesson-title-link" href="${L.href}">
+                  <span>${loc.title}</span>
+                  <span class="lesson-file-pill">${L.href} ↗</span>
+                </a>
+              </h2>
+              <p class="lead" style="margin:0">${loc.desc}</p>
+            </div>
+
+            <!-- Interactive Walkthrough Strip (Slides Upload Removed) -->
+            <section class="card" id="${L.id}-media">
+              <div class="video-box">
+                <div class="video-screen">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom:0.4rem">${u.vidWalkLabel}</span>
+                    <h3 style="margin:0.2rem 0 0.45rem;color:#fff;font-size:1.15rem">${loc.vidTitle}</h3>
+                    <p style="margin:0;color:#CBD5E1;font-size:0.88rem;line-height:1.5">${loc.vidSummary}</p>
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#93C5FD;margin-top:0.75rem">
+                    ● Synced with 12×8 Grid & Live Captions below
+                  </div>
+                </div>
+                <div class="video-controls">
+                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+                    <button type="button" class="btn btn-amber btn-sm" data-walk-play="${L.id}">${LAB_STATES[L.id].playing ? u.vidPauseBtn : u.vidPlayBtn}</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-walk-reset="${L.id}">${u.vidRestartBtn}</button>
+                  </div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:#CBD5E1">L${L.num} · 12×8 CTS</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Interactive 12x8 Drag Lab + Live Synchronized Captions -->
+            <section class="card" id="${L.id}-lab">
+              <span class="eyebrow green">${u.labEyebrow}</span>
+              <p class="lead" style="margin:0.2rem 0 0.85rem">${u.labHint}</p>
+
+              <div class="metrics-bar">
+                <div class="metric-box"><div class="metric-lbl">${u.lblMax}</div><div class="metric-val bad-txt" id="m1-${L.id}">—</div></div>
+                <div class="metric-box"><div class="metric-lbl">${u.lblMin}</div><div class="metric-val ok-txt" id="m2-${L.id}">—</div></div>
+                <div class="metric-box"><div class="metric-lbl">${u.lblSkew}</div><div class="metric-val warn-txt" id="m3-${L.id}">—</div></div>
+                <div class="metric-box"><div class="metric-lbl">${u.lblSpec}</div><div class="metric-val" id="m4-${L.id}">—</div></div>
+              </div>
+
+              <div class="controls">
+                <button type="button" class="btn btn-ghost btn-sm" data-nudge="${L.id}" data-dy="0.5">${u.btnHubUp}</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-nudge="${L.id}" data-dy="-0.5">${u.btnHubDown}</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-nudge="${L.id}" data-dx="-0.5">${u.btnHubLeft}</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-nudge="${L.id}" data-dx="0.5">${u.btnHubRight}</button>
+                <button type="button" class="btn btn-pink btn-sm" data-reset-grid="${L.id}">${u.btnResetGrid}</button>
+              </div>
+
+              <div class="lab-split">
+                <div>
+                  <svg class="cts-svg" id="svg-${L.id}" viewBox="0 0 640 430" aria-label="12 by 8 grid"></svg>
+                  <div class="legend-row">
+                    <span><i class="legend-dot" style="background:#FACC15;border:1.5px solid #854D0E"></i>${u.legClk}</span>
+                    <span><i class="legend-dot" style="background:#FACC15;border-radius:50%;border:1.5px solid #854D0E"></i>${u.legHub}</span>
+                    <span><i class="legend-dot" style="background:#3D7BFF"></i>${u.legSink}</span>
+                    <span><i class="legend-dot" style="background:#FF5C93"></i>${u.legSel}</span>
+                  </div>
+                </div>
+
+                <div class="inspector-box">
+                  <h3>${u.inspHeading}</h3>
+                  <div id="insp-${L.id}" style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0.65rem 0.8rem;line-height:1.55"></div>
+                  <div style="font-size:0.8rem;font-weight:800;color:var(--soft);margin-top:0.8rem;text-transform:uppercase">${u.sinkTagsHeading}</div>
+                  <div class="sink-list" id="tags-${L.id}"></div>
+                </div>
+              </div>
+
+              <!-- Live Synchronized Captions Below Lab -->
+              <div class="live-captions-panel">
+                <div class="cap-head">
+                  <span class="cap-badge">${u.capHeader}</span>
+                  <span class="cap-time" id="cap-time-${L.id}">[0:00]</span>
+                </div>
+                <p class="cap-text" id="cap-text-${L.id}"></p>
+                <div class="cap-cues" id="cap-cues-${L.id}"></div>
+              </div>
+            </section>
+          </article>
+        `;
+      }).join("");
+
+      LESSONS.forEach(L => {
+        updateLessonLabUI(L);
+        renderCaptions(L);
+        bindSVGDrag(L);
+      });
+
+      bindLessonControls();
+    }
+
+    function bindSVGDrag(L) {
+      const svg = document.getElementById(`svg-${L.id}`);
+      if (!svg) return;
+      let dragging = null;
+
+      svg.addEventListener("pointerdown", e => {
+        const hit = e.target.closest(".drag-node");
+        if (!hit) return;
+        e.preventDefault();
+        dragging = hit.dataset.target;
+        if (dragging !== "hub") {
+          LAB_STATES[L.id].selected = dragging;
+          updateLessonLabUI(L);
+        }
+        svg.setPointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        const sx = (e.clientX - rect.left) * (vb.width / rect.width);
+        const sy = (e.clientY - rect.top) * (vb.height / rect.height);
+        const gx = Math.max(0, Math.min(12, Math.round(((sx - PAD_L) / CW) * 2) / 2));
+        const gy = Math.max(0, Math.min(8, Math.round((8 - (sy - PAD_T) / CH) * 2) / 2));
+        const st = LAB_STATES[L.id];
+        if (dragging === "hub") { st.hub.x = gx; st.hub.y = gy; }
+        else if (st.sinks[dragging]) { st.sinks[dragging].x = gx; st.sinks[dragging].y = gy; }
+        updateLessonLabUI(L);
+      });
+
+      const end = e => {
+        if (!dragging) return;
+        dragging = null;
+        if (svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId);
+      };
+      svg.addEventListener("pointerup", end);
+      svg.addEventListener("pointercancel", end);
+    }
+
+    function bindLessonControls() {
+      document.querySelectorAll("[data-nudge]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const L = LESSONS.find(x => x.id === btn.dataset.nudge);
+          const st = LAB_STATES[L.id];
+          if (btn.dataset.dx) st.hub.x = Math.max(0, Math.min(12, +(st.hub.x + Number(btn.dataset.dx)).toFixed(1)));
+          if (btn.dataset.dy) st.hub.y = Math.max(0, Math.min(8, +(st.hub.y + Number(btn.dataset.dy)).toFixed(1)));
+          updateLessonLabUI(L);
+        });
+      });
+
+      document.querySelectorAll("[data-reset-grid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const L = LESSONS.find(x => x.id === btn.dataset.resetGrid);
+          const st = LAB_STATES[L.id];
+          st.hub = L.mode === "l6" ? { x: 4, y: 4 } : { x: 3, y: 4 };
+          st.sinks = {
+            A: { x: 1, y: 1, viaHub: true },
+            B: { x: 8, y: 1, viaHub: false },
+            C: { x: 1, y: 5, viaHub: true },
+            D: { x: 8, y: 5, viaHub: false },
+            E: { x: 5, y: 3, viaHub: false },
+            F: { x: 6, y: 3, viaHub: false }
+          };
+          updateLessonLabUI(L);
+        });
+      });
+
+      document.querySelectorAll("[data-walk-play]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const L = LESSONS.find(x => x.id === btn.dataset.walkPlay);
+          const st = LAB_STATES[L.id];
+          const u = UI[currentLang];
+          if (st.playing) {
+            st.playing = false;
+            clearInterval(st.timer);
+            btn.textContent = u.vidPlayBtn;
+          } else {
+            st.playing = true;
+            btn.textContent = u.vidPauseBtn;
+            applyWalkthroughAction(L, L[currentLang].cues[st.cueIdx].action);
+            st.timer = setInterval(() => {
+              const cues = L[currentLang].cues;
+              st.cueIdx = (st.cueIdx + 1) % cues.length;
+              applyWalkthroughAction(L, cues[st.cueIdx].action);
+              renderCaptions(L);
+            }, 2600);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-walk-reset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const L = LESSONS.find(x => x.id === btn.dataset.walkReset);
+          const st = LAB_STATES[L.id];
+          st.cueIdx = 0;
+          applyWalkthroughAction(L, L[currentLang].cues[0].action);
+          renderCaptions(L);
+        });
+      });
+    }
+
+    /* Fixed Compiled Overview Video Checkpoints & Player Controls */
+    (function setupCompiledOverviewVideo() {
+      const ovVid = document.getElementById("compiled-overview-player");
+      const btnPlay = document.getElementById("btn-ov-play");
+      const btnFs = document.getElementById("btn-ov-fs");
+      const stage = document.getElementById("ov-vid-stage");
+      const statusEl = document.getElementById("ov-vid-status");
+      const seekBtns = Array.from(document.querySelectorAll("[data-ov-seek]"));
+
+      if (!ovVid) return;
+
+      const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+      function seekAndPlay(targetSec) {
+        const doSeek = () => {
+          const maxDur = Number.isFinite(ovVid.duration) ? ovVid.duration : targetSec;
+          ovVid.currentTime = Math.min(targetSec, Math.max(0, maxDur - 0.1));
+          const p = ovVid.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        };
+        if (ovVid.readyState >= 1) {
+          doSeek();
+        } else {
+          ovVid.addEventListener("loadedmetadata", doSeek, { once: true });
+          ovVid.load();
+        }
+      }
+
+      if (btnPlay) {
+        btnPlay.addEventListener("click", () => {
+          if (ovVid.paused) {
+            const p = ovVid.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            ovVid.pause();
+          }
+        });
+      }
+
+      if (btnFs && stage) {
+        btnFs.addEventListener("click", () => {
+          if (stage.requestFullscreen) stage.requestFullscreen();
+        });
+      }
+
+      seekBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sec = Number(btn.dataset.ovSeek);
+          seekBtns.forEach(b => {
+            b.classList.toggle("btn-primary", b === btn);
+            b.classList.toggle("btn-ghost", b !== btn);
+          });
+          seekAndPlay(sec);
+        });
+      });
+
+      ovVid.addEventListener("timeupdate", () => {
+        const t = ovVid.currentTime || 0;
+        if (statusEl) statusEl.textContent = fmt(t);
+        let activeBtn = seekBtns[0];
+        for (const b of seekBtns) {
+          if (t >= Number(b.dataset.ovSeek)) activeBtn = b;
+        }
+        seekBtns.forEach(b => {
+          b.classList.toggle("btn-primary", b === activeBtn);
+          b.classList.toggle("btn-ghost", b !== activeBtn);
+        });
+      });
+    })();
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      const u = UI[lang];
+      document.title = u.docTitle;
+
+      document.querySelectorAll("[data-ui-lang]").forEach(b => {
+        b.setAttribute("aria-selected", String(b.dataset.uiLang === lang));
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (u[k]) el.textContent = u[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (u[k]) el.innerHTML = u[k];
+      });
+
+      const ovVid = document.getElementById("compiled-overview-player");
+      if (ovVid && ovVid.textTracks && ovVid.textTracks.length >= 2) {
+        const isZh = lang === "zh";
+        ovVid.textTracks[0].mode = isZh ? "disabled" : "showing";
+        ovVid.textTracks[1].mode = isZh ? "showing" : "disabled";
+      }
+
+      buildAllLessons();
+    }
+
+    document.querySelectorAll("[data-ui-lang]").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.uiLang));
+    });
+
+    window.addEventListener("scroll", () => {
+      const ids = ["course-intro", "compiled-overview-video", ...LESSONS.map(l => l.id)];
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) current = id;
+      }
+      document.querySelectorAll("[data-nav-target]").forEach(a => {
+        a.classList.toggle("active", a.dataset.navTarget === current);
+      });
+    });
+
+    buildAllLessons();
+  </script>
+</body>
+</html>

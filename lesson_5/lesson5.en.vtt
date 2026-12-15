@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.400
+Lesson five: the method of means and medians.
+
+2
+00:00:04.500 --> 00:00:06.290
+Watch, then drag to try it.
+
+3
+00:00:08.600 --> 00:00:12.300
+Four sinks wait for the same clock. Which ones should share a branch?
+
+4
+00:00:15.000 --> 00:00:19.540
+The median tells us who goes together. The mean tells us where to put each branch point.
+
+5
+00:00:21.400 --> 00:00:24.790
+Then repeat inside each group. Match each idea to its job.
+
+6
+00:00:28.600 --> 00:00:33.160
+Start with x. Project the sinks onto the x axis and read them from left to right.
+
+7
+00:00:35.400 --> 00:00:40.590
+Split between the two middle ranks. The line goes at seven, halfway between four and ten.
+
+8
+00:00:43.000 --> 00:00:45.760
+Your turn: find the median cut for six sinks.
+
+9
+00:00:50.600 --> 00:00:56.570
+Now average x and y inside each group. The left mean is three, four. The right mean is thirteen, six.
+
+10
+00:00:58.000 --> 00:01:03.410
+Average all four sinks and the root sits at eight, five. Each root edge is five across plus one up: six.
+
+11
+00:01:05.400 --> 00:01:07.820
+Your turn: what is the mean x of six sinks?
+
+12
+00:01:12.600 --> 00:01:17.100
+Repeat inside each group, switching to y. Every group ends with a single sink.
+
+13
+00:01:20.000 --> 00:01:24.710
+The path to A is six plus three, nine. The path to D is six plus six, twelve.
+
+14
+00:01:27.000 --> 00:01:30.910
+The spread is three. Path length is not delay, but it is a good first guess.
+
+15
+00:01:32.600 --> 00:01:36.510
+Remember: the median splits, the mean places, and we repeat.
+
+16
+00:01:40.000 --> 00:01:43.760
+Next: balance two subtrees exactly with a zero-skew merge.

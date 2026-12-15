@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDA CTS Capstone · Lessons 2–7 Single-Page Synthesis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="badge-star">★</span>
+        <span data-i18n="brand">EDA CTS Capstone · Lessons 2–7</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        
+        <a href="toc.html" class="btn btn-amber btn-sm" data-i18n="navToc">📚 Table of Contents</a>
+        <a href="#capstone-video" data-i18n="navVideo">Capstone Video</a>
+        <a href="#compiled-lab" data-i18n="navLab">Interactive Drag Lab</a>
+        <a href="#python-lab" data-i18n="navPy">Python Lab (L2–L7)</a>
+        <a href="#github-links" data-i18n="navRepos">GitHub &amp; Tutorials</a>
+
+      </nav>
+      <div class="lang-switch" role="tablist" aria-label="Language Switch">
+        <button type="button" data-ui-lang="en" aria-selected="true">EN</button>
+        <button type="button" data-ui-lang="zh" aria-selected="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow" data-i18n="heroEyebrow">Clock Tree Synthesis (CTS) · Complete Course Synthesis (Lessons 2–7)</span>
+      <h1><span data-i18n="heroTitle1">From Sinks &amp; Skew to </span><span class="grad-text" data-i18n="heroTitleGrad">Zero-Skew Clock Trees</span></h1>
+      <p class="lead" data-i18n-html="heroLead">
+        A unified interactive conclusion across <strong>Lessons 2 through 7</strong>: placement sink extraction, Manhattan latency &amp; Steiner hub balancing, recursive H-trees, Method of Means &amp; Medians (MMM), Elmore/linear zero-skew merging, and graph degree branch-point extraction.
+      </p>
+      <div class="formula-strip">
+        <span class="formula-chip">L2–L3: skew = max(t_i) − min(t_i)</span>
+        <span class="formula-chip">L4: L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ)</span>
+        <span class="formula-chip">L5: Cut = median(axis), Root = mean(S)</span>
+        <span class="formula-chip">L6: s = (L + d_B − d_A) / 2</span>
+        <span class="formula-chip">L7: Branch ⇔ deg(v) ≥ 3</span>
+      </div>
+    </section>
+
+    <section class="card" id="capstone-video">
+      <div class="video-toolbar">
+        <div>
+          <span class="eyebrow" data-i18n="vidEyebrow">Master Synthesis Video</span>
+          <h2 style="margin:0.15rem 0 0" data-i18n="vidHeading">CTS Master Conclusion Video (Lessons 2–7)</h2>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-amber btn-sm" id="btn-play-synth" data-i18n="btnSynth">▶ Launch Interactive Checkpoint</button>
+          <button type="button" class="btn btn-sm" id="btn-fs" data-i18n="btnFs">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="video-stage" id="video-stage">
+        <video id="master-video" controls preload="metadata" src="cts_conclusion_master.mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="video-quiz-overlay" id="cp-overlay" hidden>
+          <div class="cp-modal">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--pink);text-transform:uppercase" id="cp-tag">Checkpoint</div>
+            <h3 style="margin:0.35rem 0 0.85rem;font-size:1.15rem" id="cp-q"></h3>
+            <div style="display:flex;flex-direction:column;gap:0.5rem" id="cp-opts"></div>
+            <div style="margin-top:0.75rem;font-weight:700;font-size:0.88rem" id="cp-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint-bar">
+        <div class="cp-pills" id="cp-pills"></div>
+        <div style="font-size:0.84rem;font-weight:700;color:var(--soft)" id="cp-status" data-i18n="cpStatusDefault">
+          Click any lesson checkpoint pill to test mastery across L2–L7
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="compiled-lab">
+      <span class="eyebrow" data-i18n="labEyebrow">Interactive Manhattan Routing Grid</span>
+      <h2 style="margin:0.15rem 0 0.35rem" data-i18n="labHeading">Interactive CTS Drag Lab (12×8 Grid)</h2>
+      <p style="margin:0 0 0.85rem;color:var(--soft)" data-i18n-html="labLead">
+        <strong>Drag the yellow Steiner hub / merge tap or any blue sink (A–F)</strong> directly on the 12×8 grid to watch Manhattan latency, clock skew, H-tree quadrants, MMM cuts, zero-skew tap points, and node degrees update live.
+      </p>
+
+      
+      <div class="controls" id="lab-mode-btns">
+        <button type="button" class="btn btn-sm" data-mode="l2">L2 · Placement Sinks</button>
+        <button type="button" class="btn btn-amber btn-sm active-mode" data-mode="l3">L3 · Steiner Hub (A=C)</button>
+        <button type="button" class="btn btn-green btn-sm" data-mode="l4">L4 · Recursive H-Tree</button>
+        <button type="button" class="btn btn-purple btn-sm" data-mode="l5">L5 · MMM Bipartition</button>
+        <button type="button" class="btn btn-pink btn-sm" data-mode="l6">L6 · Zero-Skew Merge</button>
+        <button type="button" class="btn btn-sm" data-mode="l7">L7 · Branch Extraction</button>
+      </div>
+
+
+      <div class="metrics-bar">
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m1">Max Latency</div><div class="metric-val bad-txt" id="val-m1">—</div></div>
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m2">Min Latency</div><div class="metric-val ok-txt" id="val-m2">—</div></div>
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m3">Global Skew</div><div class="metric-val warn-txt" id="val-m3">—</div></div>
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m4">Active Metric</div><div class="metric-val" id="val-m4">—</div></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-sm" id="btn-nudge-up" data-i18n="btnNudgeUp">Hub Y +0.5 ↑</button>
+        <button type="button" class="btn btn-sm" id="btn-nudge-down" data-i18n="btnNudgeDown">Hub Y −0.5 ↓</button>
+        <button type="button" class="btn btn-sm" id="btn-nudge-left" data-i18n="btnNudgeLeft">Hub X −0.5 ←</button>
+        <button type="button" class="btn btn-sm" id="btn-nudge-right" data-i18n="btnNudgeRight">Hub X +0.5 →</button>
+        <button type="button" class="btn btn-pink btn-sm" id="btn-lab-reset" data-i18n="btnResetLab">↺ Reset Coordinates</button>
+      </div>
+
+      <div class="step-banner" id="lab-banner"></div>
+
+      <div class="lab-split">
+        <div>
+          <svg id="cts-svg" viewBox="0 0 640 430" role="img" aria-label="Interactive CTS 12 by 8 chip grid"></svg>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:#0A2A66"></i>CLK Root (6,4)</span>
+            <span><i class="legend-dot" style="background:#FACC15;border:1px solid #854D0E"></i>Steiner Hub / Merge Tap</span>
+            <span><i class="legend-dot" style="background:#3D7BFF"></i>Register Sinks (A–F)</span>
+            <span><i class="legend-dot" style="background:#FF5C93"></i>Selected / Branch Node</span>
+          </div>
+        </div>
+
+        <div class="inspector-box">
+          <h3 style="margin:0 0 0.45rem;font-size:1.1rem" id="insp-title">Selected Node</h3>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0.65rem 0.8rem;line-height:1.55" id="insp-math"></div>
+          <h4 style="margin:0.9rem 0 0.35rem;font-size:0.92rem;color:var(--soft)" data-i18n="inspListTitle">Live Sink &amp; Node Inspector (Click to Highlight)</h4>
+          <div class="sink-list" id="sink-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="python-lab">
+      <span class="eyebrow" data-i18n="pyEyebrow">Lesson 4 Style In-Browser Python Lab</span>
+      <h2 style="margin:0.15rem 0 0.35rem" data-i18n="pyHeading">Live Python Verification Lab (Lessons 2–7)</h2>
+      <p style="margin:0 0 0.85rem;color:var(--soft)" data-i18n="pyLead">
+        Inspect, edit, and run the reference algorithm in your browser. Verify assertions and numeric diagnostics immediately.
+      </p>
+
+      <div class="py-toolbar">
+        <div class="py-tabs" id="py-tabs">
+          
+          <button type="button" class="py-tab active" data-lesson="l2">L2 · Sinks &amp; Skew</button>
+          <button type="button" class="py-tab" data-lesson="l3">L3 · Steiner Hub</button>
+          <button type="button" class="py-tab" data-lesson="l4">L4 · H-Tree solve(case)</button>
+          <button type="button" class="py-tab" data-lesson="l5">L5 · MMM Partition</button>
+          <button type="button" class="py-tab" data-lesson="l6">L6 · Zero-Skew Merge</button>
+          <button type="button" class="py-tab" data-lesson="l7">L7 · Branch Extraction</button>
+
+        </div>
+        <div style="display:flex;gap:0.45rem">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-run-py" data-i18n="btnRunPy">▶ Run Python</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-py" data-i18n="btnResetPy">↺ Reset Sample</button>
+        </div>
+      </div>
+
+      <div class="py-grid">
+        <textarea id="py-editor" spellcheck="false" aria-label="Python code editor"></textarea>
+        <pre id="py-output">Click "▶ Run Python" to execute the active CTS lesson module and check assertions.</pre>
+      </div>
+    </section>
+
+    <section class="card" id="github-links">
+      <span class="eyebrow" data-i18n="repoEyebrow">Course Repositories &amp; Live Labs</span>
+      <h2 style="margin:0.15rem 0 0.35rem" data-i18n="repoHeading">Respective GitHub Repositories &amp; Interactive Tutorials (Lessons 2–7)</h2>
+      <p style="margin:0 0 1rem;color:var(--soft)" data-i18n="repoLead">
+        Direct links to each lesson's hosted interactive tutorial and public GitHub source repository.
+      </p>
+      <div class="repo-grid" id="toc-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    initCheckpoints(null);
+    initLab("l3");
+    initPythonLab("l2");
+  </script>
+</body>
+</html>

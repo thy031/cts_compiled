@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:05.480
+Selamat datang! Soalan hari ini: adakah isyarat jam sampai ke setiap flip-flop pada masa yang sama?
+
+00:00:05.730 --> 00:00:10.800
+Bayangkan perlumbaan geganti. Setiap pelari bermula serentak, tetapi jarak larian masing-masing berbeza.
+
+00:00:11.500 --> 00:00:18.010
+Inilah cip kita: grid selebar 12 dan setinggi 8. Pentagon kuning ialah sumber jam, CLK, terletak di koordinat (6, 4).
+
+00:00:18.300 --> 00:00:24.770
+Enam titik biru A hingga F ialah takungan (sinks), iaitu flip-flop yang memerlukan isyarat jam. Setiap langkah wayar menambah kelewatan sebanyak 1 unit.
+
+00:00:25.500 --> 00:00:30.260
+Wayar berjalan mengikut grid, jadi kita ukur menggunakan jarak Manhattan, bukan jarak lurus.
+
+00:00:31.300 --> 00:00:37.650
+Dari CLK ke A: 5 melintang tambah 3 menegak = 8. Jarak pintasan lurus sekitar 5.8 adalah perangkap.
+
+00:00:39.500 --> 00:00:44.510
+Latensi ialah masa yang diperlukan isyarat jam untuk sampai ke satu takungan. Jumlahkan panjang semua wayar di sepanjang laluan.
+
+00:00:45.300 --> 00:00:51.120
+Lihat: seret wayar dari CLK ke hab. Nilainya 3. Kemudian seret dari hab ke A. Nilainya 5.
+
+00:00:51.800 --> 00:00:56.250
+Jadi latensi A ialah 3 tambah 5 = 8. Sekarang cuba seret sendiri!
+
+00:01:01.500 --> 00:01:06.870
+Lakukan perkara yang sama untuk setiap takungan: C = 6, B = 5, D = 3, E = 2, F = 1.
+
+00:01:07.300 --> 00:01:11.050
+Tengok palang-palang itu: semakin panjang laluan, semakin lambat isyarat jam tiba.
+
+00:01:13.800 --> 00:01:16.820
+Seret setiap nombor latensi ke takungan yang sepadan. Giliran anda!
+
+00:01:21.500 --> 00:01:27.270
+Skew (pesongan jam) ialah perbezaan antara masa ketibaan paling lambat dan paling awal: skew = latensi maksimum − latensi minimum.
+
+00:01:27.800 --> 00:01:33.370
+Palang paling tinggi ialah A dengan nilai 8. Palang paling pendek ialah F dengan nilai 1. Jadi skew = 8 − 1 = 7.
+
+00:01:34.800 --> 00:01:39.350
+Sasaran kita ialah skew 2 atau kurang. Seret bendera untuk cari nilai maksimum dan minimum sendiri!
+
+00:01:41.500 --> 00:01:46.840
+Bagaimana kita kurangkan skew? Gerakkan hab. Luncurkan hab dari (3,4) ke bawah ke (3,3).
+
+00:01:48.300 --> 00:01:52.410
+Sekarang jarak wayar untuk A dan C kedua-duanya tepat 8. Isyarat jam mereka tiba serentak.
+
+00:01:55.800 --> 00:01:58.650
+Cuba seret hab sendiri dan perhatikan dua palang tersebut.
+
+00:02:03.500 --> 00:02:05.310
+Tiga perkara yang perlu diingat untuk mengelakkan kesilapan.
+
+00:02:07.800 --> 00:02:11.460
+Pertama: jangan guna jarak lurus. Guna jarak Manhattan.
+
+00:02:11.800 --> 00:02:14.360
+Kedua: jangan bandingkan takungan tanpa pokok jam.
+
+00:02:15.200 --> 00:02:17.800
+Ketiga: penampan (buffer) juga menambah kelewatan, jadi ia mesti dikira.
+
+00:02:19.000 --> 00:02:23.530
+Bagus! Sekarang anda boleh menelusuri pokok jam, menjumlahkan latensi dan mencari skew.
+
+00:02:25.300 --> 00:02:28.600
+Seterusnya: bina pokok-H klasik untuk mengimbangi semua takungan.

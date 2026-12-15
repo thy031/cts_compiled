@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latency and skew – drag to learn</title>
+<style>
+:root{--navy:#0A2A66;--blue:#1F5FE0;--lb:#EAF2FF;--mb:#CFE0FF;--grey:#5B6F9C;--yel:#FFC400;--yelbg:#FFF6D6}
+*{box-sizing:border-box}body{margin:0;background:#F7FAFF;font-family:"Liberation Sans",Arial,sans-serif;color:var(--navy)}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:var(--grey);margin:0 0 16px}
+#stage{position:relative;background:#000;border-radius:14px;overflow:hidden;border:3px solid var(--mb)}
+video{display:block;width:100%;height:auto;background:#000}
+video::cue{background:rgba(10,42,102,.85);color:#fff}
+#lock{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,42,102,.78);color:#fff;font-size:22px;font-weight:700;text-align:center;padding:16px}
+#lock.on{display:flex}
+#bar{position:relative;height:34px;margin-top:14px;background:var(--mb);border-radius:99px}
+#fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:99px;width:0}
+.dot{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:3px solid var(--yel);font-size:12px;font-weight:700;text-align:center;line-height:18px}
+.dot.done{background:var(--yel)}
+#status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--grey);font-size:15px}
+.tools{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+button{font-family:inherit}
+.tools button{background:#fff;border:2px solid var(--mb);border-radius:10px;padding:8px 14px;font-size:15px;color:var(--navy);cursor:pointer}
+#task{display:none;margin-top:18px;background:#fff;border-radius:18px;border-top:8px solid var(--yel);box-shadow:0 8px 24px rgba(10,42,102,.12);padding:18px 20px}
+#task.on{display:block}
+.tag{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:4px 12px}
+#task h2{font-size:21px;line-height:1.3;margin:8px 0 4px}
+#task p.how{color:var(--grey);margin:0 0 10px;font-size:16px}
+#board{width:100%;height:auto;display:block;background:#fff;border:2px solid var(--mb);border-radius:14px;touch-action:none;user-select:none}
+#msg{min-height:46px;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:16px;background:var(--lb);border-left:6px solid var(--mb)}
+#msg.ok{background:var(--yelbg);border-left-color:var(--yel);font-weight:700}
+#msg.no{background:#FFF0F0;border-left-color:#D45}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--mb)}
+.btn[hidden]{display:none}
+.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.12)}}
+</style></head><body><main>
+<h1>Latency and skew</h1>
+<p class="sub">Clock tree · Lesson 3 — watch the step, then <b>drag it yourself</b>. Each practice must be completed to keep watching. CC = English / 中文.</p>
+<div id="stage">
+ <video id="v" controls controlsList="nofullscreen nodownload" playsinline preload="metadata">
+  <source src="latency_skew_lesson_narrated.mp4" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="latency_skew.en.vtt" default>
+  <track kind="captions" srclang="zh-Hans" label="中文" src="latency_skew.zh.vtt">
+ </video>
+ <div id="lock">Practice time! Complete the drag task below to continue ▼</div>
+</div>
+<div id="bar"><div id="fill"></div></div>
+<div id="status"><span id="st1"></span><span id="st2"></span></div>
+<section id="task" aria-live="polite">
+ <span class="tag" id="ttag"></span>
+ <h2 id="ttitle"></h2><p class="how" id="thow"></p>
+ <svg id="board" viewBox="0 0 1000 560"></svg>
+ <div id="msg"></div>
+ <div class="row"><button class="btn ghost" id="hintb">💡 Hint</button><button class="btn ghost" id="resetb">↺ Reset this practice</button><button class="btn" id="go" hidden>Continue video ▶</button></div>
+</section>
+<section id="end" style="display:none;margin-top:18px;background:#fff;border-radius:18px;border-top:8px solid var(--yel);padding:22px;text-align:center">
+ <h2 style="margin:0 0 6px">Lesson complete 🎉</h2>
+ <p>You built a path, matched latencies, found the skew and balanced a hub.<br>Next up: the H-tree.</p>
+</section>
+<div class="tools"><button id="fs">⛶ Fullscreen video</button><button id="reset">↺ Restart course</button></div>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',NAVY='#0A2A66',BLUE='#1F5FE0',BLUE2='#4A86F5',YEL='#FFC400',MB='#CFE0FF',GREY='#5B6F9C',LB='#EAF2FF',YELBG='#FFF6D6';
+const E=(tag,a={},p)=>{const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n};
+const TX=(p,txt,x,y,size,fill,a={})=>{const t=E('text',Object.assign({x,y,'font-size':size,fill,'font-weight':700,'font-family':'Poppins,Arial,sans-serif'},a),p);t.textContent=txt;return t};
+const X=c=>50+60*c,Y=r=>520-60*r;
+const SINK={A:[1,1],B:[8,1],C:[1,5],D:[8,5],E:[5,3],F:[6,3]},SN=['A','B','C','D','E','F'];
+const treeEdges=(L=[3,4])=>({CL:[[6,4],[L[0],4],[L[0],L[1]]],LA:[[L[0],L[1]],[L[0],1],[1,1]],LC:[[L[0],L[1]],[L[0],5],[1,5]],CR:[[6,4],[8,4]],RB:[[8,4],[8,1]],RD:[[8,4],[8,5]],CE:[[6,4],[5,4],[5,3]],CF:[[6,4],[6,3]]});
+const PATHE={A:['CL','LA'],C:['CL','LC'],B:['CR','RB'],D:['CR','RD'],E:['CE'],F:['CF']};
+const plen=p=>{let s=0;for(let i=1;i<p.length;i++)s+=Math.abs(p[i][0]-p[i-1][0])+Math.abs(p[i][1]-p[i-1][1]);return s};
+const latOf=(L,s)=>{const e=treeEdges(L);return PATHE[s].reduce((a,k)=>a+plen(e[k]),0)};
+const LAT={};SN.forEach(s=>LAT[s]=latOf([3,4],s));
+const pts=p=>p.map(q=>X(q[0])+','+Y(q[1])).join(' ');
+const mid=p=>{let r=plen(p)/2;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],L=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);if(r<=L){const k=L?r/L:0;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}r-=L}return p[p.length-1]};
+
+let svg=document.getElementById('board'),msgEl=document.getElementById('msg');
+const say=(t,k='')=>{msgEl.textContent=t;msgEl.className=k};
+const svgPt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+function drag(el,h){el.style.cursor='grab';el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{e.preventDefault();const p0=svgPt(e);if(h.start&&h.start(p0,e)===false)return;el.setPointerCapture(e.pointerId);
+    const mv=ev=>h.move&&h.move(svgPt(ev),ev);
+    const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);h.end&&h.end(svgPt(ev),ev)};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+function grid(p,x0=0,x1=12,y0=0,y1=8){E('rect',{x:0,y:0,width:1000,height:560,fill:'#fff'},p);
+  for(let c=0;c<=12;c++)E('line',{x1:X(c),y1:Y(0),x2:X(c),y2:Y(8),stroke:'#E3ECFB','stroke-width':2},p);
+  for(let r=0;r<=8;r++)E('line',{x1:X(0),y1:Y(r),x2:X(12),y2:Y(r),stroke:'#E3ECFB','stroke-width':2},p);
+  E('rect',{x:X(0),y:Y(8),width:720,height:480,fill:'none',stroke:NAVY,'stroke-width':4},p)}
+function sinkG(p,k,lit){const g=E('g',{},p),[c,r]=SINK[k];E('circle',{cx:X(c),cy:Y(r),r:24,fill:lit?YEL:BLUE,stroke:'#fff','stroke-width':3},g);TX(g,k,X(c),Y(r)+8,24,lit?NAVY:'#fff',{'text-anchor':'middle'});return g}
+function clkG(p){const g=E('g',{},p),pp=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;pp.push((X(6)+30*Math.cos(a))+','+(Y(4)+30*Math.sin(a)))}
+  E('polygon',{points:pp.join(' '),fill:YEL,stroke:NAVY,'stroke-width':4,'stroke-linejoin':'round'},g);TX(g,'CLK',X(6)+40,Y(4)-16,22,NAVY);return g}
+function hubG(p,c,r,fill){const g=E('g',{},p);E('rect',{x:X(c)-17,y:Y(r)-17,width:34,height:34,rx:8,fill,stroke:NAVY,'stroke-width':4},g);TX(g,'hub',X(c),Y(r)-26,20,NAVY,{'text-anchor':'middle'});return g}
+function badge(p,x,y,txt){const g=E('g',{},p);E('circle',{cx:x,cy:y,r:17,fill:'#fff',stroke:BLUE2,'stroke-width':3},g);TX(g,txt,x,y+7,19,NAVY,{'text-anchor':'middle'});return g}
+function wire(p,pl,col=BLUE2,w=8,animate=false){const e=E('polyline',{points:pts(pl),fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},p);
+  if(animate){const L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L;e.getBoundingClientRect();e.style.transition='stroke-dashoffset .6s ease';e.style.strokeDashoffset=0}return e}
+function ring(p,x,y,r=36){const c=E('circle',{cx:x,cy:y,r,fill:'none',stroke:YEL,'stroke-width':5,'stroke-dasharray':'8 6'},p);E('animate',{attributeName:'r',values:`${r};${r+8};${r}`,dur:'1.2s',repeatCount:'indefinite'},c);return c}
+function panel(p,x,y,w,h,title){E('rect',{x,y,width:w,height:h,rx:16,fill:'#fff',stroke:MB,'stroke-width':3},p);TX(p,title,x+16,y+34,22,NAVY)}
+function nearest(pt,cands,max){let b=null,bd=max;for(const k in cands){const d=Math.hypot(pt.x-cands[k][0],pt.y-cands[k][1]);if(d<bd){bd=d;b=k}}return b}
+
+/* ---------- practices ---------- */
+const TASKS=[
+{id:'p1',at:60.4,title:'Drag a wire: CLK → hub → A',how:'Press on the CLK pentagon, drag to the hub square and let go. Then drag from the hub to sink A.',
+ hint:'First wire: start on the yellow CLK, drop on the white "hub" square (length 3). Second wire: start on the hub, drop on the blue A (length 5).',
+ build(done){grid(svg);const wl=E('g',{},svg);const clk=clkG(svg),hub=hubG(svg,3,4,'#fff'),S={};SN.forEach(k=>S[k]=sinkG(svg,k));
+  const P={CLK:[X(6),Y(4)],hub:[X(3),Y(4)]};SN.forEach(k=>P[k]=[X(SINK[k][0]),Y(SINK[k][1])]);
+  const e=treeEdges();let step=0,hintRing=ring(svg,P.CLK[0],P.CLK[1],40);
+  panel(svg,790,40,200,300,'Latency of A');const l1=TX(svg,'',806,110,22,GREY),l2=TX(svg,'',806,150,22,GREY),l3=TX(svg,'',806,215,34,NAVY);
+  let rub=null,from=null;
+  const mk=(el,name)=>drag(el,{start(p){const want=step===0?'CLK':'hub';if(name!==want){say(step===0?'Start the wire on the yellow CLK pentagon.':'Now start the wire on the hub square.','no');return false}
+      from=name;rub=E('line',{x1:P[name][0],y1:P[name][1],x2:p.x,y2:p.y,stroke:YEL,'stroke-width':8,'stroke-dasharray':'12 8','stroke-linecap':'round'},svg);say('Keep dragging to the target…')},
+    move(p){if(rub){rub.setAttribute('x2',p.x);rub.setAttribute('y2',p.y)}},
+    end(p){if(rub){rub.remove();rub=null}const t=nearest(p,P,48),want=step===0?'hub':'A';
+      if(t!==want){say(t?`Not that one. Drop it on ${want==='hub'?'the hub square':'sink A'}.`:'Let go right on top of the node.','no');return}
+      const edge=step===0?e.CL:e.LA;wire(wl,edge,YEL,10,true);const m=mid(edge);badge(svg,X(m[0]),Y(m[1]),String(plen(edge)));
+      if(hintRing){hintRing.remove();hintRing=null}
+      if(step===0){l1.textContent='CLK → hub   3';l1.setAttribute('fill',NAVY);step=1;hintRing=ring(svg,P.hub[0],P.hub[1],34);say('✔ Wire 1 done: 3 units. Now drag from the hub to A.','ok')}
+      else{l2.textContent='hub → A     5';l2.setAttribute('fill',NAVY);l3.textContent='3 + 5 = 8';say('✔ Latency of A = 3 + 5 = 8','ok');done()}}});
+  mk(clk,'CLK');mk(hub,'hub');say('Drag from CLK to the hub.')}},
+{id:'p2',at:80.4,title:'Drag each latency number onto its sink',how:'Add up the wire lengths shown on the tree, then drag the right number chip onto each sink.',
+ hint:'Latency = sum of the wire badges from CLK to the sink. Example: C = 3 + 3 = 6. E has just one wire of length 2.',
+ build(done){grid(svg);const e=treeEdges(),wl=E('g',{},svg);for(const k in e){wire(wl,e[k]);const m=mid(e[k]);badge(svg,X(m[0]),Y(m[1]),String(plen(e[k])))}
+  clkG(svg);hubG(svg,3,4,'#fff');SN.forEach(k=>sinkG(svg,k));
+  const P={};SN.forEach(k=>P[k]=[X(SINK[k][0]),Y(SINK[k][1])]);
+  panel(svg,790,40,200,480,'Latency chips');const vals=[5,8,1,6,3,2];let placed=0;
+  vals.forEach((v,i)=>{const hx=815,hy=70+i*72,g=E('g',{},svg);const r=E('rect',{x:hx,y:hy,width:150,height:56,rx:28,fill:YEL,stroke:NAVY,'stroke-width':3},g);TX(g,String(v),hx+75,hy+39,30,NAVY,{'text-anchor':'middle'});
+    let ox=0,oy=0,sx=0,sy=0;drag(g,{start(p){sx=p.x;sy=p.y;g.parentNode.appendChild(g);say('')},move(p){g.setAttribute('transform',`translate(${p.x-sx} ${p.y-sy})`)},
+     end(p){const t=nearest(p,P,60);if(t&&LAT[t]===v){const off=t==='E'?[-62,12]:(t==='F'?[52,34]:[52,-44]),cx=P[t][0]+off[0],cy=P[t][1]+off[1];g.setAttribute('transform',`translate(${cx-.62*(hx+75)} ${cy-.62*(hy+28)}) scale(.62)`);r.setAttribute('fill','#fff');r.setAttribute('stroke',BLUE);g.style.pointerEvents='none';g.classList.add('pop');placed++;
+        say(`✔ ${t} = ${v}`,'ok');if(placed===6){say('✔ All six latencies matched!','ok');done()}}
+      else{g.setAttribute('transform','');say(t?`Not quite: add the wire lengths from CLK to ${t} again.`:'Drop the chip on top of a sink.','no')}}})});
+  say('Drag a number onto a sink.')}},
+{id:'p3',at:100.4,title:'Find the skew: drag MAX and MIN, then the answer',how:'Drag the MAX flag onto the tallest bar and the MIN flag onto the shortest. Then drag the correct skew value into the box.',
+ hint:'MAX is the tallest bar (A = 8), MIN is the shortest (F = 1). skew = max − min = 8 − 1.',
+ build(done){E('rect',{x:0,y:0,width:1000,height:560,fill:'#fff'},svg);const base=500,uh=40,bx=i=>90+i*110;
+  E('line',{x1:60,y1:base,x2:760,y2:base,stroke:MB,'stroke-width':4},svg);const BP={};
+  SN.forEach((k,i)=>{const h=LAT[k]*uh;E('rect',{x:bx(i),y:base-h,width:70,height:h,rx:8,fill:BLUE2},svg);TX(svg,String(LAT[k]),bx(i)+35,base-h-10,28,NAVY,{'text-anchor':'middle'});TX(svg,k,bx(i)+35,base+36,26,NAVY,{'text-anchor':'middle'});BP[k]=[bx(i)+35,base-h/2]});
+  TX(svg,'Arrival time (latency) per sink',60,40,22,GREY);
+  panel(svg,790,40,200,480,'Drag me');let flags=0,slotOK=false;
+  const slot=E('rect',{x:610,y:60,width:110,height:64,rx:14,fill:'#fff',stroke:YEL,'stroke-width':4,'stroke-dasharray':'8 6',visibility:'hidden'},svg);
+  const eq=TX(svg,'skew = max − min =',300,104,28,NAVY,{visibility:'hidden'});
+  const flag=(txt,hy,want)=>{const hx=815,g=E('g',{},svg);E('rect',{x:hx,y:hy,width:150,height:56,rx:28,fill:txt==='MAX'?YEL:'#fff',stroke:NAVY,'stroke-width':3},g);TX(g,txt,hx+75,hy+38,26,NAVY,{'text-anchor':'middle'});let sx,sy;
+    drag(g,{start(p){sx=p.x;sy=p.y;say('')},move(p){g.setAttribute('transform',`translate(${p.x-sx} ${p.y-sy})`)},end(p){const t=nearest(p,BP,70);
+      if(t===want){const i=SN.indexOf(t),tx=bx(i)+35-75,ty=base-LAT[t]*uh-96;g.setAttribute('transform',`translate(${tx-hx} ${ty-hy})`);g.style.pointerEvents='none';say(`✔ ${txt} = ${t} (${LAT[t]})`,'ok');flags++;
+        if(flags===2){eq.setAttribute('visibility','visible');slot.setAttribute('visibility','visible');chips();say('Now drag the right skew value into the yellow box.','ok')}}
+      else{g.setAttribute('transform','');say(t?(txt==='MAX'?'MAX goes on the tallest bar.':'MIN goes on the shortest bar.'):'Drop the flag on a bar.','no')}}})};
+  flag('MAX',70,'A');flag('MIN',140,'F');
+  function chips(){[9,5,7,8].forEach((v,i)=>{const hx=815,hy=230+i*66,g=E('g',{},svg);const r=E('rect',{x:hx,y:hy,width:150,height:52,rx:26,fill:YEL,stroke:NAVY,'stroke-width':3},g);TX(g,String(v),hx+75,hy+37,28,NAVY,{'text-anchor':'middle'});let sx,sy;
+    drag(g,{start(p){sx=p.x;sy=p.y;say('')},move(p){g.setAttribute('transform',`translate(${p.x-sx} ${p.y-sy})`)},end(p){const inSlot=p.x>590&&p.x<740&&p.y>40&&p.y<150;
+      if(inSlot&&v===7){g.setAttribute('transform',`translate(${615-hx} ${66-hy})`);g.style.pointerEvents='none';say('✔ skew = 8 − 1 = 7. The target was ≤ 2, so this tree is too skewed!','ok');done()}
+      else{g.setAttribute('transform','');say(inSlot?'Not quite: skew = max − min = 8 − 1.':'Drop the number in the yellow box.','no')}}})})}
+  say('Drag MAX and MIN onto the bars.')}},
+{id:'p4',at:122.4,title:'Balance the hub: make A and C arrive together',how:'Drag the yellow hub up or down (and left or right). Watch the bars on the right. Goal: latency of A = latency of C.',
+ hint:'A is 8 and C is 6 now. Slide the hub down one square, to y = 3.',
+ build(done){grid(svg);const wl=E('g',{},svg),ng=E('g',{},svg);let L=[3,4],ok=false,moved=false;
+  panel(svg,790,40,200,420,'Latency');const bars=E('g',{},svg);
+  const hg=hubG(svg,3,4,YEL);
+  function render(){wl.innerHTML='';ng.innerHTML='';const e=treeEdges(L);for(const k in e){const hot=(k==='LA'||k==='LC');wire(wl,e[k],hot?YEL:BLUE2,hot?10:8)}
+    clkG(ng);SN.forEach(k=>sinkG(ng,k));hg.setAttribute('transform',`translate(${(L[0]-3)*60} ${-(L[1]-4)*60})`);
+    bars.innerHTML='';const a=latOf(L,'A'),c=latOf(L,'C');[['A',a,100],['C',c,190]].forEach(([k,val,y])=>{TX(bars,k,810,y+24,28,NAVY);E('rect',{x:845,y,width:Math.max(4,val*12),height:34,rx:8,fill:BLUE2},bars);TX(bars,String(val),845+val*12+8,y+26,22,NAVY)});
+    TX(bars,'|A − C| = '+Math.abs(a-c),810,320,26,a===c?BLUE:'#B88700');
+    if(a===c&&moved){say(`✔ A = C = ${a}. Their clocks arrive together!`,'ok');if(!ok){ok=true;done()}}else if(moved)say(`A = ${a}, C = ${c}. Keep going…`)}
+  drag(hg,{start(){return true},move(p){const nx=Math.min(6,Math.max(1,Math.round((p.x-50)/60))),ny=Math.min(5,Math.max(1,Math.round((520-p.y)/60)));if(nx!==L[0]||ny!==L[1]){L=[nx,ny];moved=true;render()}}});
+  render();say('Drag the hub. Goal: A and C equal.')}}
+];
+
+/* ---------- lesson gating ---------- */
+const LS='latency-skew-drag-v1';let state={passed:{}};try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.passed)state=s}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}};
+const v=document.getElementById('v'),taskEl=document.getElementById('task'),lockEl=document.getElementById('lock'),goBtn=document.getElementById('go');let cur=null;
+const nextT=()=>TASKS.find(t=>!state.passed[t.id]);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function drawBar(){const bar=document.getElementById('bar');bar.querySelectorAll('.dot').forEach(d=>d.remove());const D=v.duration||152.5;
+  TASKS.forEach((t,k)=>{const d=document.createElement('div');d.className='dot'+(state.passed[t.id]?' done':'');d.style.left=(t.at/D*100)+'%';d.textContent=k+1;d.title='Practice '+(k+1);bar.appendChild(d)})}
+function upd(){const n=TASKS.filter(t=>state.passed[t.id]).length;document.getElementById('st1').textContent='Practice '+n+' / '+TASKS.length+' complete';
+  const nx=nextT();document.getElementById('st2').textContent=nx?'Next practice at '+fmt(nx.at):'All practices complete — you can scrub freely';
+  document.getElementById('fill').style.width=((v.currentTime||0)/(v.duration||152.5)*100)+'%';
+  document.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('done',!!state.passed[TASKS[k].id]))}
+function openTask(t){cur=t;v.pause();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}const k=TASKS.indexOf(t)+1;
+  document.getElementById('ttag').textContent='Practice '+k+' of '+TASKS.length;document.getElementById('ttitle').textContent=t.title;document.getElementById('thow').textContent=t.how;
+  goBtn.hidden=!state.passed[t.id];lockEl.classList.add('on');taskEl.classList.add('on');startBuild(t);taskEl.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function startBuild(t){svg.innerHTML='';say('');t.build(()=>{state.passed[t.id]=true;save();upd();goBtn.hidden=false;goBtn.focus()})}
+goBtn.onclick=()=>{const t=cur;taskEl.classList.remove('on');lockEl.classList.remove('on');cur=null;if(v.currentTime<t.at+.05)v.currentTime=t.at+.05;
+  if(!nextT()&&t===TASKS[TASKS.length-1]){v.play()}else v.play();window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('hintb').onclick=()=>{if(cur)say('💡 '+cur.hint)};
+document.getElementById('resetb').onclick=()=>{if(cur){goBtn.hidden=!state.passed[cur.id];startBuild(cur)}};
+function tick(){if(!cur&&!v.paused&&!v.seeking){const nx=nextT();if(nx&&v.currentTime>=nx.at)openTask(nx)}upd();requestAnimationFrame(tick)}
+v.addEventListener('seeking',()=>{const nx=nextT();if(nx&&v.currentTime>nx.at+.3){v.currentTime=nx.at-.05;v.pause();setTimeout(()=>openTask(nx),50)}});
+v.addEventListener('ended',()=>{if(!nextT())document.getElementById('end').style.display='block'});
+v.addEventListener('loadedmetadata',drawBar);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen()};
+document.getElementById('reset').onclick=()=>{state={passed:{}};save();v.currentTime=0;taskEl.classList.remove('on');lockEl.classList.remove('on');document.getElementById('end').style.display='none';cur=null;drawBar();upd()};
+drawBar();upd();requestAnimationFrame(tick);
+</script></body></html>

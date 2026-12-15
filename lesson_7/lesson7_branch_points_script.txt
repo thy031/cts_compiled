@@ -1,0 +1,18 @@
+LESSON 7 · BRANCH POINTS - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Lesson seven: where does the clock split?
+[0:04.50]  Watch, then drag to try it.
+[0:08.60]  Here are three shapes: a corner, a crossing and a T. On the drawing, they all look like forks.
+[0:16.00]  Do not trust the strokes. Look at the connections instead.
+[0:22.00]  The corner has two edges. The crossing wires never touch. The T has three.
+[0:28.60]  Write the chip as a graph: points are nodes, wires are edges. The edges at a node are its degree.
+[0:35.40]  Degree one is a leaf: the clock ends. Degree two is a bend: the clock passes through.
+[0:43.00]  Degree three or more is a branch point. Find it and drop the pin.
+[0:50.60]  Now the algorithm: one pass over the edges. Each edge adds one to both of its ends.
+[0:58.00]  At the end, the degrees add up to twice the number of edges, because every edge has two ends.
+[1:05.00]  Your turn: eleven edges. What do the degrees add up to?
+[1:10.60]  On the example chip, a tree of twelve nodes and eleven edges has five merge points, each of degree three.
+[1:18.00]  Beware of bends. Find both branch points in this tree.
+[1:26.60]  Remember: count connections, not strokes. Degree three or more is a branch point.
+[1:34.00]  Great work. You have finished the clock tree lessons.

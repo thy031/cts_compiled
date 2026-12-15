@@ -1,0 +1,19 @@
+LESSON 5 · MEANS AND MEDIANS - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Lesson five: the method of means and medians.
+[0:04.50]  Watch, then drag to try it.
+[0:08.60]  Four sinks wait for the same clock. Which ones should share a branch?
+[0:15.00]  The median tells us who goes together. The mean tells us where to put each branch point.
+[0:21.40]  Then repeat inside each group. Match each idea to its job.
+[0:28.60]  Start with x. Project the sinks onto the x axis and read them from left to right.
+[0:35.40]  Split between the two middle ranks. The line goes at seven, halfway between four and ten.
+[0:43.00]  Your turn: find the median cut for six sinks.
+[0:50.60]  Now average x and y inside each group. The left mean is three, four. The right mean is thirteen, six.
+[0:58.00]  Average all four sinks and the root sits at eight, five. Each root edge is five across plus one up: six.
+[1:05.40]  Your turn: what is the mean x of six sinks?
+[1:12.60]  Repeat inside each group, switching to y. Every group ends with a single sink.
+[1:20.00]  The path to A is six plus three, nine. The path to D is six plus six, twelve.
+[1:27.00]  The spread is three. Path length is not delay, but it is a good first guess.
+[1:32.60]  Remember: the median splits, the mean places, and we repeat.
+[1:40.00]  Next: balance two subtrees exactly with a zero-skew merge.

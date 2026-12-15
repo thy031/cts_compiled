@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.950
+Lesson six: zero-skew merge.
+
+2
+00:00:04.500 --> 00:00:06.290
+Watch, then drag to try it.
+
+3
+00:00:08.600 --> 00:00:14.600
+One clock edge must wake two groups, A and B. Their roots are eight units apart, and each unit costs one.
+
+4
+00:00:16.000 --> 00:00:20.850
+With no delay inside, a junction halfway gives four and four. The skew is zero.
+
+5
+00:00:22.000 --> 00:00:27.490
+Now A hides four units of delay inside. Halfway, A arrives at eight and B at four. Skew four.
+
+6
+00:00:30.600 --> 00:00:35.790
+Move the junction one step towards the slower side. A drops to seven, B rises to five.
+
+7
+00:00:38.000 --> 00:00:42.650
+One more step: both arrive at six. One unit of movement closed two units of gap.
+
+8
+00:00:45.400 --> 00:00:48.650
+Your turn: drag the junction until both arrivals match.
+
+9
+00:00:52.600 --> 00:00:57.450
+Let s be the distance from A. A arrives at s plus four. B arrives at eight minus s.
+
+10
+00:01:00.000 --> 00:01:05.050
+Set them equal: s is the length, plus B's delay, minus A's delay, over two.
+
+11
+00:01:06.200 --> 00:01:08.460
+Your turn: A has six, B has none.
+
+12
+00:01:10.600 --> 00:01:15.740
+On a chip the route turns a corner: five across, three up. Its Manhattan length is eight.
+
+13
+00:01:18.000 --> 00:01:22.910
+Design brief: left delay one, right delay five. Predict the shorter side, then drag.
+
+14
+00:01:26.600 --> 00:01:32.560
+Remember: move towards the slower side, and s is length plus B's delay minus A's, over two.
+
+15
+00:01:34.000 --> 00:01:37.300
+Next: where does the clock actually split? Branch points.

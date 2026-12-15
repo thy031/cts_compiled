@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.210
+Lesson seven: where does the clock split?
+
+2
+00:00:04.500 --> 00:00:06.290
+Watch, then drag to try it.
+
+3
+00:00:08.600 --> 00:00:13.920
+Here are three shapes: a corner, a crossing and a T. On the drawing, they all look like forks.
+
+4
+00:00:16.000 --> 00:00:19.190
+Do not trust the strokes. Look at the connections instead.
+
+5
+00:00:22.000 --> 00:00:26.490
+The corner has two edges. The crossing wires never touch. The T has three.
+
+6
+00:00:28.600 --> 00:00:34.060
+Write the chip as a graph: points are nodes, wires are edges. The edges at a node are its degree.
+
+7
+00:00:35.400 --> 00:00:40.040
+Degree one is a leaf: the clock ends. Degree two is a bend: the clock passes through.
+
+8
+00:00:43.000 --> 00:00:46.540
+Degree three or more is a branch point. Find it and drop the pin.
+
+9
+00:00:50.600 --> 00:00:55.260
+Now the algorithm: one pass over the edges. Each edge adds one to both of its ends.
+
+10
+00:00:58.000 --> 00:01:03.000
+At the end, the degrees add up to twice the number of edges, because every edge has two ends.
+
+11
+00:01:05.000 --> 00:01:07.920
+Your turn: eleven edges. What do the degrees add up to?
+
+12
+00:01:10.600 --> 00:01:16.320
+On the example chip, a tree of twelve nodes and eleven edges has five merge points, each of degree three.
+
+13
+00:01:18.000 --> 00:01:21.250
+Beware of bends. Find both branch points in this tree.
+
+14
+00:01:26.600 --> 00:01:31.600
+Remember: count connections, not strokes. Degree three or more is a branch point.
+
+15
+00:01:34.000 --> 00:01:36.860
+Great work. You have finished the clock tree lessons.

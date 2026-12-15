@@ -1,0 +1,23 @@
+[0:00.00] Hook & Concept
+Welcome! Today we explore recursive H-trees—a classic way to deliver a clock signal to multiple registers at the exact same moment. Think of a branching water pipe where every split divides equally so every faucet opens together.
+[0:12.50] Lab Setup & Inputs
+Here is our chip: a 12-by-8 rectangle from (0, 0) to (12, 8). The diamond at the center (6, 4) is the clock root, CLK, and our four regular sinks—A, B, C, and D—sit at the quadrant centers with unit wire delay d = 1.   
+[0:26.00] Step 1: First-Level H Split
+Step one: draw the first H. Quarter the width of 12 to walk 3 units left to (3, 4) and 3 units right to (9, 4). Then quarter the height of 8 to walk 2 units up and down from each fork.   
+[0:39.00] Tracing Path D
+Follow D backward to CLK: 2 units down to (9, 4), then 3 units left to (6, 4). That is 5 units total. Because the other three branches are mirror images, all four arrivals equal 5, giving a skew of zero. Now try stepping through the layers yourself in the lab!   
+[0:55.50] Step 2: Recursive Depth & 16 Sinks
+Step two: recurse inside each quadrant. Set depth to 2. Each 6-by-4 quadrant splits by 1.5 horizontally and 1 vertically, adding 2.5 units to create 16 leaves at path length 7.5. Compare this to direct shortest routes on the same 16 sinks: inner sink F arrives at 2.5 while corner A arrives at 7.5—a skew of 5. The H-tree adds wire to nearby sinks so every arrival lands in one single bin at 7.5.   
+[1:25.00] Step 3: Displacing a Sink (Off-Grid Attachment)
+Step three: test an off-grid sink. In the lab, drag sink D from (9, 6) to (10, 7). It still belongs to the upper-right leaf at (9, 6), so we attach it horizontally then vertically: 1 across plus 1 up adds 2 units. D now arrives at 7 while A, B, and C stay at 5, creating a skew of 2. Your turn—move D to (10, 7) and verify the new skew!   
+[1:51.00] Step 4: Source Lead & Delay Scaling
+Step four: separate common delay from local skew. Shift CLK left to (4, 4). Every path gains a 2-unit shared lead, shifting arrivals from 5 and 7 to 7 and 9—yet 9 minus 7 is still a skew of 2. Next, change wire delay d from 1 to 0.25: arrivals scale to 1.75 and 2.25, and skew scales to 0.5.   
+[2:18.00] Step 5: Six-Sink Irregular Layout
+Step five: audit the six-sink teaching layout at depth 1. B and D attach with 2 units to arrive at 7; A, C, and E add 3 to arrive at 8; and F at (6, 3) breaks ties east and south to attach with 4 units, arriving last at 9.   
+[2:36.00] Three Pitfalls to Remember
+Three pitfalls to remember:
+One: never use straight-line Euclidean distance—wires follow Manhattan grid steps.
+Two: crossing lines on paper do not create shortcuts—connections follow explicit parent edges.
+Three: adding deeper H-tree levels blindly on irregular layouts adds empty branches and may not lower skew.   
+[2:58.00] Wrap-Up & Next Lesson
+Great job! You can now build a recursive H-tree, trace attachments, and separate insertion delay from skew. Up next: the Method of Means and Medians, where we partition irregular sinks instead of using fixed quadrants.  

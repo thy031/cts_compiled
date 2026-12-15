@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:05.480
+Welcome! Today's question: does the clock reach every flip-flop at the same time?
+
+2
+00:00:05.730 --> 00:00:10.800
+Think of a relay race. Every runner starts together, but each one runs a different distance.
+
+3
+00:00:11.500 --> 00:00:18.010
+Here is our chip: a grid 12 wide and 8 tall. The yellow pentagon is the clock source, CLK, at 6, 4.
+
+4
+00:00:18.300 --> 00:00:24.770
+The six blue dots A to F are sinks, the flip-flops that need the clock. Each wire step costs 1 unit of delay.
+
+5
+00:00:25.500 --> 00:00:30.260
+Wires run along the grid, so we measure with Manhattan distance, not a straight line.
+
+6
+00:00:31.300 --> 00:00:37.650
+From CLK to A: 5 across plus 3 up equals 8. The straight-line shortcut of about 5.8 is a trap.
+
+7
+00:00:39.500 --> 00:00:44.510
+Latency is the time the clock needs to reach one sink. Add up every wire length on the way.
+
+8
+00:00:45.300 --> 00:00:51.120
+Watch: drag a wire from CLK to the hub. That is 3. Then drag from the hub to A. That is 5.
+
+9
+00:00:51.800 --> 00:00:56.250
+So the latency of A is 3 plus 5 equals 8. Now you try the same drag!
+
+10
+00:01:01.500 --> 00:01:06.870
+Do the same for every sink: C is 6, B is 5, D is 3, E is 2, and F is 1.
+
+11
+00:01:07.300 --> 00:01:11.050
+Look at the bars: the longer the path, the later the clock arrives.
+
+12
+00:01:13.800 --> 00:01:16.820
+Drag each latency number onto its sink. Your turn!
+
+13
+00:01:21.500 --> 00:01:27.270
+Skew is the gap between the last and the first arrival: skew equals max latency minus min latency.
+
+14
+00:01:27.800 --> 00:01:33.370
+The tallest bar is A with 8. The shortest is F with 1. So skew is 8 minus 1 equals 7.
+
+15
+00:01:34.800 --> 00:01:39.350
+Our target is a skew of 2 or less. Drag the flags to find max and min yourself!
+
+16
+00:01:41.500 --> 00:01:46.840
+How do we shrink skew? Move a hub. Slide the hub down from 3,4 to 3,3.
+
+17
+00:01:48.300 --> 00:01:52.410
+Now A and C are both exactly 8 wires away. Their clocks arrive together.
+
+18
+00:01:55.800 --> 00:01:58.650
+Try dragging the hub yourself and watch the two bars.
+
+19
+00:02:03.500 --> 00:02:05.310
+Three pitfalls to remember.
+
+20
+00:02:07.800 --> 00:02:11.460
+One: don't use straight-line distance. Use Manhattan.
+
+21
+00:02:11.800 --> 00:02:14.360
+Two: never compare sinks without a tree.
+
+22
+00:02:15.200 --> 00:02:17.800
+Three: buffers add delay too, so count them.
+
+23
+00:02:19.000 --> 00:02:23.530
+Great work! You can now walk a tree, add up latency, and find skew.
+
+24
+00:02:25.300 --> 00:02:28.600
+Up next: grow a classic H-tree to balance every sink.

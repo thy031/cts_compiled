@@ -1,0 +1,33 @@
+CLOCK TREES: THE BIG PICTURE - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Clock trees in three minutes: the big picture before we dive in.
+[0:05.90]  Six short lessons. Each one ends with a quick quiz.
+[0:10.60]  A chip has one clock source and thousands of flip-flops, called sinks.
+[0:16.90]  They should all see the clock edge at the same moment, like runners starting a race together.
+[0:23.60]  But wires have different lengths, so the clock arrives early at some sinks and late at others.
+[0:32.60]  Latency is the time the clock needs to reach one sink.
+[0:39.80]  Skew is the gap between the latest and the earliest arrival.
+[0:46.80]  Our goal: skew as close to zero as possible.
+[0:52.60]  Here is our road map: six lessons, from measuring skew to building balanced trees.
+[0:59.20]  Let's take a quick look at each one, with a mini quiz.
+[1:06.60]  Lesson two: measure. Wires follow the grid, so we use Manhattan distance.
+[1:14.00]  Each sink gets a latency. Here the slowest is six, and the fastest is one.
+[1:21.00]  So skew is six minus one: five. Your turn: find the max and the min.
+[1:28.60]  Lesson three: share wire with a hub. The clock goes to the hub first, then branches.
+[1:35.80]  Path to A: three plus five equals eight, not the straight-line five point eight.
+[1:42.80]  Slide the hub down and A and C match. Quick check: what is A's latency?
+[1:50.60]  Lesson four: the H-tree. Split left and right, then up and down.
+[1:58.00]  Every sink is five wire units from the root, so all four arrive together: skew zero.
+[2:05.40]  Move one sink and its leg grows. Predict the new latency.
+[2:12.60]  Lesson five: means and medians decide how to group the sinks.
+[2:19.60]  The median splits the sinks into two equal groups. The mean tells us where each branch point goes.
+[2:27.20]  Repeat inside each group. Match each idea to its job.
+[2:34.60]  Lesson six: zero-skew merge. If one subtree is slower, move the junction towards it.
+[2:42.20]  Route length eight, subtree A has delay four: put the junction two steps from A, and both arrive at six.
+[2:50.00]  Drag the junction and balance the two bars.
+[2:56.60]  Lesson seven: where does the clock split? Count the connections at each node.
+[3:04.00]  Degree three or more means a branch point. A bend has degree two and does not split.
+[3:12.00]  Place the split pin on the branch point.
+[3:18.60]  Now you have the big picture: measure, share, balance, group, merge, and find branch points.
+[3:26.40]  Pick any lesson to dive deeper. Good luck!

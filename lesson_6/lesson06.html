@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title id="doc-title">EDA CTS Lesson · Interactive & Python Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="badge-star">★</span>
+        <span data-i18n="brand">EDA CTS Capstone · Lessons 2–7</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite (index)</a>
+        <a href="../toc.html" class="btn btn-amber btn-sm" data-i18n="navToc">📚 Table of Contents</a>
+        <a href="../lesson_2/lesson02.html" data-nav="l2">L2</a>
+        <a href="../lesson_3/lesson03.html" data-nav="l3">L3</a>
+        <a href="../lesson_4/lesson04.html" data-nav="l4">L4</a>
+        <a href="../lesson_5/lesson05.html" data-nav="l5">L5</a>
+        <a href="../lesson_6/lesson06.html" data-nav="l6">L6</a>
+        <a href="../lesson_7/lesson07.html" data-nav="l7">L7</a>
+      </nav>
+      <div class="lang-switch" role="tablist" aria-label="Language Switch">
+        <button type="button" data-ui-lang="en" aria-selected="true">EN</button>
+        <button type="button" data-ui-lang="zh" aria-selected="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow" id="lesson-eyebrow">Lesson Dedicated Page</span>
+      <h1><span class="grad-text" id="lesson-title"></span></h1>
+      <p class="lead" id="lesson-sub"></p>
+      <div class="formula-strip" style="margin-bottom:1rem">
+        <span class="formula-chip" id="lesson-formula"></span>
+      </div>
+      <div class="repo-links">
+        <a class="btn btn-green btn-sm" href="../index.html">← Back to Main Course Page</a>
+        <a class="btn btn-primary btn-sm" id="btn-live-tut" href="#" target="_blank" rel="noopener" data-i18n="openLiveTut">Live Tutorial ↗</a>
+        <a class="btn btn-sm" id="btn-gh-repo" href="#" target="_blank" rel="noopener" data-i18n="openGithub">GitHub Repo ↗</a>
+        <a class="btn btn-amber btn-sm" href="../toc.html" data-i18n="backToc">↑ Table of Contents</a>
+      </div>
+    </section>
+
+    <!-- LESSON VIDEO WITH AUTO-PAUSE STOP CHECKPOINTS -->
+    <section class="card" id="lesson-video">
+      <div class="video-toolbar">
+        <div>
+          <span class="eyebrow" id="vid-eyebrow">Narrated Lesson Video · Auto-Pause Checkpoints</span>
+          <h2 style="margin:0.15rem 0 0" id="vid-heading">Video & Interactive Checkpoints</h2>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-amber btn-sm" id="btn-play-lesson-vid">▶ Play / Resume Video</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-checkpoints">↺ Reset Stop Checkpoints</button>
+          <button type="button" class="btn btn-sm" id="btn-fs" data-i18n="btnFs">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="video-stage" id="video-stage">
+        <video id="lesson-video-el" controls playsinline preload="metadata">
+          <track id="track-en" kind="subtitles" srclang="en" label="English" default />
+          <track id="track-zh" kind="subtitles" srclang="zh" label="中文" />
+          Your browser does not support HTML5 video.
+        </video>
+
+        <div class="video-quiz-overlay" id="cp-overlay" hidden>
+          <div class="cp-modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--pink);text-transform:uppercase" id="cp-tag">Stop Checkpoint</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--soft)" id="cp-time-badge">0:00</span>
+            </div>
+            <h3 style="margin:0.35rem 0 0.35rem;font-size:1.15rem" id="cp-q"></h3>
+            <p style="margin:0 0 0.75rem;font-size:0.86rem;color:var(--soft)" id="cp-hint"></p>
+            <div style="display:flex;flex-direction:column;gap:0.5rem" id="cp-opts"></div>
+            <div style="margin-top:0.75rem;font-weight:700;font-size:0.88rem" id="cp-feedback"></div>
+            <div style="margin-top:0.85rem;display:flex;justify-content:flex-end">
+              <button type="button" class="btn btn-primary btn-sm" id="cp-continue" hidden>▶ Continue Video</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint-bar">
+        <div class="cp-pills" id="cp-pills"></div>
+        <div style="font-size:0.84rem;font-weight:700;color:var(--soft)" id="cp-status">
+          Click any checkpoint pill or play the video to test your understanding.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 12x8 DRAG LAB -->
+    <section class="card" id="compiled-lab">
+      <span class="eyebrow" data-i18n="labEyebrow">Interactive Manhattan Routing Grid</span>
+      <h2 style="margin:0.15rem 0 0.35rem" id="lab-heading">Interactive Drag Lab (12×8 Grid)</h2>
+      <p style="margin:0 0 0.85rem;color:var(--soft)" data-i18n-html="labLead">
+        <strong>Drag the yellow Steiner hub / merge tap or any blue sink (A–F)</strong> directly on the 12×8 grid to watch Manhattan latency, clock skew, H-tree quadrants, MMM cuts, zero-skew tap points, and node degrees update live.
+      </p>
+
+      <div class="metrics-bar">
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m1">Max Latency</div><div class="metric-val bad-txt" id="val-m1">—</div></div>
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m2">Min Latency</div><div class="metric-val ok-txt" id="val-m2">—</div></div>
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m3">Global Skew</div><div class="metric-val warn-txt" id="val-m3">—</div></div>
+        <div class="metric-box"><div class="metric-lbl" id="lbl-m4">Active Metric</div><div class="metric-val" id="val-m4">—</div></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-sm" id="btn-nudge-up" data-i18n="btnNudgeUp">Hub Y +0.5 ↑</button>
+        <button type="button" class="btn btn-sm" id="btn-nudge-down" data-i18n="btnNudgeDown">Hub Y −0.5 ↓</button>
+        <button type="button" class="btn btn-sm" id="btn-nudge-left" data-i18n="btnNudgeLeft">Hub X −0.5 ←</button>
+        <button type="button" class="btn btn-sm" id="btn-nudge-right" data-i18n="btnNudgeRight">Hub X +0.5 →</button>
+        <button type="button" class="btn btn-pink btn-sm" id="btn-lab-reset" data-i18n="btnResetLab">↺ Reset Coordinates</button>
+      </div>
+
+      <div class="step-banner" id="lab-banner"></div>
+
+      <div class="lab-split">
+        <div>
+          <svg id="cts-svg" viewBox="0 0 640 430" role="img" aria-label="Interactive CTS 12 by 8 chip grid"></svg>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:#0A2A66"></i>CLK Root (6,4)</span>
+            <span><i class="legend-dot" style="background:#FACC15;border:1px solid #854D0E"></i>Steiner Hub / Merge Tap</span>
+            <span><i class="legend-dot" style="background:#3D7BFF"></i>Register Sinks (A–F)</span>
+            <span><i class="legend-dot" style="background:#FF5C93"></i>Selected / Branch Node</span>
+          </div>
+        </div>
+
+        <div class="inspector-box">
+          <h3 style="margin:0 0 0.45rem;font-size:1.1rem" id="insp-title">Selected Node</h3>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0.65rem 0.8rem;line-height:1.55" id="insp-math"></div>
+          <h4 style="margin:0.9rem 0 0.35rem;font-size:0.92rem;color:var(--soft)" data-i18n="inspListTitle">Live Sink & Node Inspector (Click to Highlight)</h4>
+          <div class="sink-list" id="sink-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN-BROWSER PYTHON LAB -->
+    <section class="card" id="python-lab">
+      <span class="eyebrow" data-i18n="pyEyebrow">In-Browser Python Verification Lab</span>
+      <h2 style="margin:0.15rem 0 0.35rem" id="py-heading">Live Python Lab</h2>
+      <p style="margin:0 0 0.85rem;color:var(--soft)" data-i18n="pyLead">
+        Inspect, edit, and run the reference algorithm in your browser. Verify assertions and numeric diagnostics immediately.
+      </p>
+
+      <div class="py-toolbar">
+        <div class="py-tabs" id="py-tabs">
+          <button type="button" class="py-tab active" id="py-tab-btn"></button>
+        </div>
+        <div style="display:flex;gap:0.45rem">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-run-py" data-i18n="btnRunPy">▶ Run Python</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-py" data-i18n="btnResetPy">↺ Reset Sample</button>
+        </div>
+      </div>
+
+      <div class="py-grid">
+        <textarea id="py-editor" spellcheck="false" aria-label="Python code editor"></textarea>
+        <pre id="py-output">Click "▶ Run Python" to execute the active CTS lesson module and check assertions.</pre>
+      </div>
+    </section>
+
+    <!-- BOTTOM LESSON PAGER -->
+    <section class="card lesson-pager">
+      <a class="btn btn-sm" id="btn-prev-lesson" href="../index.html">← Previous</a>
+      <a class="btn btn-green btn-sm" href="../index.html">🏠 Back to Main Page</a>
+      <a class="btn btn-amber btn-sm" href="../toc.html" data-i18n="backToc">↑ Table of Contents</a>
+      <a class="btn btn-primary btn-sm" id="btn-next-lesson" href="../index.html">Next →</a>
+    </section>
+  </main>
+
+  <script src="../app.js"></script>
+  <script>
+    /* ======================================================================
+       PASTE THE SPECIFIC LESSON_CFG OBJECT FROM SECTION 2 HERE
+       ====================================================================== */
+    const LESSON_CFG = {
+      id: "l6", num: 6,
+      prevHref: "../lesson_5/lesson05.html", nextHref: "../lesson_7/lesson07.html",
+      videoSrc: "lesson6_zero_skew_narrated.mp4",
+      vttEn: "lesson6.en.vtt",
+      vttZh: "lesson6.zh.vtt",
+      liveUrl: "https://gateultra.github.io/cts-lesson6/",
+      repoUrl: "https://github.com/GateUltra/cts-lesson6",
+      formula: "s = (L + d_B − d_A) / 2   (0 ≤ s ≤ L)",
+      enTitle: "Lesson 6 · Zero-Skew Pairwise Merge",
+      zhTitle: "第 6 课 · 零偏斜成对合并算法",
+      enSub: "Equalize unequal subtree delays dA and dB across a Manhattan wire of length L by solving s + dA = (L − s) + dB.",
+      zhSub: "针对子树延迟不等 (dA ≠ dB) 的两个分支，在长度为 L 的曼哈顿路径上求解 s + dA = (L − s) + dB 实现零偏斜合并。",
+      checkpoints: [
+        {
+          at: 30.0, label: "0:30 · Tapping point s", zhLabel: "0:30 · 合并抽头位置 s",
+          q: "If L = 8, d_A = 4, and d_B = 0, how far from subtree A should the zero-skew tap be placed?",
+          zhQ: "若 L = 8、d_A = 4、d_B = 0，零偏斜合并抽头距离子树 A 多远？",
+          hint: "s = (8 + 0 − 4) / 2", zhHint: "s = (8 + 0 − 4) / 2",
+          options: ["2.0 units", "4.0 units", "6.0 units"], zhOptions: ["2.0 单位", "4.0 单位", "6.0 单位"], answer: 0,
+          whyWrong: ["", "4.0 is the midpoint, leaving skew = 4.", "6.0 is the distance from B, not A."],
+          zhWhyWrong: ["", "4.0 是几何中点，会留下 4 的偏斜。", "6.0 是距离 B 的长度，而非距离 A。"],
+          okMsg: "Correct: s = 2.0 from A (2 + 4 = 6) and 6.0 from B (6 + 0 = 6).", zhOkMsg: "正确：距 A 为 2.0（2+4=6），距 B 为 6.0（6+0=6）。"
+        }
+      ]
+    };
+
+    /* ======================================================================
+       SHARED PAGE HYDRATION & AUTO-PAUSE CHECKPOINT ENGINE
+       ====================================================================== */
+    (function bootstrapLessonPage(cfg) {
+      document.title = `${cfg.enTitle} · Interactive & Python Lab`;
+      document.getElementById("lesson-eyebrow").textContent = `Lesson ${cfg.num} of 7 · Dedicated Lesson Page`;
+      document.getElementById("lesson-formula").textContent = cfg.formula;
+      document.getElementById("btn-live-tut").href = cfg.liveUrl;
+      document.getElementById("btn-gh-repo").href = cfg.repoUrl;
+      document.getElementById("lab-heading").textContent = `Lesson ${cfg.num} Interactive Drag Lab (12×8 Grid)`;
+      document.getElementById("py-heading").textContent = `Lesson ${cfg.num} Live Python Lab`;
+
+      const tabBtn = document.getElementById("py-tab-btn");
+      tabBtn.dataset.lesson = cfg.id;
+      tabBtn.textContent = cfg.enTitle;
+
+      document.querySelectorAll("[data-nav]").forEach(a => {
+        a.classList.toggle("active-nav", a.dataset.nav === cfg.id);
+      });
+
+      const prevBtn = document.getElementById("btn-prev-lesson");
+      const nextBtn = document.getElementById("btn-next-lesson");
+      if (cfg.prevHref) prevBtn.href = cfg.prevHref;
+      else { prevBtn.href = "../index.html"; prevBtn.textContent = "🏠 Course Intro"; }
+      if (cfg.nextHref) nextBtn.href = cfg.nextHref;
+      else { nextBtn.href = "../index.html"; nextBtn.textContent = "🏠 Course Summary"; }
+
+      const video = document.getElementById("lesson-video-el");
+      const overlay = document.getElementById("cp-overlay");
+      const cpTag = document.getElementById("cp-tag");
+      const cpTimeBadge = document.getElementById("cp-time-badge");
+      const cpQ = document.getElementById("cp-q");
+      const cpHint = document.getElementById("cp-hint");
+      const cpOpts = document.getElementById("cp-opts");
+      const cpFeedback = document.getElementById("cp-feedback");
+      const cpContinue = document.getElementById("cp-continue");
+      const cpPills = document.getElementById("cp-pills");
+      const cpStatus = document.getElementById("cp-status");
+
+      video.src = cfg.videoSrc;
+      document.getElementById("track-en").src = cfg.vttEn;
+      document.getElementById("track-zh").src = cfg.vttZh;
+
+      const triggered = new Set();
+      const solved = new Set();
+      let activeIdx = null;
+      let lastTime = 0;
+
+      const fmtTime = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+
+      function renderPills() {
+        const isZh = (window.currentLang || "en") === "zh";
+        cpPills.innerHTML = cfg.checkpoints.map((cp, i) => {
+          const done = solved.has(i);
+          const lbl = isZh ? cp.zhLabel : cp.label;
+          return `<button type="button" class="btn btn-sm ${done ? "btn-green" : ""}" data-jump-cp="${i}">${done ? "✔ " : "⏸ "}${lbl}</button>`;
+        }).join("");
+
+        cpPills.querySelectorAll("[data-jump-cp]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.jumpCp);
+            video.currentTime = Math.max(0, cfg.checkpoints[idx].at - 0.15);
+            openCheckpoint(idx);
+          });
+        });
+      }
+
+      function openCheckpoint(idx) {
+        const cp = cfg.checkpoints[idx];
+        const isZh = (window.currentLang || "en") === "zh";
+        activeIdx = idx;
+        triggered.add(idx);
+        video.pause();
+
+        cpTag.textContent = isZh ? `视频暂停检查点 ${idx + 1} / ${cfg.checkpoints.length}` : `Stop Checkpoint ${idx + 1} of ${cfg.checkpoints.length}`;
+        cpTimeBadge.textContent = fmtTime(cp.at);
+        cpQ.textContent = isZh ? cp.zhQ : cp.q;
+        cpHint.textContent = isZh ? `提示：${cp.zhHint}` : `Hint: ${cp.hint}`;
+        cpFeedback.textContent = "";
+        cpContinue.hidden = !solved.has(idx);
+        cpContinue.textContent = isZh ? "▶ 继续播放视频" : "▶ Continue Video";
+
+        const opts = isZh ? cp.zhOptions : cp.options;
+        cpOpts.innerHTML = opts.map((opt, oi) =>
+          `<button type="button" class="btn btn-sm" style="justify-content:flex-start;text-align:left" data-cp-opt="${oi}">${opt}</button>`
+        ).join("");
+
+        cpOpts.querySelectorAll("[data-cp-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosen = Number(btn.dataset.cpOpt);
+            if (chosen === cp.answer) {
+              solved.add(idx);
+              btn.classList.add("btn-green");
+              cpFeedback.style.color = "#136B44";
+              cpFeedback.textContent = "✔ " + (isZh ? cp.zhOkMsg : cp.okMsg);
+              cpContinue.hidden = false;
+              renderPills();
+            } else {
+              btn.classList.add("btn-pink");
+              cpFeedback.style.color = "#9E1B4B";
+              cpFeedback.textContent = "✘ " + (isZh ? cp.zhWhyWrong[chosen] : cp.whyWrong[chosen]);
+            }
+          });
+        });
+
+        overlay.hidden = false;
+        cpStatus.textContent = isZh
+          ? `已在 ${fmtTime(cp.at)} 自动暂停 — 完成答题后继续播放。`
+          : `Auto-paused at ${fmtTime(cp.at)} — answer the checkpoint to continue.`;
+      }
+
+      video.addEventListener("timeupdate", () => {
+        const cur = video.currentTime;
+        cfg.checkpoints.forEach((cp, i) => {
+          if (cur < cp.at - 1.0 && triggered.has(i) && !solved.has(i)) triggered.delete(i);
+          if (!triggered.has(i) && lastTime < cp.at && cur >= cp.at) openCheckpoint(i);
+        });
+        lastTime = cur;
+      });
+
+      cpContinue.addEventListener("click", () => {
+        overlay.hidden = true;
+        activeIdx = null;
+        video.play();
+      });
+
+      document.getElementById("btn-play-lesson-vid").addEventListener("click", () => {
+        if (!overlay.hidden) return;
+        if (video.paused) video.play();
+        else video.pause();
+      });
+
+      document.getElementById("btn-reset-checkpoints").addEventListener("click", () => {
+        triggered.clear();
+        solved.clear();
+        overlay.hidden = true;
+        activeIdx = null;
+        lastTime = 0;
+        video.currentTime = 0;
+        renderPills();
+      });
+
+      document.getElementById("btn-fs").addEventListener("click", () => {
+        const stage = document.getElementById("video-stage");
+        if (stage.requestFullscreen) stage.requestFullscreen();
+      });
+
+      const origApply = window.applyLanguage;
+      window.applyLanguage = function(lang) {
+        if (origApply) origApply(lang);
+        const isZh = lang === "zh";
+        document.getElementById("lesson-title").textContent = isZh ? cfg.zhTitle : cfg.enTitle;
+        document.getElementById("lesson-sub").textContent = isZh ? cfg.zhSub : cfg.enSub;
+        if (video.textTracks && video.textTracks.length >= 2) {
+          video.textTracks[0].mode = isZh ? "disabled" : "showing";
+          video.textTracks[1].mode = isZh ? "showing" : "disabled";
+        }
+        renderPills();
+        if (activeIdx !== null && !overlay.hidden) openCheckpoint(activeIdx);
+      };
+
+      if (window.initLab) initLab(cfg.id);
+      if (window.initPythonLab) initPythonLab(cfg.id);
+      if (window.applyLanguage) window.applyLanguage(window.currentLang || "en");
+    })(LESSON_CFG);
+  </script>
+</body>
+</html>

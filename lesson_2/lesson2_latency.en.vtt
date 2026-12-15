@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.180
+Lesson two: how long does the clock take to reach each sink?
+
+2
+00:00:04.430 --> 00:00:06.210
+Watch, then drag to try it.
+
+3
+00:00:08.600 --> 00:00:12.910
+Here is our chip: a grid twelve wide and eight tall. The star is the clock source.
+
+4
+00:00:14.900 --> 00:00:19.790
+Six sinks, A to F, need the clock. Each wire step costs one unit of delay.
+
+5
+00:00:24.600 --> 00:00:29.160
+Wires run along the grid, so we measure with Manhattan distance: across plus up.
+
+6
+00:00:32.200 --> 00:00:37.740
+From the clock to A: three across plus one and a half up equals four point five. The straight line is a trap.
+
+7
+00:00:39.900 --> 00:00:42.110
+Your turn: what is the latency of B?
+
+8
+00:00:46.600 --> 00:00:52.800
+Do it for every sink: A is 4.5, B is 5, C is 6, D is 3, E is 2, F is 1.
+
+9
+00:00:53.400 --> 00:00:56.190
+The longer the path, the later the clock arrives.
+
+10
+00:00:58.900 --> 00:01:01.070
+Find the latest and the earliest sink.
+
+11
+00:01:04.600 --> 00:01:08.830
+Skew is the gap between the latest and the earliest arrival: max minus min.
+
+12
+00:01:11.800 --> 00:01:15.650
+Six minus one equals five. We want this close to zero.
+
+13
+00:01:17.400 --> 00:01:20.900
+Now experiment: move the sinks and get the skew down to three.
+
+14
+00:01:22.600 --> 00:01:27.370
+Great! You can now compute latency, find max and min, and read the skew.
+
+15
+00:01:29.900 --> 00:01:33.090
+Next: sharing wires with a hub to balance the tree.

@@ -1,0 +1,27 @@
+LATENCY AND SKEW — narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Welcome! Today's question: does the clock reach every flip-flop at the same time?
+[0:05.73]  Think of a relay race. Every runner starts together, but each one runs a different distance.
+[0:11.50]  Here is our chip: a grid 12 wide and 8 tall. The yellow pentagon is the clock source, CLK, at 6, 4.
+[0:18.30]  The six blue dots A to F are sinks, the flip-flops that need the clock. Each wire step costs 1 unit of delay.
+[0:25.50]  Wires run along the grid, so we measure with Manhattan distance, not a straight line.
+[0:31.30]  From CLK to A: 5 across plus 3 up equals 8. The straight-line shortcut of about 5.8 is a trap.
+[0:39.50]  Latency is the time the clock needs to reach one sink. Add up every wire length on the way.
+[0:45.30]  Watch: drag a wire from CLK to the hub. That is 3. Then drag from the hub to A. That is 5.
+[0:51.80]  So the latency of A is 3 plus 5 equals 8. Now you try the same drag!
+[1:01.50]  Do the same for every sink: C is 6, B is 5, D is 3, E is 2, and F is 1.
+[1:07.30]  Look at the bars: the longer the path, the later the clock arrives.
+[1:13.80]  Drag each latency number onto its sink. Your turn!
+[1:21.50]  Skew is the gap between the last and the first arrival: skew equals max latency minus min latency.
+[1:27.80]  The tallest bar is A with 8. The shortest is F with 1. So skew is 8 minus 1 equals 7.
+[1:34.80]  Our target is a skew of 2 or less. Drag the flags to find max and min yourself!
+[1:41.50]  How do we shrink skew? Move a hub. Slide the hub down from 3,4 to 3,3.
+[1:48.30]  Now A and C are both exactly 8 wires away. Their clocks arrive together.
+[1:55.80]  Try dragging the hub yourself and watch the two bars.
+[2:03.50]  Three pitfalls to remember.
+[2:07.80]  One: don't use straight-line distance. Use Manhattan.
+[2:11.80]  Two: never compare sinks without a tree.
+[2:15.20]  Three: buffers add delay too, so count them.
+[2:19.00]  Great work! You can now walk a tree, add up latency, and find skew.
+[2:25.30]  Up next: grow a classic H-tree to balance every sink.

@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.500
+Clock trees in three minutes: the big picture before we dive in.
+
+2
+00:00:05.900 --> 00:00:09.010
+Six short lessons. Each one ends with a quick quiz.
+
+3
+00:00:10.600 --> 00:00:14.430
+A chip has one clock source and thousands of flip-flops, called sinks.
+
+4
+00:00:16.900 --> 00:00:21.390
+They should all see the clock edge at the same moment, like runners starting a race together.
+
+5
+00:00:23.600 --> 00:00:28.530
+But wires have different lengths, so the clock arrives early at some sinks and late at others.
+
+6
+00:00:32.600 --> 00:00:35.700
+Latency is the time the clock needs to reach one sink.
+
+7
+00:00:39.800 --> 00:00:42.990
+Skew is the gap between the latest and the earliest arrival.
+
+8
+00:00:46.800 --> 00:00:49.960
+Our goal: skew as close to zero as possible.
+
+9
+00:00:52.600 --> 00:00:57.360
+Here is our road map: six lessons, from measuring skew to building balanced trees.
+
+10
+00:00:59.200 --> 00:01:02.050
+Let's take a quick look at each one, with a mini quiz.
+
+11
+00:01:06.600 --> 00:01:11.160
+Lesson two: measure. Wires follow the grid, so we use Manhattan distance.
+
+12
+00:01:14.000 --> 00:01:18.350
+Each sink gets a latency. Here the slowest is six, and the fastest is one.
+
+13
+00:01:21.000 --> 00:01:25.080
+So skew is six minus one: five. Your turn: find the max and the min.
+
+14
+00:01:28.600 --> 00:01:33.160
+Lesson three: share wire with a hub. The clock goes to the hub first, then branches.
+
+15
+00:01:35.800 --> 00:01:40.670
+Path to A: three plus five equals eight, not the straight-line five point eight.
+
+16
+00:01:42.800 --> 00:01:46.650
+Slide the hub down and A and C match. Quick check: what is A's latency?
+
+17
+00:01:50.600 --> 00:01:54.630
+Lesson four: the H-tree. Split left and right, then up and down.
+
+18
+00:01:58.000 --> 00:02:03.240
+Every sink is five wire units from the root, so all four arrive together: skew zero.
+
+19
+00:02:05.400 --> 00:02:08.910
+Move one sink and its leg grows. Predict the new latency.
+
+20
+00:02:12.600 --> 00:02:16.100
+Lesson five: means and medians decide how to group the sinks.
+
+21
+00:02:19.600 --> 00:02:24.890
+The median splits the sinks into two equal groups. The mean tells us where each branch point goes.
+
+22
+00:02:27.200 --> 00:02:30.490
+Repeat inside each group. Match each idea to its job.
+
+23
+00:02:34.600 --> 00:02:39.690
+Lesson six: zero-skew merge. If one subtree is slower, move the junction towards it.
+
+24
+00:02:42.200 --> 00:02:48.200
+Route length eight, subtree A has delay four: put the junction two steps from A, and both arrive at six.
+
+25
+00:02:50.000 --> 00:02:52.610
+Drag the junction and balance the two bars.
+
+26
+00:02:56.600 --> 00:03:00.850
+Lesson seven: where does the clock split? Count the connections at each node.
+
+27
+00:03:04.000 --> 00:03:08.230
+Degree three or more means a branch point. A bend has degree two and does not split.
+
+28
+00:03:12.000 --> 00:03:14.340
+Place the split pin on the branch point.
+
+29
+00:03:18.600 --> 00:03:24.250
+Now you have the big picture: measure, share, balance, group, merge, and find branch points.
+
+30
+00:03:26.400 --> 00:03:29.220
+Pick any lesson to dive deeper. Good luck!

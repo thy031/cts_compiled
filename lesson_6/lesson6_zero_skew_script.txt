@@ -1,0 +1,18 @@
+LESSON 6 · ZERO-SKEW MERGE - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Lesson six: zero-skew merge.
+[0:04.50]  Watch, then drag to try it.
+[0:08.60]  One clock edge must wake two groups, A and B. Their roots are eight units apart, and each unit costs one.
+[0:16.00]  With no delay inside, a junction halfway gives four and four. The skew is zero.
+[0:22.00]  Now A hides four units of delay inside. Halfway, A arrives at eight and B at four. Skew four.
+[0:30.60]  Move the junction one step towards the slower side. A drops to seven, B rises to five.
+[0:38.00]  One more step: both arrive at six. One unit of movement closed two units of gap.
+[0:45.40]  Your turn: drag the junction until both arrivals match.
+[0:52.60]  Let s be the distance from A. A arrives at s plus four. B arrives at eight minus s.
+[1:00.00]  Set them equal: s is the length, plus B's delay, minus A's delay, over two.
+[1:06.20]  Your turn: A has six, B has none.
+[1:10.60]  On a chip the route turns a corner: five across, three up. Its Manhattan length is eight.
+[1:18.00]  Design brief: left delay one, right delay five. Predict the shorter side, then drag.
+[1:26.60]  Remember: move towards the slower side, and s is length plus B's delay minus A's, over two.
+[1:34.00]  Next: where does the clock actually split? Branch points.

@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="en" data-asset-base="../../../../assets/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clock Tree Synthesis: Latency & Skew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E9F7FF;
+      --card: #FFFFFF;
+      --ink: #1F2A5A;
+      --soft: #5C6B9C;
+      --line: #DCE7FF;
+      --pink: #FF5C93;
+      --blue: #3D7BFF;
+      --green: #2BBF7E;
+      --amber: #FFB300;
+      --purple: #9B5DFF;
+      --shadow: 0 12px 30px rgba(31, 42, 90, 0.10);
+      --r: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #CBEBFF 0%, #EEF9FF 45%, #FFF7DC 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: 'Fredoka', system-ui, sans-serif; letter-spacing: -0.01em; }
+    code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Native WebVTT Cue Styling */
+    video::cue {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: clamp(15px, 2.6vh, 28px);
+      font-weight: 600;
+      line-height: 1.35;
+      color: #FFFFFF;
+      background: rgba(18, 25, 56, 0.84);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .badge-star {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--amber));
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+    .nav-links { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--soft);
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .nav-links a:hover { background: #F1F6FF; color: var(--ink); }
+    .lang-switch { display: flex; background: #EEF3FF; padding: 3px; border-radius: 999px; }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--soft);
+      font-family: inherit;
+    }
+    .lang-switch button[aria-selected="true"] {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(31, 42, 90, 0.12);
+    }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #FFE5EF;
+      color: var(--pink);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    .hero h1 { margin: 0.2rem 0 0.6rem; font-size: clamp(1.95rem, 4vw, 2.85rem); }
+    .grad-text { color: var(--pink); }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .grad-text {
+        background: linear-gradient(90deg, var(--pink), #FF8E3C, var(--purple));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    .lead { color: var(--soft); font-size: 1.02rem; line-height: 1.6; max-width: 76ch; }
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .formula-chip {
+      background: #F4F8FF;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 0.45rem 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: var(--r);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.6rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-pink { background: var(--pink); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-ghost { background: #EEF4FF; color: var(--ink); }
+    .btn-sm { padding: 0.44rem 0.92rem; font-size: 0.85rem; }
+
+    /* Video Stage & Interactive On-Video Overlay */
+    .video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .video-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      background: #0F172A;
+    }
+    .video-stage:fullscreen {
+      border: 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .video-stage video {
+      width: 100%;
+      max-height: 100%;
+      display: block;
+      background: #0F172A;
+    }
+
+    /* Compulsory Overlay Modal directly on top of the video frame */
+    .video-quiz-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: clamp(0.65rem, 2vw, 1.35rem);
+      overflow-y: auto;
+    }
+    .video-quiz-overlay[hidden] {
+      display: none !important;
+    }
+    .vq-modal {
+      width: min(760px, 97%);
+      max-height: 95%;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.98);
+      border: 3px solid var(--pink);
+      border-radius: 22px;
+      padding: clamp(0.95rem, 2vw, 1.35rem);
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.55);
+      animation: modalPop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .vq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .cp-badge {
+      background: var(--pink);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.78rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .cp-required-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9E1B4B;
+      background: #FFE5EF;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .vq-prompt {
+      font-weight: 800;
+      font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+      margin: 0.35rem 0 0.7rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .vq-choices {
+      display: grid;
+      gap: 0.42rem;
+      margin-bottom: 0.8rem;
+    }
+    .vq-choice {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #F8FAFF;
+      border: 2px solid var(--line);
+      padding: 0.5rem 0.82rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+      font-size: clamp(0.85rem, 1.3vw, 0.95rem);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .vq-choice:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: #EEF4FF;
+    }
+    .vq-choice.is-correct, .quiz-choice.is-correct {
+      border-color: var(--green);
+      background: #E7F9F0;
+      color: #136B44;
+    }
+    .vq-choice.is-wrong, .quiz-choice.is-wrong {
+      border-color: var(--pink);
+      background: #FFE9F0;
+      color: #9E1B4B;
+    }
+    .vq-feedback {
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .vq-feedback.ok { background: #D7F7E8; color: #136B44; }
+    .vq-feedback.bad { background: #FFE1EC; color: #9E1B4B; }
+
+    /* Mini Interactive Drag Canvas inside Video Overlay */
+    .ov-drag-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 0.85rem;
+      align-items: center;
+      margin: 0.5rem 0 0.85rem;
+    }
+    @media (max-width: 680px) { .ov-drag-grid { grid-template-columns: 1fr; } }
+    .ov-svg {
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      background: #FFFDF7;
+      touch-action: none;
+      user-select: none;
+      display: block;
+    }
+    .ov-readout {
+      background: #F6F9FF;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
+    }
+    .bar-row { margin-bottom: 0.55rem; }
+    .bar-track {
+      height: 14px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.2rem;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+      transition: width 0.08s linear, background 0.15s ease;
+    }
+
+    /* Checkpoint Bar below video */
+    .checkpoint-bar {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 16px;
+      background: #F6F9FF;
+      border: 2px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .cp-pills { display: flex; flex-wrap: wrap; gap: 0.42rem; align-items: center; }
+    .cp-pill {
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cp-pill:hover:not(:disabled) { border-color: var(--blue); }
+    .cp-pill.done { background: #D7F7E8; border-color: var(--green); color: #136B44; }
+    .cp-pill.active { background: #FFE5EF; border-color: var(--pink); color: #9E1B4B; }
+    .cp-status-note {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--soft);
+    }
+
+    /* Slides PDF Download Strip below video */
+    .slides-download-strip {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #FFF7DC 0%, #EEF6FF 100%);
+      border: 2px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .slides-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .slides-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: var(--ink);
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .slides-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .video-error {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      background: #FFE1EC;
+      color: #9E1B4B;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Interactive 12x8 CTS Lab */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .metric-box {
+      background: #F7FAFF;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+    }
+    .metric-lbl { font-size: 0.78rem; font-weight: 700; color: var(--soft); text-transform: uppercase; }
+    .metric-val { font-size: 1.5rem; font-weight: 800; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; }
+    .ok-txt { color: var(--green); }
+    .warn-txt { color: #C27800; }
+    .bad-txt { color: var(--pink); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0.9rem; }
+
+    .step-banner {
+      margin: 0 0 0.9rem;
+      padding: 0.7rem 1rem;
+      border-radius: 14px;
+      background: #F4F8FF;
+      border: 2px solid var(--line);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    @media (max-width: 840px) { .lab-split { grid-template-columns: 1fr; } }
+    #cts-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      background: #FFFDF7;
+      display: block;
+      touch-action: none;
+      user-select: none;
+    }
+    .inspector-box {
+      background: #F9FBFF;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+    }
+    .inspector-box h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+    .sink-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .sink-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 10px;
+      background: #EEF4FF;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .sink-tag.max { background: #FFE1EC; color: #9E1B4B; }
+    .sink-tag.min { background: #D7F7E8; color: #136B44; }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--soft);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    /* Full Quiz Section */
+    .quiz-item {
+      background: #F9FBFF;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-prompt { font-weight: 700; margin: 0 0 0.75rem; font-size: 1.02rem; }
+    .quiz-choices { display: grid; gap: 0.45rem; margin-bottom: 0.8rem; }
+    .quiz-choice {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #fff;
+      border: 2px solid var(--line);
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .quiz-choice:hover { border-color: var(--blue); }
+    .quiz-result {
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+      line-height: 1.45;
+    }
+    .quiz-result.show { display: block; }
+    .quiz-result.ok { background: #D7F7E8; color: #136B44; }
+    .quiz-result.bad { background: #FFE1EC; color: #9E1B4B; }
+    .quiz-summary {
+      margin-top: 1rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: none;
+    }
+    .quiz-summary.show { display: block; }
+
+    /* Pitfalls Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .note-pill {
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+    .note-pill.y { background: #FFF2C6; }
+    .note-pill.g { background: #D7F7E8; }
+    .note-pill.b { background: #DCE8FF; }
+    .note-pill.p { background: #FFE0EC; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#main">
+        <span class="badge-star">★</span>
+        <span data-i18n="brand">Clock Tree Synthesis · Latency & Skew</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#clip" data-i18n="navVideo">Lesson Video</a>
+        <a href="#tool" data-i18n="navTool">CTS Skew Lab</a>
+        <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+        <a href="#notes" data-i18n="navNotes">Pitfalls</a>
+      </nav>
+      <div class="lang-switch" role="tablist" aria-label="UI Language">
+        <button type="button" role="tab" data-ui-lang="en" aria-selected="true">English</button>
+        <button type="button" role="tab" data-ui-lang="zh" aria-selected="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">Module 1 · Lesson 3 · Clock Tree Synthesis (CTS)</span>
+      <h1><span data-i18n="titleMain">Clock Tree Synthesis:</span> <span class="grad-text" data-i18n="titleAccent">latency & skew</span></h1>
+      <p class="lead" data-i18n-html="heroLead">
+        Route a shared clock signal from source <strong>CLK (6, 4)</strong> to every register sink (<strong>A–F</strong>) on a 12×8 Manhattan routing grid. Measure path <strong>latency</strong> (1 delay unit per grid step) and minimize <strong>skew</strong> so every flip-flop ticks together.
+      </p>
+      <div class="formula-strip">
+        <span class="formula-chip" data-i18n="chip1">latency(s) = Manhattan_steps(CLK → s)</span>
+        <span class="formula-chip" data-i18n="chip2">skew = max(latencies) − min(latencies)</span>
+        <span class="formula-chip" data-i18n="chip3">target: skew ≤ 2.0</span>
+      </div>
+    </section>
+
+    <!-- Video with External WebVTT Subtitles, Interactive Drag Checkpoints & Slides Download -->
+    <section class="card video-panel" id="clip" aria-label="Lesson video">
+      <div class="video-toolbar">
+        <h2 style="margin:0" data-i18n="videoHeading">Lesson Video · Latency & Skew (Interactive Drag)</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="stage-fullscreen" data-i18n="stageFs">⛶ Stage Fullscreen</button>
+      </div>
+
+      <div class="video-stage" id="video-stage">
+        <video id="lesson-video" controls preload="metadata" playsinline></video>
+        <div class="video-quiz-overlay" id="video-quiz-overlay" hidden></div>
+      </div>
+
+      <div class="checkpoint-bar" id="checkpoint-bar">
+        <div class="cp-pills" id="cp-pills"></div>
+        <span class="cp-status-note" id="cp-progress-text" data-i18n="cpCompulsoryNote">Interactive checkpoints: drag or answer each pop-up to continue</span>
+      </div>
+
+      <!-- Slides PDF Download Bar below video -->
+      <div class="slides-download-strip" id="slides-download-bar">
+        <div class="slides-meta">
+          <span class="slides-icon">PDF</span>
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;" data-i18n="slidesTitle">Lesson Slides Deck (slides.pdf)</div>
+            <div style="font-size:0.82rem;color:var(--soft);" data-i18n="slidesSub">Download or preview the complete slides exported from the video.</div>
+          </div>
+        </div>
+        <div class="slides-actions">
+          <a id="btn-view-slides" class="btn btn-ghost btn-sm" href="lesson/slides.pdf" target="_blank" rel="noopener" data-i18n="btnViewSlides">👁 Preview PDF</a>
+          <a id="btn-download-slides" class="btn btn-primary btn-sm" href="lesson/slides.pdf" download="slides.pdf" data-i18n="btnDownloadSlides">⬇ Download slides.pdf</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 12x8 CTS Latency & Skew Lab -->
+    <section class="card" id="tool">
+      <h2 style="margin-top:0" data-i18n="labHeading">Interactive 12×8 CTS Latency & Skew Lab</h2>
+      <p class="lead" data-i18n-html="labLead">
+        <strong>Drag the yellow Steiner hub</strong> (or drag any blue sink <strong>A–F</strong>) on the 12×8 grid. Watch Manhattan path latencies update live and slide the hub downward from <code>(3, 4)</code> to <code>(3, 3)</code> to equalize branches <strong>A</strong> and <strong>C</strong>.
+      </p>
+
+      <div class="metrics-bar">
+        <div class="metric-box">
+          <div class="metric-lbl" data-i18n="lblMaxLat">Max Latency (Slowest)</div>
+          <div class="metric-val bad-txt" id="m-max-lat">8.0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl" data-i18n="lblMinLat">Min Latency (Fastest)</div>
+          <div class="metric-val ok-txt" id="m-min-lat">1.0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl" data-i18n="lblSkew">Global Clock Skew</div>
+          <div class="metric-val warn-txt" id="m-skew">7.0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl" data-i18n="lblDiffAC">|Latency(A) − Latency(C)|</div>
+          <div class="metric-val" id="m-diff-ac">2.0</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="btn-cts-starter" data-i18n="btnStarter">1 · Starter Hub (3, 4)</button>
+        <button type="button" class="btn btn-amber" id="btn-cts-balance-ac" data-i18n="btnBalanceAC">2 · Slide Hub → (3, 3) (Balance A & C)</button>
+        <button type="button" class="btn btn-pink" id="btn-cts-snaking" data-i18n="btnSnaking">3 · Detour / Wire-Snaking on F</button>
+        <button type="button" class="btn btn-green" id="btn-cts-lowskew" data-i18n="btnLowSkew">4 · Compact Low-Skew Cluster</button>
+      </div>
+
+      <p class="step-banner" id="step-banner">Starter tree with Hub at (3, 4): Sink A has latency 8.0, Sink C has 6.0 (|A − C| = 2.0), and global skew = 8.0 − 1.0 = 7.0.</p>
+
+      <div class="lab-split">
+        <div>
+          <svg id="cts-svg" viewBox="0 0 640 430" aria-label="12 by 8 Clock Tree Synthesis grid"></svg>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:#FACC15;border:2px solid #854D0E"></i><span data-i18n="legClk">CLK Source (6,4) / Draggable Hub</span></span>
+            <span><i class="legend-dot" style="background:#3D7BFF;border:2px solid #1E3A8A"></i><span data-i18n="legSink">Clock Sinks (A–F)</span></span>
+            <span><i class="legend-dot" style="background:#FF5C93;border:2px solid #9E1B4B"></i><span data-i18n="legCrit">Critical / Selected Path</span></span>
+          </div>
+        </div>
+
+        <div class="inspector-box">
+          <h3 id="insp-title">Selected Sink A (1, 1)</h3>
+          <p id="insp-math" style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;margin:0.4rem 0 0.85rem;line-height:1.6">
+            route = CLK(6,4) → Hub(3,4) → A(1,1)<br>
+            steps = 3 + 5 = 8.0<br>
+            status = MAX latency sink
+          </p>
+          <div class="controls" style="margin-bottom:0.85rem">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-hub-up" data-i18n="btnHubUp">Hub Y +0.5 ↑</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-hub-down" data-i18n="btnHubDown">Hub Y −0.5 ↓</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-hub-left" data-i18n="btnHubLeft">Hub X −0.5 ←</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-hub-right" data-i18n="btnHubRight">Hub X +0.5 →</button>
+          </div>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--soft);text-transform:uppercase" data-i18n="sinkListTitle">
+            All Sink Latencies (Click to Highlight)
+          </div>
+          <div class="sink-list" id="sink-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Quiz Section (Synced with module01-03-latency-skew JSON) -->
+    <section class="card" id="quiz">
+      <h2 style="margin-top:0" id="quiz-title" data-i18n="quizTitle">Latency and skew check</h2>
+      <p class="lead" id="quiz-subtitle" data-i18n-html="quizSub">
+        Module <code>module01-03-latency-skew</code> · Passing score: <strong>80%</strong> (4 / 5 questions).
+      </p>
+      <div id="quiz-root"></div>
+      <button type="button" class="btn btn-primary" id="score-quiz" data-i18n="scoreBtn">Score quiz</button>
+      <div class="quiz-summary" id="quiz-summary"></div>
+    </section>
+
+    <!-- Pitfalls to Watch -->
+    <section class="card" id="notes">
+      <h2 style="margin-top:0" data-i18n="notesHeading">Pitfalls to Watch</h2>
+      <div class="notes-grid">
+        <div class="note-pill y" data-i18n-html="trap1"><strong>Trap 1 · Euclidean vs. Manhattan Distance:</strong> On-chip metal layers route orthogonally (horizontal + vertical). Always compute <code>|Δx| + |Δy|</code> along the routed tree—never straight-line diagonal distance (e.g. 5.8 vs 8).</div>
+        <div class="note-pill p" data-i18n-html="trap2"><strong>Trap 2 · Comparing Sinks Without a Routed Tree:</strong> Never compare sink coordinates directly without walking the actual routed tree and Steiner hubs from <code>CLK (6,4)</code>.</div>
+        <div class="note-pill b" data-i18n-html="trap3"><strong>Trap 3 · Forgetting Buffer Insertion Delay:</strong> Clock buffers add intrinsic delay to downstream sinks—always count buffer stages in your path latency sum.</div>
+        <div class="note-pill g" data-i18n-html="trap4"><strong>Trap 4 · Confusing High Latency with High Skew:</strong> If every sink arrives at <code>8.0</code>, latency is 8.0 but <code>skew = 8.0 − 8.0 = 0.0</code>. Skew only measures the spread (<code>max − min</code>).</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ======================================================================
+       0. FULL BILINGUAL TRANSLATION DICTIONARY (ENGLISH & 中文)
+       ====================================================================== */
+    let currentLang = "en";
+
+    const I18N = {
+      en: {
+        docTitle: "Clock Tree Synthesis: Latency & Skew",
+        brand: "Clock Tree Synthesis · Latency & Skew",
+        navVideo: "Lesson Video",
+        navTool: "CTS Skew Lab",
+        navQuiz: "Quiz",
+        navNotes: "Pitfalls",
+        eyebrow: "Module 1 · Lesson 3 · Clock Tree Synthesis (CTS)",
+        titleMain: "Clock Tree Synthesis:",
+        titleAccent: "latency & skew",
+        heroLead: "Route a shared clock signal from source <strong>CLK (6, 4)</strong> to every register sink (<strong>A–F</strong>) on a 12×8 Manhattan routing grid. Measure path <strong>latency</strong> (1 delay unit per grid step) and minimize <strong>skew</strong> so every flip-flop ticks together.",
+        chip1: "latency(s) = Manhattan_steps(CLK → s)",
+        chip2: "skew = max(latencies) − min(latencies)",
+        chip3: "target: skew ≤ 2.0",
+        videoHeading: "Lesson Video · Latency & Skew (Interactive Drag)",
+        stageFs: "⛶ Stage Fullscreen",
+        cpCompulsoryNote: "Interactive checkpoints: drag or answer each pop-up to continue",
+        cpPassedFmt: (done, total) => done === total ? "All 3 checkpoints completed!" : `Checkpoints passed: ${done} / ${total}`,
+        cpRequiredTag: "Required to continue",
+        cpDragTag: "Drag lab · Target Hub (3, 3)",
+        cpContinueBtn: "Continue video ▶",
+        cpWrongText: "Not quite — try another choice.",
+        cpCorrectPrefix: "✔ Correct! ",
+        cpOvLatA: "Sink A Latency:",
+        cpOvLatC: "Sink C Latency:",
+        cpOvDragHint: 'Drag the yellow <strong>HUB</strong> down 1 grid step to <strong>(3, 3)</strong>:',
+        cpOvSnapBtn: "Slide Hub → (3, 3)",
+        slidesTitle: "Lesson Slides Deck (slides.pdf)",
+        slidesSub: "Download or preview the complete slides exported from the video.",
+        btnViewSlides: "👁 Preview PDF",
+        btnDownloadSlides: "⬇ Download slides.pdf",
+        labHeading: "Interactive 12×8 CTS Latency & Skew Lab",
+        labLead: "<strong>Drag the yellow Steiner hub</strong> (or drag any blue sink <strong>A–F</strong>) on the 12×8 grid. Watch Manhattan path latencies update live and slide the hub downward from <code>(3, 4)</code> to <code>(3, 3)</code> to equalize branches <strong>A</strong> and <strong>C</strong>.",
+        lblMaxLat: "Max Latency (Slowest)",
+        lblMinLat: "Min Latency (Fastest)",
+        lblSkew: "Global Clock Skew",
+        lblDiffAC: "|Latency(A) − Latency(C)|",
+        btnStarter: "1 · Starter Hub (3, 4)",
+        btnBalanceAC: "2 · Slide Hub → (3, 3) (Balance A & C)",
+        btnSnaking: "3 · Detour / Wire-Snaking on F",
+        btnLowSkew: "4 · Compact Low-Skew Cluster",
+        legClk: "CLK Source (6,4) / Draggable Hub",
+        legSink: "Clock Sinks (A–F)",
+        legCrit: "Critical / Selected Path",
+        btnHubUp: "Hub Y +0.5 ↑",
+        btnHubDown: "Hub Y −0.5 ↓",
+        btnHubLeft: "Hub X −0.5 ←",
+        btnHubRight: "Hub X +0.5 →",
+        sinkListTitle: "All Sink Latencies (Click to Highlight)",
+        stepBannerFmt: (hx, hy, latA, latC, diffAC, maxL, minL, skew) =>
+          `Tree with Hub at (${hx}, ${hy}): Sink A has latency ${latA}, Sink C has ${latC} (|A − C| = ${diffAC}), and global skew = ${maxL} − ${minL} = ${skew}.`,
+        inspTitleFmt: (id, x, y) => `Selected Sink ${id} (${x}, ${y})`,
+        inspMathHubFmt: (clk, hub, id, s, d1, d2, detour, lat, role) =>
+          `route = CLK(${clk.x},${clk.y}) → Hub(${hub.x},${hub.y}) → ${id}(${s.x},${s.y})<br>` +
+          `steps = ${d1} + ${d2}${detour ? ` + ${detour} detour` : ""} = ${lat}<br>` +
+          `status = ${role}`,
+        inspMathDirectFmt: (clk, id, s, d, detour, lat, role) =>
+          `route = CLK(${clk.x},${clk.y}) → ${id}(${s.x},${s.y})<br>` +
+          `steps = ${d}${detour ? ` + ${detour} detour` : ""} = ${lat}<br>` +
+          `status = ${role}`,
+        roleMax: "MAX latency sink",
+        roleMin: "MIN latency sink",
+        roleBranch: "branch sink",
+        roleDirect: "direct sink",
+        quizTitle: "Latency and skew check",
+        quizSub: "Module <code>module01-03-latency-skew</code> · Passing score: <strong>80%</strong> (4 / 5 questions).",
+        scoreBtn: "Score quiz",
+        quizCorrectPrefix: "✔ Correct. ",
+        quizTryAgain: "Not quite — try another option or click Score quiz.",
+        quizUnanswered: "Unanswered — select an option above.",
+        quizIncorrectScore: "Incorrect — review the explanation and retry.",
+        quizSummaryFmt: (c, tot, pct) => `Score: ${c} / ${tot} (${pct}%) — ${pct >= 80 ? "Passed!" : "80% required to pass."}`,
+        notesHeading: "Pitfalls to Watch",
+        trap1: "<strong>Trap 1 · Euclidean vs. Manhattan Distance:</strong> On-chip metal layers route orthogonally (horizontal + vertical). Always compute <code>|Δx| + |Δy|</code> along the routed tree—never straight-line diagonal distance (e.g. 5.8 vs 8).",
+        trap2: "<strong>Trap 2 · Comparing Sinks Without a Routed Tree:</strong> Never compare sink coordinates directly without walking the actual routed tree and Steiner hubs from <code>CLK (6,4)</code>.",
+        trap3: "<strong>Trap 3 · Forgetting Buffer Insertion Delay:</strong> Clock buffers add intrinsic delay to downstream sinks—always count buffer stages in your path latency sum.",
+        trap4: "<strong>Trap 4 · Confusing High Latency with High Skew:</strong> If every sink arrives at <code>8.0</code>, latency is 8.0 but <code>skew = 8.0 − 8.0 = 0.0</code>. Skew only measures the spread (<code>max − min</code>)."
+      },
+      zh: {
+        docTitle: "时钟树综合：延迟与偏斜 (Latency & Skew)",
+        brand: "时钟树综合 · 延迟与偏斜",
+        navVideo: "课程视频",
+        navTool: "时钟偏斜实验",
+        navQuiz: "随堂测验",
+        navNotes: "常见陷阱",
+        eyebrow: "模块 1 · 第 3 课 · 时钟树综合 (CTS)",
+        titleMain: "时钟树综合：",
+        titleAccent: "延迟与偏斜",
+        heroLead: "在 12×8 的曼哈顿布线网格上，将共享时钟信号从时钟源 <strong>CLK (6, 4)</strong> 分配到各个寄存器接收端（<strong>A–F</strong>）。测量路径<strong>延迟（latency）</strong>（每走一格导线增加 1 个单位延迟），并减小<strong>偏斜（skew）</strong>，使所有触发器同步触发。",
+        chip1: "延迟 latency(s) = 曼哈顿步数(CLK → s)",
+        chip2: "偏斜 skew = 最大延迟 − 最小延迟",
+        chip3: "设计目标：skew ≤ 2.0",
+        videoHeading: "课程视频 · 延迟与时钟偏斜（交互拖拽）",
+        stageFs: "⛶ 全屏播放",
+        cpCompulsoryNote: "交互检查点：请完成弹窗中的答题或拖拽以继续播放",
+        cpPassedFmt: (done, total) => done === total ? "全部 3 个检查点已完成！" : `已完成检查点：${done} / ${total}`,
+        cpRequiredTag: "需完成当前步骤以继续",
+        cpDragTag: "交互实验 · 目标枢纽位置 (3, 3)",
+        cpContinueBtn: "继续播放视频 ▶",
+        cpWrongText: "还差一点，请再试一次。",
+        cpCorrectPrefix: "✔ 回答正确！",
+        cpOvLatA: "接收端 A 延迟：",
+        cpOvLatC: "接收端 C 延迟：",
+        cpOvDragHint: '请将黄色 <strong>HUB</strong> 向下拖动 1 格到 <strong>(3, 3)</strong>：',
+        cpOvSnapBtn: "一键将枢纽移至 (3, 3)",
+        slidesTitle: "课程幻灯片讲义 (slides.pdf)",
+        slidesSub: "下载或在线预览从本课视频导出的完整幻灯片讲义。",
+        btnViewSlides: "👁 在线预览 PDF",
+        btnDownloadSlides: "⬇ 下载 slides.pdf",
+        labHeading: "交互式 12×8 时钟树延迟与偏斜实验台",
+        labLead: "在 12×8 网格上<strong>拖动黄色斯坦纳枢纽（HUB）</strong>（或拖动任意蓝色接收端 <strong>A–F</strong>）。实时观察曼哈顿路径延迟变化，并将枢纽从 <code>(3, 4)</code> 向下滑到 <code>(3, 3)</code>，使 <strong>A</strong> 和 <strong>C</strong> 两条分支的延迟相等。",
+        lblMaxLat: "最大延迟（最慢接收端）",
+        lblMinLat: "最小延迟（最快接收端）",
+        lblSkew: "全局时钟偏斜 (Skew)",
+        lblDiffAC: "|延迟(A) − 延迟(C)|",
+        btnStarter: "1 · 初始枢纽 (3, 4)",
+        btnBalanceAC: "2 · 枢纽下移 → (3, 3)（平衡 A 与 C）",
+        btnSnaking: "3 · 在 F 路径增加蛇形绕线延迟",
+        btnLowSkew: "4 · 紧凑低偏斜聚类布局",
+        legClk: "时钟源 CLK (6,4) / 可拖动枢纽 HUB",
+        legSink: "时钟接收端 (A–F)",
+        legCrit: "当前选中路径",
+        btnHubUp: "枢纽 Y +0.5 ↑",
+        btnHubDown: "枢纽 Y −0.5 ↓",
+        btnHubLeft: "枢纽 X −0.5 ←",
+        btnHubRight: "枢纽 X +0.5 →",
+        sinkListTitle: "全部接收端延迟（点击高亮路径）",
+        stepBannerFmt: (hx, hy, latA, latC, diffAC, maxL, minL, skew) =>
+          `当前枢纽位于 (${hx}, ${hy})：接收端 A 延迟为 ${latA}，C 延迟为 ${latC}（|A − C| = ${diffAC}），全局偏斜 skew = ${maxL} − ${minL} = ${skew}。`,
+        inspTitleFmt: (id, x, y) => `当前选中接收端 ${id} (${x}, ${y})`,
+        inspMathHubFmt: (clk, hub, id, s, d1, d2, detour, lat, role) =>
+          `路径 = CLK(${clk.x},${clk.y}) → Hub(${hub.x},${hub.y}) → ${id}(${s.x},${s.y})<br>` +
+          `步数 = ${d1} + ${d2}${detour ? ` + ${detour} 绕线` : ""} = ${lat}<br>` +
+          `状态 = ${role}`,
+        inspMathDirectFmt: (clk, id, s, d, detour, lat, role) =>
+          `路径 = CLK(${clk.x},${clk.y}) → ${id}(${s.x},${s.y})<br>` +
+          `步数 = ${d}${detour ? ` + ${detour} 绕线` : ""} = ${lat}<br>` +
+          `状态 = ${role}`,
+        roleMax: "最大延迟接收端 (MAX)",
+        roleMin: "最小延迟接收端 (MIN)",
+        roleBranch: "枢纽分支接收端",
+        roleDirect: "直连接收端",
+        quizTitle: "延迟与偏斜随堂测验",
+        quizSub: "模块 <code>module01-03-latency-skew</code> · 及格分数：<strong>80%</strong>（答对 4 / 5 题）。",
+        scoreBtn: "提交并评分",
+        quizCorrectPrefix: "✔ 回答正确。",
+        quizTryAgain: "还差一点——请尝试其他选项或点击“提交并评分”。",
+        quizUnanswered: "尚未作答——请在上方选择一个选项。",
+        quizIncorrectScore: "回答错误——请查看解析后重试。",
+        quizSummaryFmt: (c, tot, pct) => `得分：${c} / ${tot}（${pct}%）— ${pct >= 80 ? "恭喜通过！" : "需要达到 80% 才能通过。"}`,
+        notesHeading: "常见陷阱与注意事项",
+        trap1: "<strong>陷阱 1 · 欧氏直线距离 vs 曼哈顿距离：</strong>芯片金属层采用正交布线（水平 + 垂直）。必须沿实际时钟树计算 <code>|Δx| + |Δy|</code>，切勿使用直线对角距离（例如 5.8 而不是 8）。",
+        trap2: "<strong>陷阱 2 · 脱离时钟树直接比较坐标：</strong>切勿不沿 <code>CLK (6,4)</code> 出发的实际布线路径和斯坦纳枢纽而直接比较接收端坐标。",
+        trap3: "<strong>陷阱 3 · 忽略缓冲器（Buffer）插入延迟：</strong>时钟缓冲器会给下游接收端带来固有延迟——计算路径总延迟时务必把缓冲器级数算进去。",
+        trap4: "<strong>陷阱 4 · 混淆“高延迟”与“高偏斜”：</strong>如果所有接收端都在 <code>8.0</code> 到达，延迟为 8.0，但 <code>skew = 8.0 − 8.0 = 0.0</code>。偏斜仅衡量到达时间差（<code>max − min</code>）。"
+      }
+    };
+
+    /* ======================================================================
+       1. MEDIA URL RESOLVER, final.mp4 / final.zh.mp4 VIDEO, SLIDES.PDF & CAPTIONS
+       ====================================================================== */
+    const COURSE_ID = "learn_cts";
+    const MODULE_DIR = "module01-03-latency-skew";
+
+    function localFileUrl(courseId, dir, file) {
+      const depth = document.querySelector("[data-asset-base]");
+      const assetBase = (depth && depth.getAttribute("data-asset-base")) || "../../../../assets/";
+      const prefix = String(assetBase).replace(/assets\/?$/, "course-media/");
+      return `${prefix}${courseId}/${dir}/${file}`;
+    }
+
+    function syncVideoTracksToLang(lang) {
+      const video = document.getElementById("lesson-video");
+      if (!video || !video.textTracks) return;
+      let hasMatchingTrack = false;
+      for (let i = 0; i < video.textTracks.length; i++) {
+        if (video.textTracks[i].language === lang) hasMatchingTrack = true;
+      }
+      if (!hasMatchingTrack) return;
+      for (let i = 0; i < video.textTracks.length; i++) {
+        const tr = video.textTracks[i];
+        tr.mode = (tr.language === lang) ? "showing" : "disabled";
+      }
+    }
+
+    async function loadVideoForLang(lang) {
+      const video = document.getElementById("lesson-video");
+      const panel = video && video.closest(".video-panel");
+      if (!video) return;
+
+      const files = lang === "zh" ? ["final.zh.mp4", "final.mp4"] : ["final.mp4"];
+      const candidates = [];
+      for (const f of files) {
+        candidates.push(`lesson/${f}`, f, localFileUrl(COURSE_ID, MODULE_DIR, f));
+      }
+
+      let chosenUrl = null;
+      for (const url of candidates) {
+        try {
+          const r = await fetch(url, { method: "HEAD", cache: "no-cache" });
+          if (r.ok) {
+            chosenUrl = url;
+            break;
+          }
+        } catch (_) {}
+      }
+
+      if (chosenUrl) {
+        const currentSrcAttr = video.getAttribute("src") || "";
+        if (currentSrcAttr !== chosenUrl) {
+          const prevTime = video.currentTime || 0;
+          const wasPlaying = !video.paused && !video.ended;
+          video.src = chosenUrl;
+          video.load();
+          video.addEventListener("loadedmetadata", () => {
+            if (prevTime > 0 && prevTime < video.duration) {
+              video.currentTime = prevTime;
+            }
+            syncVideoTracksToLang(lang);
+            if (wasPlaying) {
+              video.play().catch(() => {});
+            }
+          }, { once: true });
+        } else {
+          syncVideoTracksToLang(lang);
+        }
+        return;
+      }
+
+      // Fallback sequential loading if HEAD requests are blocked (e.g., file:// protocol)
+      let fi = 0;
+      const tryNextFallback = () => {
+        if (fi < candidates.length) {
+          video.src = candidates[fi++];
+          video.load();
+          return;
+        }
+        if (panel && !panel.querySelector(".video-error")) {
+          const err = document.createElement("div");
+          err.className = "video-error";
+          err.innerHTML = "Video file <code>final.mp4</code> / <code>final.zh.mp4</code> not found. Place them inside <code>lesson/</code> or next to <code>index.html</code>.";
+          panel.appendChild(err);
+        }
+      };
+      video.onerror = tryNextFallback;
+      tryNextFallback();
+    }
+
+    async function initLessonVideoAndCaptions() {
+      const video = document.getElementById("lesson-video");
+      if (!video) return;
+
+      // Resolve slides.pdf path for download & preview buttons
+      const slideCandidates = [
+        "lesson/slides.pdf",
+        "slides.pdf",
+        localFileUrl(COURSE_ID, MODULE_DIR, "slides.pdf")
+      ];
+      for (const sp of slideCandidates) {
+        try {
+          const r = await fetch(sp, { method: "HEAD", cache: "no-cache" });
+          if (r.ok) {
+            const vBtn = document.getElementById("btn-view-slides");
+            const dBtn = document.getElementById("btn-download-slides");
+            if (vBtn) vBtn.href = sp;
+            if (dBtn) dBtn.href = sp;
+            break;
+          }
+        } catch (_) {}
+      }
+
+      const capDirs = [
+        "lesson/",
+        "",
+        "captions/",
+        localFileUrl(COURSE_ID, MODULE_DIR, "")
+      ];
+
+      let capBase = "lesson/";
+      for (const dir of capDirs) {
+        try {
+          const r = await fetch(`${dir}latency_skew.en.vtt`, { method: "HEAD", cache: "no-cache" });
+          if (r.ok) { capBase = dir; break; }
+        } catch (_) {}
+      }
+
+      const tracks = [
+        { srclang: "en", label: "English", file: "latency_skew.en.vtt", def: true,  required: true  },
+        { srclang: "zh", label: "中文",    file: "latency_skew.zh.vtt", def: false, required: false }
+      ];
+
+      for (const t of tracks) {
+        if (!t.required) {
+          try {
+            const check = await fetch(`${capBase}${t.file}`, { method: "HEAD", cache: "no-cache" });
+            if (!check.ok) continue;
+          } catch (_) {
+            continue;
+          }
+        }
+        const el = document.createElement("track");
+        el.kind = "subtitles";
+        el.srclang = t.srclang;
+        el.label = t.label;
+        el.src = `${capBase}${t.file}`;
+        if (t.def) el.default = true;
+        video.appendChild(el);
+        if (t.def && el.track) {
+          el.track.mode = "showing";
+        }
+      }
+
+      await loadVideoForLang(currentLang);
+    }
+
+    /* ======================================================================
+       2. INTERACTIVE CTS 12x8 GRID ENGINE (SVG POINTER DRAG)
+       ====================================================================== */
+    const CTS = {
+      cols: 12,
+      rows: 8,
+      clk: { x: 6, y: 4 },
+      hub: { x: 3, y: 4 },
+      sinks: {
+        A: { x: 1, y: 1, viaHub: true,  detour: 0 },
+        B: { x: 8, y: 1, viaHub: false, detour: 0 },
+        C: { x: 1, y: 5, viaHub: true,  detour: 0 },
+        D: { x: 8, y: 5, viaHub: false, detour: 0 },
+        E: { x: 5, y: 3, viaHub: false, detour: 0 },
+        F: { x: 6, y: 3, viaHub: false, detour: 0 }
+      },
+      selectedSink: "A",
+      draggingTarget: null
+    };
+
+    const CTS_PAD_L = 42, CTS_PAD_T = 26, CTS_CW = 46, CTS_CH = 46;
+
+    function manhattan(p1, p2) {
+      return Math.abs(p1.x - p2.x) + Math.abs(p1.y - p2.y);
+    }
+
+    function computeCTSStats() {
+      const trunk = manhattan(CTS.clk, CTS.hub);
+      const latencies = {};
+      Object.entries(CTS.sinks).forEach(([id, s]) => {
+        const base = s.viaHub ? trunk + manhattan(CTS.hub, s) : manhattan(CTS.clk, s);
+        latencies[id] = +(base + (s.detour || 0)).toFixed(1);
+      });
+      const vals = Object.values(latencies);
+      const maxLat = Math.max(...vals);
+      const minLat = Math.min(...vals);
+      const skew = +(maxLat - minLat).toFixed(1);
+      const diffAC = +Math.abs(latencies.A - latencies.C).toFixed(1);
+      return { latencies, maxLat, minLat, skew, diffAC, trunk };
+    }
+
+    function renderCTSBoard(svgId) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const padL = CTS_PAD_L, padT = CTS_PAD_T, cw = CTS_CW, ch = CTS_CH;
+      const gx = x => padL + x * cw;
+      const gy = y => padT + (CTS.rows - y) * ch;
+      const stats = computeCTSStats();
+
+      let out = "";
+      for (let c = 0; c <= CTS.cols; c++) {
+        out += `<line x1="${gx(c)}" y1="${gy(CTS.rows)}" x2="${gx(c)}" y2="${gy(0)}" stroke="#E2E8F0" stroke-width="1.2"/>`;
+        if (c % 2 === 0) out += `<text x="${gx(c)}" y="${gy(0) + 18}" text-anchor="middle" font-size="11" fill="#64748B" font-family="JetBrains Mono">${c}</text>`;
+      }
+      for (let r = 0; r <= CTS.rows; r++) {
+        out += `<line x1="${gx(0)}" y1="${gy(r)}" x2="${gx(CTS.cols)}" y2="${gy(r)}" stroke="#E2E8F0" stroke-width="1.2"/>`;
+        if (r % 2 === 0) out += `<text x="${gx(0) - 12}" y="${gy(r) + 4}" text-anchor="end" font-size="11" fill="#64748B" font-family="JetBrains Mono">${r}</text>`;
+      }
+
+      const balancedAC = stats.diffAC === 0;
+      const hubWireColor = balancedAC ? "#2BBF7E" : "#3D7BFF";
+      out += `<polyline points="${gx(CTS.clk.x)},${gy(CTS.clk.y)} ${gx(CTS.hub.x)},${gy(CTS.clk.y)} ${gx(CTS.hub.x)},${gy(CTS.hub.y)}"
+                fill="none" stroke="${hubWireColor}" stroke-width="4" stroke-linecap="round"/>`;
+
+      Object.entries(CTS.sinks).forEach(([id, s]) => {
+        const start = s.viaHub ? CTS.hub : CTS.clk;
+        const isSel = CTS.selectedSink === id;
+        const stroke = isSel ? "#FF5C93" : (s.viaHub ? hubWireColor : "#3D7BFF");
+        const w = isSel ? 4.5 : 3;
+        out += `<polyline points="${gx(start.x)},${gy(start.y)} ${gx(start.x)},${gy(s.y)} ${gx(s.x)},${gy(s.y)}"
+                  fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`;
+      });
+
+      Object.entries(CTS.sinks).forEach(([id, s]) => {
+        const isSel = CTS.selectedSink === id;
+        const lat = stats.latencies[id];
+        out += `
+          <g class="cts-drag" data-target="${id}" style="cursor:grab;">
+            ${isSel ? `<circle cx="${gx(s.x)}" cy="${gy(s.y)}" r="18" fill="none" stroke="#FF5C93" stroke-width="2.5" stroke-dasharray="3,2"/>` : ""}
+            <circle cx="${gx(s.x)}" cy="${gy(s.y)}" r="13" fill="#3D7BFF" stroke="#1E3A8A" stroke-width="2.2"/>
+            <text x="${gx(s.x)}" y="${gy(s.y) + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Fredoka">${id}</text>
+            <text x="${gx(s.x)}" y="${gy(s.y) - 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2A5A" font-family="JetBrains Mono">${lat.toFixed(1)}</text>
+          </g>
+        `;
+      });
+
+      // Draggable Yellow Steiner Hub
+      out += `
+        <g class="cts-drag" data-target="hub" style="cursor:grab;">
+          <circle cx="${gx(CTS.hub.x)}" cy="${gy(CTS.hub.y)}" r="16" fill="#FACC15" stroke="#854D0E" stroke-width="2.6"/>
+          <text x="${gx(CTS.hub.x)}" y="${gy(CTS.hub.y) + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1F2A5A" font-family="JetBrains Mono">HUB</text>
+          <text x="${gx(CTS.hub.x)}" y="${gy(CTS.hub.y) - 21}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854D0E" font-family="JetBrains Mono">(${CTS.hub.x}, ${CTS.hub.y})</text>
+        </g>
+      `;
+
+      // Yellow Pentagon CLK Source at (6, 4)
+      const cx = gx(CTS.clk.x), cy = gy(CTS.clk.y);
+      const pts = [0, 1, 2, 3, 4].map(k => {
+        const ang = -Math.PI / 2 + (k * 2 * Math.PI) / 5;
+        return `${(cx + 17 * Math.cos(ang)).toFixed(1)},${(cy + 17 * Math.sin(ang)).toFixed(1)}`;
+      }).join(" ");
+      out += `
+        <g>
+          <polygon points="${pts}" fill="#FACC15" stroke="#854D0E" stroke-width="2.4"/>
+          <text x="${cx}" y="${cy - 21}" text-anchor="middle" font-size="11" font-weight="800" fill="#1F2A5A" font-family="JetBrains Mono">CLK (6,4)</text>
+        </g>
+      `;
+
+      svg.innerHTML = out;
+    }
+
+    function clientToGrid(svg, clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      const vb = svg.viewBox.baseVal;
+      const sx = (clientX - rect.left) * (vb.width / rect.width);
+      const sy = (clientY - rect.top) * (vb.height / rect.height);
+      const rawX = (sx - CTS_PAD_L) / CTS_CW;
+      const rawY = CTS.rows - (sy - CTS_PAD_T) / CTS_CH;
+      const gx = Math.max(0, Math.min(CTS.cols, Math.round(rawX * 2) / 2));
+      const gy = Math.max(0, Math.min(CTS.rows, Math.round(rawY * 2) / 2));
+      return { x: gx, y: gy };
+    }
+
+    function attachPersistentSVGDrag(svgId) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      let activeDrag = null;
+
+      svg.addEventListener("pointerdown", e => {
+        const hit = e.target.closest(".cts-drag");
+        if (!hit) return;
+        e.preventDefault();
+        activeDrag = hit.dataset.target;
+        if (activeDrag !== "hub") {
+          CTS.selectedSink = activeDrag;
+          refreshAllCTSViews();
+        }
+        svg.setPointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener("pointermove", e => {
+        if (!activeDrag) return;
+        e.preventDefault();
+        const pt = clientToGrid(svg, e.clientX, e.clientY);
+        if (activeDrag === "hub") {
+          CTS.hub.x = pt.x;
+          CTS.hub.y = pt.y;
+        } else if (CTS.sinks[activeDrag]) {
+          CTS.sinks[activeDrag].x = pt.x;
+          CTS.sinks[activeDrag].y = pt.y;
+        }
+        refreshAllCTSViews();
+      });
+
+      const endDrag = e => {
+        if (!activeDrag) return;
+        activeDrag = null;
+        if (svg.hasPointerCapture(e.pointerId)) {
+          svg.releasePointerCapture(e.pointerId);
+        }
+      };
+      svg.addEventListener("pointerup", endDrag);
+      svg.addEventListener("pointercancel", endDrag);
+    }
+
+    function refreshAllCTSViews() {
+      const dict = I18N[currentLang] || I18N.en;
+      const stats = computeCTSStats();
+      const maxEl = document.getElementById("m-max-lat");
+      const minEl = document.getElementById("m-min-lat");
+      const skewEl = document.getElementById("m-skew");
+      const acEl = document.getElementById("m-diff-ac");
+
+      if (maxEl) maxEl.textContent = stats.maxLat.toFixed(1);
+      if (minEl) minEl.textContent = stats.minLat.toFixed(1);
+      if (skewEl) {
+        skewEl.textContent = stats.skew.toFixed(1);
+        skewEl.className = "metric-val " + (stats.skew <= 2.0 ? "ok-txt" : (stats.skew <= 5.0 ? "warn-txt" : "bad-txt"));
+      }
+      if (acEl) {
+        acEl.textContent = stats.diffAC.toFixed(1);
+        acEl.className = "metric-val " + (stats.diffAC === 0 ? "ok-txt" : "");
+      }
+
+      const banner = document.getElementById("step-banner");
+      if (banner) {
+        banner.textContent = dict.stepBannerFmt(
+          CTS.hub.x,
+          CTS.hub.y,
+          stats.latencies.A.toFixed(1),
+          stats.latencies.C.toFixed(1),
+          stats.diffAC.toFixed(1),
+          stats.maxLat.toFixed(1),
+          stats.minLat.toFixed(1),
+          stats.skew.toFixed(1)
+        );
+      }
+
+      const selId = CTS.selectedSink;
+      const s = CTS.sinks[selId];
+      const lat = stats.latencies[selId];
+      const inspTitle = document.getElementById("insp-title");
+      const inspMath = document.getElementById("insp-math");
+      if (inspTitle) inspTitle.textContent = dict.inspTitleFmt(selId, s.x, s.y);
+      if (inspMath) {
+        const role = lat === stats.maxLat
+          ? dict.roleMax
+          : (lat === stats.minLat ? dict.roleMin : (s.viaHub ? dict.roleBranch : dict.roleDirect));
+        if (s.viaHub) {
+          const d1 = manhattan(CTS.clk, CTS.hub);
+          const d2 = manhattan(CTS.hub, s);
+          inspMath.innerHTML = dict.inspMathHubFmt(CTS.clk, CTS.hub, selId, s, d1, d2, s.detour, lat.toFixed(1), role);
+        } else {
+          const d = manhattan(CTS.clk, s);
+          inspMath.innerHTML = dict.inspMathDirectFmt(CTS.clk, selId, s, d, s.detour, lat.toFixed(1), role);
+        }
+      }
+
+      const sinkList = document.getElementById("sink-list");
+      if (sinkList) {
+        sinkList.innerHTML = Object.entries(stats.latencies).map(([id, val]) => {
+          const cls = val === stats.maxLat ? "max" : (val === stats.minLat ? "min" : "");
+          return `<span class="sink-tag ${cls}" data-pick-sink="${id}">${id}: ${val.toFixed(1)}</span>`;
+        }).join("");
+        sinkList.querySelectorAll("[data-pick-sink]").forEach(tag => {
+          tag.addEventListener("click", () => {
+            CTS.selectedSink = tag.dataset.pickSink;
+            refreshAllCTSViews();
+          });
+        });
+      }
+
+      renderCTSBoard("cts-svg");
+
+      // Also update overlay drag board if active
+      if (document.getElementById("ov-cts-svg")) {
+        renderCTSBoard("ov-cts-svg");
+        const ovA = document.getElementById("ov-lat-a");
+        const ovC = document.getElementById("ov-lat-c");
+        const ovBarA = document.getElementById("ov-bar-a");
+        const ovBarC = document.getElementById("ov-bar-c");
+        const ovGo = document.getElementById("ov-continue-btn");
+        if (ovA) ovA.textContent = stats.latencies.A.toFixed(1);
+        if (ovC) ovC.textContent = stats.latencies.C.toFixed(1);
+        if (ovBarA) ovBarA.style.width = `${Math.min(100, (stats.latencies.A / 12) * 100)}%`;
+        if (ovBarC) {
+          ovBarC.style.width = `${Math.min(100, (stats.latencies.C / 12) * 100)}%`;
+          ovBarC.style.background = stats.diffAC === 0 ? "#2BBF7E" : "#3D7BFF";
+        }
+        if (ovGo && stats.diffAC === 0 && CTS.hub.x === 3 && CTS.hub.y === 3) {
+          ovGo.disabled = false;
+        }
+      }
+    }
+
+    // Lab Preset Buttons
+    document.getElementById("btn-cts-starter").addEventListener("click", () => {
+      CTS.hub = { x: 3, y: 4 };
+      CTS.sinks = {
+        A: { x: 1, y: 1, viaHub: true,  detour: 0 },
+        B: { x: 8, y: 1, viaHub: false, detour: 0 },
+        C: { x: 1, y: 5, viaHub: true,  detour: 0 },
+        D: { x: 8, y: 5, viaHub: false, detour: 0 },
+        E: { x: 5, y: 3, viaHub: false, detour: 0 },
+        F: { x: 6, y: 3, viaHub: false, detour: 0 }
+      };
+      refreshAllCTSViews();
+    });
+
+    document.getElementById("btn-cts-balance-ac").addEventListener("click", () => {
+      CTS.hub = { x: 3, y: 3 };
+      CTS.sinks.A = { x: 1, y: 1, viaHub: true, detour: 0 };
+      CTS.sinks.C = { x: 1, y: 5, viaHub: true, detour: 0 };
+      refreshAllCTSViews();
+    });
+
+    document.getElementById("btn-cts-snaking").addEventListener("click", () => {
+      CTS.hub = { x: 3, y: 3 };
+      CTS.sinks.F = { x: 6, y: 3, viaHub: false, detour: 6 };
+      CTS.selectedSink = "F";
+      refreshAllCTSViews();
+    });
+
+    document.getElementById("btn-cts-lowskew").addEventListener("click", () => {
+      CTS.hub = { x: 4, y: 3 };
+      CTS.sinks = {
+        A: { x: 3, y: 1, viaHub: true,  detour: 0 },
+        B: { x: 8, y: 2, viaHub: false, detour: 0 },
+        C: { x: 3, y: 5, viaHub: true,  detour: 0 },
+        D: { x: 8, y: 6, viaHub: false, detour: 0 },
+        E: { x: 4, y: 2, viaHub: false, detour: 0 },
+        F: { x: 8, y: 4, viaHub: false, detour: 2 }
+      };
+      refreshAllCTSViews();
+    });
+
+    // Hub 0.5 Nudge Buttons
+    document.getElementById("btn-hub-up").addEventListener("click", () => { CTS.hub.y = Math.min(CTS.rows, +(CTS.hub.y + 0.5).toFixed(1)); refreshAllCTSViews(); });
+    document.getElementById("btn-hub-down").addEventListener("click", () => { CTS.hub.y = Math.max(0, +(CTS.hub.y - 0.5).toFixed(1)); refreshAllCTSViews(); });
+    document.getElementById("btn-hub-left").addEventListener("click", () => { CTS.hub.x = Math.max(0, +(CTS.hub.x - 0.5).toFixed(1)); refreshAllCTSViews(); });
+    document.getElementById("btn-hub-right").addEventListener("click", () => { CTS.hub.x = Math.min(CTS.cols, +(CTS.hub.x + 0.5).toFixed(1)); refreshAllCTSViews(); });
+
+    /* ======================================================================
+       3. VIDEO INTERACTIVE CHECKPOINTS (BILINGUAL: CP1 = 0:54, CP2 = 1:40, CP3 = 1:56)
+       ====================================================================== */
+    const VIDEO_CHECKPOINTS = [
+      {
+        id: "cp1",
+        at: 54.0,
+        type: "quiz",
+        en: {
+          badge: "Checkpoint 1 (0:54) · Latency of A",
+          prompt: "From CLK (6,4) to Hub (3,4) is 3 steps, and from Hub (3,4) to Sink A (1,1) is 5 steps. What is the latency of A?",
+          choices: [
+            "3 + 5 = 8 units (Manhattan wire steps along the tree)",
+            "5.8 units (straight-line Euclidean shortcut)",
+            "5 − 3 = 2 units",
+            "3 × 5 = 15 units"
+          ],
+          explain: "Wires run along the Manhattan grid, so we sum every step on the path: 3 + 5 = 8."
+        },
+        zh: {
+          badge: "检查点 1 (0:54) · 接收端 A 的延迟",
+          prompt: "从时钟源 CLK (6,4) 到枢纽 Hub (3,4) 为 3 格，再从 Hub (3,4) 到接收端 A (1,1) 为 5 格。请问 A 的总延迟是多少？",
+          choices: [
+            "3 + 5 = 8 个单位（沿时钟树的曼哈顿导线步数之和）",
+            "5.8 个单位（直线欧氏距离捷径）",
+            "5 − 3 = 2 个单位",
+            "3 × 5 = 15 个单位"
+          ],
+          explain: "导线沿着曼哈顿网格走，因此需要把路径上每一段步数相加：3 + 5 = 8。"
+        },
+        answer: 0
+      },
+      {
+        id: "cp2",
+        at: 100.0,
+        type: "quiz",
+        en: {
+          badge: "Checkpoint 2 (1:40) · Global Skew",
+          prompt: "With Sink A at latency 8 (max) and Sink F at latency 1 (min), what is the global clock skew?",
+          choices: [
+            "8 − 1 = 7 (max latency minus min latency)",
+            "8 + 1 = 9 (max latency plus min latency)",
+            "8 − 6 = 2 (difference between A and C only)",
+            "1 (the shortest latency)"
+          ],
+          explain: "Global skew is max latency minus min latency: 8 − 1 = 7."
+        },
+        zh: {
+          badge: "检查点 2 (1:40) · 全局时钟偏斜",
+          prompt: "当接收端 A 的延迟为 8（最大）且接收端 F 的延迟为 1（最小）时，全局时钟偏斜（skew）是多少？",
+          choices: [
+            "8 − 1 = 7（最大延迟减最小延迟）",
+            "8 + 1 = 9（最大延迟加最小延迟）",
+            "8 − 6 = 2（仅计算 A 与 C 之差）",
+            "1（最短路径的延迟）"
+          ],
+          explain: "全局时钟偏斜等于最大延迟减去最小延迟：8 − 1 = 7。"
+        },
+        answer: 0
+      },
+      {
+        id: "cp3",
+        at: 116.0,
+        type: "drag",
+        en: {
+          badge: "Checkpoint 3 (1:56) · Slide Hub to Balance A & C",
+          prompt: "Drag the yellow HUB down from (3, 4) to (3, 3) on the grid so branches A and C both reach latency 8!"
+        },
+        zh: {
+          badge: "检查点 3 (1:56) · 拖动枢纽平衡 A 与 C",
+          prompt: "请在网格上将黄色枢纽 HUB 从 (3, 4) 向下拖动到 (3, 3)，使分支 A 和 C 的延迟都恰好为 8！"
+        }
+      }
+    ];
+
+    const cpState = { passed: {}, activeId: null };
+
+    function renderCheckpointPills() {
+      const dict = I18N[currentLang] || I18N.en;
+      const box = document.getElementById("cp-pills");
+      const statusTxt = document.getElementById("cp-progress-text");
+      if (!box) return;
+      box.innerHTML = VIDEO_CHECKPOINTS.map((cp, idx) => {
+        const done = !!cpState.passed[cp.id];
+        const active = cpState.activeId === cp.id;
+        const mm = Math.floor(cp.at / 60);
+        const ss = String(Math.floor(cp.at % 60)).padStart(2, "0");
+        const prefix = currentLang === "zh" ? "检查点" : "CP";
+        return `<button type="button" class="cp-pill ${done ? 'done' : ''} ${active ? 'active' : ''}" data-jump-cp="${cp.id}">${done ? '✓ ' : ''}${prefix}${idx + 1} (${mm}:${ss})</button>`;
+      }).join("");
+
+      box.querySelectorAll("[data-jump-cp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cp = VIDEO_CHECKPOINTS.find(c => c.id === btn.dataset.jumpCp);
+          const video = document.getElementById("lesson-video");
+          if (cp && video) {
+            video.currentTime = cp.at;
+            openCheckpointModal(cp);
+          }
+        });
+      });
+
+      const passedCount = Object.keys(cpState.passed).length;
+      if (statusTxt) {
+        statusTxt.textContent = dict.cpPassedFmt(passedCount, VIDEO_CHECKPOINTS.length);
+      }
+    }
+
+    function openCheckpointModal(cp) {
+      const video = document.getElementById("lesson-video");
+      const overlay = document.getElementById("video-quiz-overlay");
+      if (!video || !overlay) return;
+
+      const dict = I18N[currentLang] || I18N.en;
+      const loc = cp[currentLang] || cp.en;
+
+      video.pause();
+      cpState.activeId = cp.id;
+      renderCheckpointPills();
+
+      if (cp.type === "quiz") {
+        overlay.innerHTML = `
+          <div class="vq-modal">
+            <div class="vq-head">
+              <span class="cp-badge">${loc.badge}</span>
+              <span class="cp-required-tag">${dict.cpRequiredTag}</span>
+            </div>
+            <p class="vq-prompt">${loc.prompt}</p>
+            <div class="vq-choices">
+              ${loc.choices.map((c, i) => `<button type="button" class="vq-choice" data-vq-idx="${i}">${c}</button>`).join("")}
+            </div>
+            <div class="vq-feedback" id="vq-fb" hidden></div>
+            <button type="button" class="btn btn-green" id="vq-go" disabled>${dict.cpContinueBtn}</button>
+          </div>
+        `;
+        const fb = overlay.querySelector("#vq-fb");
+        const go = overlay.querySelector("#vq-go");
+        overlay.querySelectorAll("[data-vq-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.vqIdx);
+            if (idx === cp.answer) {
+              btn.classList.add("is-correct");
+              overlay.querySelectorAll("[data-vq-idx]").forEach(b => b.disabled = true);
+              fb.hidden = false;
+              fb.className = "vq-feedback ok";
+              fb.textContent = dict.cpCorrectPrefix + loc.explain;
+              go.disabled = false;
+              cpState.passed[cp.id] = true;
+              renderCheckpointPills();
+            } else {
+              btn.classList.add("is-wrong");
+              btn.disabled = true;
+              fb.hidden = false;
+              fb.className = "vq-feedback bad";
+              fb.textContent = dict.cpWrongText;
+            }
+          });
+        });
+        go.addEventListener("click", () => closeCheckpointModal(cp));
+      } else {
+        CTS.hub = { x: 3, y: 4 };
+        overlay.innerHTML = `
+          <div class="vq-modal">
+            <div class="vq-head">
+              <span class="cp-badge">${loc.badge}</span>
+              <span class="cp-required-tag">${dict.cpDragTag}</span>
+            </div>
+            <p class="vq-prompt">${loc.prompt}</p>
+            <div class="ov-drag-grid">
+              <svg id="ov-cts-svg" class="ov-svg" viewBox="0 0 640 430"></svg>
+              <div class="ov-readout">
+                <div class="bar-row">
+                  <strong>${dict.cpOvLatA} <span id="ov-lat-a">8.0</span></strong>
+                  <div class="bar-track"><div class="bar-fill" id="ov-bar-a" style="width:67%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <strong>${dict.cpOvLatC} <span id="ov-lat-c">6.0</span></strong>
+                  <div class="bar-track"><div class="bar-fill" id="ov-bar-c" style="width:50%"></div></div>
+                </div>
+                <p style="margin:0 0 0.65rem;color:var(--soft);font-size:0.83rem">
+                  ${dict.cpOvDragHint}
+                </p>
+                <button type="button" class="btn btn-ghost btn-sm" id="ov-snap-hub">${dict.cpOvSnapBtn}</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-green" id="ov-continue-btn" disabled>${dict.cpContinueBtn}</button>
+          </div>
+        `;
+        attachPersistentSVGDrag("ov-cts-svg");
+        refreshAllCTSViews();
+        overlay.querySelector("#ov-snap-hub").addEventListener("click", () => {
+          CTS.hub = { x: 3, y: 3 };
+          refreshAllCTSViews();
+        });
+        overlay.querySelector("#ov-continue-btn").addEventListener("click", () => {
+          cpState.passed[cp.id] = true;
+          closeCheckpointModal(cp);
+        });
+      }
+
+      overlay.hidden = false;
+    }
+
+    function closeCheckpointModal(cp) {
+      const video = document.getElementById("lesson-video");
+      const overlay = document.getElementById("video-quiz-overlay");
+      overlay.hidden = true;
+      cpState.activeId = null;
+      renderCheckpointPills();
+      if (video) {
+        if (video.currentTime < cp.at + 0.15) video.currentTime = cp.at + 0.15;
+        video.play();
+      }
+    }
+
+    function bindVideoCheckpointWatcher() {
+      const video = document.getElementById("lesson-video");
+      if (!video) return;
+
+      video.addEventListener("timeupdate", () => {
+        if (cpState.activeId) return;
+        const nextCp = VIDEO_CHECKPOINTS.find(c => !cpState.passed[c.id]);
+        if (nextCp && video.currentTime >= nextCp.at) {
+          openCheckpointModal(nextCp);
+        }
+      });
+
+      video.addEventListener("seeking", () => {
+        const nextCp = VIDEO_CHECKPOINTS.find(c => !cpState.passed[c.id]);
+        if (nextCp && video.currentTime > nextCp.at + 0.35) {
+          video.currentTime = Math.max(0, nextCp.at - 0.05);
+          openCheckpointModal(nextCp);
+        }
+      });
+
+      document.getElementById("stage-fullscreen").addEventListener("click", () => {
+        const stage = document.getElementById("video-stage");
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (stage.requestFullscreen) stage.requestFullscreen();
+      });
+    }
+
+    /* ======================================================================
+       4. BILINGUAL 5-QUESTION STANDALONE QUIZ
+       ====================================================================== */
+    const STANDALONE_QUIZ = [
+      {
+        id: "q1",
+        en: {
+          prompt: "1. Why do we measure wire delay with Manhattan distance instead of straight-line Euclidean distance on a chip?",
+          choices: [
+            "On-chip metal layers route orthogonally (horizontal + vertical), so signals travel |Δx| + |Δy| grid steps.",
+            "Straight-line diagonal wires are always slower than Manhattan wires.",
+            "Manhattan distance ignores Steiner hubs and buffers.",
+            "Flip-flops only accept integer coordinates."
+          ],
+          explain: "Metal routing tracks run horizontally and vertically on a grid, making |Δx| + |Δy| the true wire length."
+        },
+        zh: {
+          prompt: "1. 在芯片上为什么使用曼哈顿距离而不是直线欧氏距离来测量导线延迟？",
+          choices: [
+            "芯片金属布线层只能沿正交方向（水平 + 垂直）走线，因此信号实际经过 |Δx| + |Δy| 个网格步长。",
+            "斜向直线导线总是比曼哈顿导线更慢。",
+            "曼哈顿距离可以忽略斯坦纳枢纽和缓冲器。",
+            "触发器只能放置在整数坐标上。"
+          ],
+          explain: "芯片金属布线轨道沿网格水平和垂直铺设，因此 |Δx| + |Δy| 才是真实的导线长度。"
+        },
+        answer: 0
+      },
+      {
+        id: "q2",
+        en: {
+          prompt: "2. What is the Manhattan latency from CLK (6, 4) to Sink A (1, 1) through Hub (3, 4)?",
+          choices: [
+            "8 units (3 steps from CLK to Hub + 5 steps from Hub to A)",
+            "5.8 units (straight-line diagonal shortcut)",
+            "6 units",
+            "2 units"
+          ],
+          explain: "CLK(6,4) to Hub(3,4) is 3 steps, and Hub(3,4) to A(1,1) is |3−1| + |4−1| = 5 steps, totaling 8."
+        },
+        zh: {
+          prompt: "2. 从时钟源 CLK (6, 4) 经过枢纽 Hub (3, 4) 到达接收端 A (1, 1) 的曼哈顿延迟是多少？",
+          choices: [
+            "8 个单位（从 CLK 到 Hub 走 3 格 + 从 Hub 到 A 走 5 格）",
+            "5.8 个单位（直线对角线捷径）",
+            "6 个单位",
+            "2 个单位"
+          ],
+          explain: "CLK(6,4) 到 Hub(3,4) 为 3 格，Hub(3,4) 到 A(1,1) 为 |3−1| + |4−1| = 5 格，总计 8。"
+        },
+        answer: 0
+      },
+      {
+        id: "q3",
+        en: {
+          prompt: "3. How is global clock skew defined across all sinks in a clock tree?",
+          choices: [
+            "max(latencies) − min(latencies)",
+            "max(latencies) + min(latencies)",
+            "The average latency of all sinks",
+            "The wire length from CLK to the nearest sink"
+          ],
+          explain: "Skew measures the arrival-time spread between the slowest (max) and fastest (min) sink."
+        },
+        zh: {
+          prompt: "3. 时钟树中所有接收端的全局时钟偏斜（global clock skew）是如何定义的？",
+          choices: [
+            "max(所有延迟) − min(所有延迟)（最大延迟减最小延迟）",
+            "max(所有延迟) + min(所有延迟)（最大延迟加最小延迟）",
+            "所有接收端延迟的平均值",
+            "从 CLK 到最近接收端的导线长度"
+          ],
+          explain: "偏斜衡量的是最晚到达接收端（max）与最早到达接收端（min）之间的时间差。"
+        },
+        answer: 0
+      },
+      {
+        id: "q4",
+        en: {
+          prompt: "4. Sliding the hub from (3, 4) down to (3, 3) changes Sink A (1, 1) and Sink C (1, 5) to what latencies?",
+          choices: [
+            "Both A and C become 8 (4 trunk + 4 branch), eliminating skew between them.",
+            "A becomes 6 and C becomes 8.",
+            "Both A and C drop to 4.",
+            "Global skew drops to 0 across all six sinks."
+          ],
+          explain: "At Hub(3,3), trunk is 4, Hub→A is |3−1|+|3−1|=4 (total 8), and Hub→C is |3−1|+|3−5|=4 (total 8)."
+        },
+        zh: {
+          prompt: "4. 将枢纽从 (3, 4) 向下滑动到 (3, 3) 后，接收端 A (1, 1) 和接收端 C (1, 5) 的延迟会变成多少？",
+          choices: [
+            "A 和 C 的延迟都变为 8（主干 4 格 + 分支 4 格），消除了两者之间的偏斜。",
+            "A 变为 6，C 变为 8。",
+            "A 和 C 都降为 4。",
+            "全部六个接收端的全局偏斜降为 0。"
+          ],
+          explain: "枢纽在 (3,3) 时，主干为 4 格，Hub→A 为 |3−1|+|3−1|=4（共 8），Hub→C 为 |3−1|+|3−5|=4（共 8）。"
+        },
+        answer: 0
+      },
+      {
+        id: "q5",
+        en: {
+          prompt: "5. Which three pitfalls should you avoid when analyzing clock latency and skew?",
+          choices: [
+            "Using straight-line distance, comparing sinks without a routed tree, and forgetting buffer delays.",
+            "Using Manhattan distance, counting Steiner hubs, and checking max − min.",
+            "Keeping global skew ≤ 2, balancing branches, and building an H-tree.",
+            "Summing trunk + branch steps, labeling sinks A–F, and measuring grid steps."
+          ],
+          explain: "Always use Manhattan distance along the actual routed tree and include any inserted buffer delays."
+        },
+        zh: {
+          prompt: "5. 在分析时钟延迟和偏斜时，应该避免哪三个常见陷阱？",
+          choices: [
+            "使用直线距离、没有时钟树就直接比较接收端、忘记计算缓冲器（buffer）延迟。",
+            "使用曼哈顿距离、计入斯坦纳枢纽、计算最大延迟减最小延迟。",
+            "保持全局偏斜 ≤ 2、平衡分支长度、构建 H 树。",
+            "累加主干与分支步数、标记接收端 A–F、按网格步长测量。"
+          ],
+          explain: "务必沿实际布线时钟树使用曼哈顿距离测量，并将插入的缓冲器延迟计算在内。"
+        },
+        answer: 0
+      }
+    ];
+
+    const quizAnswers = {};
+    let quizSubmitted = false;
+
+    function renderStandaloneQuiz(preserveState = false) {
+      const dict = I18N[currentLang] || I18N.en;
+      const root = document.getElementById("quiz-root");
+      const summary = document.getElementById("quiz-summary");
+      if (!root) return;
+
+      if (!preserveState) {
+        Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+        quizSubmitted = false;
+        if (summary) { summary.className = "quiz-summary"; summary.textContent = ""; }
+      }
+
+      root.innerHTML = STANDALONE_QUIZ.map(item => {
+        const loc = item[currentLang] || item.en;
+        const picked = quizAnswers[item.id];
+        return `
+          <div class="quiz-item" data-qid="${item.id}">
+            <p class="quiz-prompt">${loc.prompt}</p>
+            <div class="quiz-choices">
+              ${loc.choices.map((c, idx) => {
+                let cls = "quiz-choice";
+                if (picked !== undefined && picked === idx) {
+                  cls += (idx === item.answer) ? " is-correct" : " is-wrong";
+                }
+                return `<button type="button" class="${cls}" data-qchoice="${idx}">${c}</button>`;
+              }).join("")}
+            </div>
+            <div class="quiz-result" id="res-${item.id}"></div>
+          </div>
+        `;
+      }).join("");
+
+      root.querySelectorAll(".quiz-item").forEach(box => {
+        const qid = box.dataset.qid;
+        const item = STANDALONE_QUIZ.find(q => q.id === qid);
+        const loc = item[currentLang] || item.en;
+        const resEl = box.querySelector(".quiz-result");
+        const picked = quizAnswers[qid];
+
+        if (picked !== undefined) {
+          if (picked === item.answer) {
+            resEl.className = "quiz-result show ok";
+            resEl.textContent = dict.quizCorrectPrefix + loc.explain;
+          } else {
+            resEl.className = "quiz-result show bad";
+            resEl.textContent = quizSubmitted ? dict.quizIncorrectScore : dict.quizTryAgain;
+          }
+        } else if (quizSubmitted) {
+          resEl.className = "quiz-result show bad";
+          resEl.textContent = dict.quizUnanswered;
+        }
+
+        box.querySelectorAll("[data-qchoice]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pIdx = Number(btn.dataset.qchoice);
+            quizAnswers[qid] = pIdx;
+            box.querySelectorAll("[data-qchoice]").forEach(b => b.classList.remove("is-correct", "is-wrong"));
+            if (pIdx === item.answer) {
+              btn.classList.add("is-correct");
+              resEl.className = "quiz-result show ok";
+              resEl.textContent = dict.quizCorrectPrefix + loc.explain;
+            } else {
+              btn.classList.add("is-wrong");
+              resEl.className = "quiz-result show bad";
+              resEl.textContent = dict.quizTryAgain;
+            }
+          });
+        });
+      });
+
+      if (quizSubmitted && summary) {
+        updateQuizSummary();
+      }
+    }
+
+    function updateQuizSummary() {
+      const dict = I18N[currentLang] || I18N.en;
+      let correct = 0;
+      STANDALONE_QUIZ.forEach(item => {
+        const loc = item[currentLang] || item.en;
+        const resEl = document.getElementById(`res-${item.id}`);
+        const picked = quizAnswers[item.id];
+        if (picked === item.answer) {
+          correct++;
+          resEl.className = "quiz-result show ok";
+          resEl.textContent = dict.quizCorrectPrefix + loc.explain;
+        } else {
+          resEl.className = "quiz-result show bad";
+          resEl.textContent = picked === undefined ? dict.quizUnanswered : dict.quizIncorrectScore;
+        }
+      });
+      const pct = Math.round((correct / STANDALONE_QUIZ.length) * 100);
+      const summary = document.getElementById("quiz-summary");
+      summary.className = "quiz-summary show";
+      summary.style.background = pct >= 80 ? "#D7F7E8" : "#FFF2C6";
+      summary.style.color = pct >= 80 ? "#136B44" : "#854D0E";
+      summary.textContent = dict.quizSummaryFmt(correct, STANDALONE_QUIZ.length, pct);
+    }
+
+    document.getElementById("score-quiz").addEventListener("click", () => {
+      quizSubmitted = true;
+      updateQuizSummary();
+    });
+
+    /* ======================================================================
+       5. APPLY LANGUAGE ACROSS ENTIRE PAGE (HTML, LAB, CHECKPOINTS & QUIZ)
+       ====================================================================== */
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      const dict = I18N[lang] || I18N.en;
+      document.title = dict.docTitle;
+
+      document.querySelectorAll("[data-ui-lang]").forEach(b => {
+        b.setAttribute("aria-selected", String(b.dataset.uiLang === lang));
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      loadVideoForLang(lang);
+      syncVideoTracksToLang(lang);
+      renderCheckpointPills();
+      refreshAllCTSViews();
+      renderStandaloneQuiz(true);
+
+      // Re-render open checkpoint modal in the newly chosen language if currently visible
+      if (cpState.activeId) {
+        const activeCp = VIDEO_CHECKPOINTS.find(c => c.id === cpState.activeId);
+        if (activeCp) openCheckpointModal(activeCp);
+      }
+    }
+
+    document.querySelectorAll("[data-ui-lang]").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.uiLang));
+    });
+
+    /* Initialize */
+    initLessonVideoAndCaptions();
+    bindVideoCheckpointWatcher();
+    renderCheckpointPills();
+    attachPersistentSVGDrag("cts-svg");
+    refreshAllCTSViews();
+    renderStandaloneQuiz(false);
+  </script>
+</body>
+</html>

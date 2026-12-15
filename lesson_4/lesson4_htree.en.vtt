@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.850
+Lesson four: the H-tree.
+
+2
+00:00:04.500 --> 00:00:06.290
+Watch, then drag to try it.
+
+3
+00:00:08.600 --> 00:00:13.460
+Draw the first H. The clock sits at the centre, six, four. Go three left and three right.
+
+4
+00:00:16.000 --> 00:00:21.210
+From each fork go two up and two down. That gives four leaves, each five units from the clock.
+
+5
+00:00:23.000 --> 00:00:25.730
+Your turn: how long is the path to leaf D?
+
+6
+00:00:30.600 --> 00:00:35.650
+Repeat inside each quadrant. Each new level adds one and a half plus one, so two and a half.
+
+7
+00:00:37.400 --> 00:00:44.380
+Sixteen sinks all sit seven and a half from the clock. The backbone is width plus height over two, times one minus two to the minus m.
+
+8
+00:00:45.400 --> 00:00:48.350
+Your turn: what is the backbone length at depth three?
+
+9
+00:00:52.600 --> 00:00:58.390
+Now attach real sinks. Each goes to the leaf of its own quadrant: a horizontal leg, then a vertical leg.
+
+10
+00:01:00.000 --> 00:01:07.410
+The legs are three, two, three, two, three and four. Add the backbone, five: arrivals eight, seven, eight, seven, eight, nine.
+
+11
+00:01:07.660 --> 00:01:12.320
+Skew is two. Sink F sits on the line x equals six. Which leaf does it attach to?
+
+12
+00:01:14.600 --> 00:01:20.770
+Why bother? Direct wires to sixteen sinks arrive between two and a half and seven and a half: skew five.
+
+13
+00:01:22.000 --> 00:01:27.460
+The H-tree makes all sixteen arrive at seven and a half. Skew zero, but some sinks arrive later.
+
+14
+00:01:32.600 --> 00:01:37.260
+Remember: a shared backbone, equal legs, then a short attachment to each sink.
+
+15
+00:01:40.000 --> 00:01:42.930
+Next: how to group sinks with means and medians.
