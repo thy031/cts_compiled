@@ -17,7 +17,7 @@
         <span data-i18n="brand">EDA CTS Capstone · Lessons 2–7</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite (index)</a>
+        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite</a>
         <a href="../toc.html" class="btn btn-amber btn-sm" data-i18n="navToc">📚 Table of Contents</a>
         <a href="../lesson_2/lesson02.html" data-nav="l2">L2</a>
         <a href="../lesson_3/lesson03.html" data-nav="l3">L3</a>
@@ -46,6 +46,24 @@
         <a class="btn btn-primary btn-sm" id="btn-live-tut" href="#" target="_blank" rel="noopener" data-i18n="openLiveTut">Live Tutorial ↗</a>
         <a class="btn btn-sm" id="btn-gh-repo" href="#" target="_blank" rel="noopener" data-i18n="openGithub">GitHub Repo ↗</a>
         <a class="btn btn-amber btn-sm" href="../toc.html" data-i18n="backToc">↑ Table of Contents</a>
+      </div>
+    </section>
+
+    <!-- LESSON SLIDES UPLOAD & DOWNLOAD SECTION -->
+    <section class="card" id="lesson-slides-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+        <div>
+          <span class="eyebrow" id="slides-eyebrow">Lecture Slides & Handout</span>
+          <h2 style="margin:0.15rem 0 0.25rem" id="slides-heading">Lesson Lecture Slides</h2>
+          <p style="margin:0;color:var(--soft);font-size:0.92rem" id="slides-status">
+            Default deck: <code>slides.pdf</code> — or upload a PDF / PPTX file to attach it to this lesson.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center">
+          <input type="file" id="slide-upload-input" accept=".pdf,.ppt,.pptx,.key" hidden />
+          <button type="button" class="btn btn-amber btn-sm" id="btn-upload-slide">📤 Upload Slides (.pdf / .pptx)</button>
+          <a class="btn btn-primary btn-sm" id="btn-open-slide" href="slides.pdf" target="_blank" rel="noopener">⬇ Open / Download Slides</a>
+        </div>
       </div>
     </section>
 
@@ -140,6 +158,18 @@
       </div>
     </section>
 
+    <!-- STANDALONE LESSON QUIZ -->
+    <section class="card" id="lesson-quiz-card">
+      <span class="eyebrow" id="quiz-eyebrow">Knowledge Check Quiz</span>
+      <h2 style="margin:0.15rem 0 0.85rem" id="quiz-heading">Lesson Practice Quiz</h2>
+      <div id="lesson-quiz-list" style="display:flex;flex-direction:column;gap:0.85rem"></div>
+      <div style="margin-top:0.95rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-check-quiz">Check All Answers</button>
+        <button type="button" class="btn btn-sm" id="btn-reset-quiz">↺ Reset Quiz</button>
+        <span id="lesson-quiz-score" style="font-weight:800;font-size:0.95rem"></span>
+      </div>
+    </section>
+
     <!-- IN-BROWSER PYTHON LAB -->
     <section class="card" id="python-lab">
       <span class="eyebrow" data-i18n="pyEyebrow">In-Browser Python Verification Lab</span>
@@ -202,6 +232,21 @@
           zhWhyWrong: ["deg = 1 是叶接收端。", "deg = 2 是普通 90° 导线拐角。", ""],
           okMsg: "Correct: deg(v) ≥ 3 marks a true clock split.", zhOkMsg: "正确：deg(v) ≥ 3 才是真正的时钟分叉点。"
         }
+      ]
+    };
+
+    const QUIZ_DATA = {
+      enTitle: "Lesson 7 Quiz · Graph Degree & Branch Extraction",
+      zhTitle: "第 7 课测验 · 图度数与分支点提取",
+      en: [
+        { prompt: "1. In graph-based clock tree analysis, which condition identifies an internal branch point?", choices: ["Vertex degree deg(v) ≥ 3 after deduplicating edges", "Any 90-degree wire corner (deg = 2)", "Two crossing wires that do not share a graph node"], answer: 0, explain: "A leaf has degree 1, a pass-through bend has degree 2, and a true clock split has degree ≥ 3." },
+        { prompt: "2. For a valid clock tree with 12 nodes, how many edges must it have and what is the sum of all vertex degrees?", choices: ["11 edges and degree sum = 22", "12 edges and degree sum = 24", "10 edges and degree sum = 20"], answer: 0, explain: "A connected acyclic tree on V=12 nodes has E = V − 1 = 11 edges, and Σ deg(v) = 2E = 22." },
+        { prompt: "3. Why must duplicate edges be removed before counting vertex degrees?", choices: ["A repeated edge artificially inflates a degree-2 bend into a fake degree-3 branch point", "Duplicate edges make Manhattan distance negative", "Python dictionaries cannot store strings"], answer: 0, explain: "Counting a repeated edge twice adds +1 extra degree to its endpoints, creating false branch points." }
+      ],
+      zh: [
+        { prompt: "1. 在基于图论的时钟树分析中，什么条件标志着一个内部分支点？", choices: ["在去除重复边后，顶点度数 deg(v) ≥ 3", "任意 90 度导线拐角（deg = 2）", "两条没有共享节点的几何交叉导线"], answer: 0, explain: "叶节点度数为 1，普通拐角度数为 2，只有度数 ≥ 3 的节点才是时钟分叉点。" },
+        { prompt: "2. 一棵包含 12 个节点的合法时钟树有多少条边？所有顶点的度数之和是多少？", choices: ["11 条边，度数之和 = 22", "12 条边，度数之和 = 24", "10 条边，度数之和 = 20"], answer: 0, explain: "V = 12 个节点的连通无环树有 E = V − 1 = 11 条边，由握手定理得度数之和 = 2E = 22。" },
+        { prompt: "3. 为什么在统计节点度数之前必须先去除重复边？", choices: ["重复边会人为把度数为 2 的普通拐角误判为度数为 3 的假分支点", "重复边会导致曼哈顿距离变成负数", "Python 字典无法存储节点名称"], answer: 0, explain: "同一条边统计两次会给两端点各多加 1 度，从而产生虚假的分支点。" }
       ]
     };
 
@@ -352,24 +397,101 @@
         if (stage.requestFullscreen) stage.requestFullscreen();
       });
 
+      /* Standalone Quiz State */
+      const quizAnswers = {};
+      let quizSubmitted = false;
+      const quizListEl = document.getElementById("lesson-quiz-list");
+      const quizScoreEl = document.getElementById("lesson-quiz-score");
+      const checkQuizBtn = document.getElementById("btn-check-quiz");
+      const resetQuizBtn = document.getElementById("btn-reset-quiz");
+
+      function renderQuiz() {
+        const isZh = (window.currentLang || "en") === "zh";
+        const qList = isZh ? QUIZ_DATA.zh : QUIZ_DATA.en;
+        document.getElementById("quiz-eyebrow").textContent = isZh ? "随堂知识测验" : "Knowledge Check Quiz";
+        document.getElementById("quiz-heading").textContent = isZh ? QUIZ_DATA.zhTitle : QUIZ_DATA.enTitle;
+        checkQuizBtn.textContent = isZh ? "提交并检查全部答案" : "Check All Answers";
+        resetQuizBtn.textContent = isZh ? "↺ 重置测验" : "↺ Reset Quiz";
+
+        quizListEl.innerHTML = qList.map((q, qi) => {
+          const picked = quizAnswers[qi];
+          const isOk = picked === q.answer;
+          return `
+            <div style="background:#F9FBFF;border:2px solid var(--line);border-radius:16px;padding:0.95rem 1.1rem">
+              <p style="font-weight:700;margin:0 0 0.6rem">${q.prompt}</p>
+              <div style="display:grid;gap:0.4rem">
+                ${q.choices.map((c, ci) => {
+                  let bg = "#fff", bd = "var(--line)", col = "var(--ink)";
+                  if (picked === ci && !quizSubmitted) {
+                    bg = "#EEF4FF";
+                    bd = "var(--blue)";
+                  } else if (quizSubmitted && picked === ci) {
+                    bg = isOk ? "#E7F9F0" : "#FFE9F0";
+                    bd = isOk ? "var(--green)" : "var(--pink)";
+                    col = isOk ? "#136B44" : "#9E1B4B";
+                  }
+                  return `<button type="button" data-qi="${qi}" data-ci="${ci}" style="text-align:left;padding:0.5rem 0.8rem;border-radius:12px;border:2px solid ${bd};background:${bg};color:${col};font-weight:600;cursor:pointer;font-family:inherit">${c}</button>`;
+                }).join("")}
+              </div>
+              ${quizSubmitted ? `
+                <div style="margin-top:0.55rem;padding:0.45rem 0.75rem;border-radius:10px;font-size:0.86rem;font-weight:700;background:${isOk ? "#D7F7E8" : "#FFE1EC"};color:${isOk ? "#136B44" : "#9E1B4B"}">
+                  ${isOk ? (isZh ? "✔ 回答正确！" : "✔ Correct! ") + q.explain : (picked !== undefined ? (isZh ? "✘ 回答有误，请重试。" : "✘ Not quite — try another option.") : (isZh ? "⚠ 请先选择一个选项。" : "⚠ Please select an option."))}
+                </div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        quizListEl.querySelectorAll("[data-ci]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            quizAnswers[Number(btn.dataset.qi)] = Number(btn.dataset.ci);
+            quizSubmitted = false;
+            quizScoreEl.textContent = "";
+            renderQuiz();
+          });
+        });
+
+        if (quizSubmitted) {
+          let right = 0;
+          qList.forEach((q, qi) => { if (quizAnswers[qi] === q.answer) right++; });
+          quizScoreEl.textContent = isZh
+            ? `测验得分：${right} / ${qList.length}（${Math.round((right / qList.length) * 100)}%）`
+            : `Score: ${right} / ${qList.length} (${Math.round((right / qList.length) * 100)}%)`;
+        }
+      }
+
+      checkQuizBtn.addEventListener("click", () => { quizSubmitted = true; renderQuiz(); });
+      resetQuizBtn.addEventListener("click", () => {
+        Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+        quizSubmitted = false;
+        quizScoreEl.textContent = "";
+        renderQuiz();
+      });
+
       const origApply = window.applyLanguage;
       window.applyLanguage = function(lang) {
         if (origApply) origApply(lang);
         const isZh = lang === "zh";
         document.getElementById("lesson-title").textContent = isZh ? cfg.zhTitle : cfg.enTitle;
         document.getElementById("lesson-sub").textContent = isZh ? cfg.zhSub : cfg.enSub;
+        document.getElementById("slides-eyebrow").textContent = isZh ? "课程讲义与附件" : "Lecture Slides & Handout";
+        document.getElementById("slides-heading").textContent = isZh ? `第 ${cfg.num} 课讲义幻灯片` : `Lesson ${cfg.num} Lecture Slides`;
+        document.getElementById("btn-upload-slide").textContent = isZh ? "📤 上传讲义 (.pdf / .pptx)" : "📤 Upload Slides (.pdf / .pptx)";
+        document.getElementById("btn-open-slide").textContent = isZh ? "⬇ 打开 / 下载讲义" : "⬇ Open / Download Slides";
         if (video.textTracks && video.textTracks.length >= 2) {
           video.textTracks[0].mode = isZh ? "disabled" : "showing";
           video.textTracks[1].mode = isZh ? "showing" : "disabled";
         }
         renderPills();
+        renderQuiz();
         if (activeIdx !== null && !overlay.hidden) openCheckpoint(activeIdx);
       };
 
       if (window.initLab) initLab(cfg.id);
       if (window.initPythonLab) initPythonLab(cfg.id);
       if (window.applyLanguage) window.applyLanguage(window.currentLang || "en");
+      else renderQuiz();
     })(LESSON_CFG);
   </script>
+  <script src="../nav-shell.js"></script>
 </body>
 </html>

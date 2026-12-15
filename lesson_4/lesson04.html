@@ -17,7 +17,7 @@
         <span data-i18n="brand">EDA CTS Capstone · Lessons 2–7</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite (index)</a>
+        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite</a>
         <a href="../toc.html" class="btn btn-amber btn-sm" data-i18n="navToc">📚 Table of Contents</a>
         <a href="../lesson_2/lesson02.html" data-nav="l2">L2</a>
         <a href="../lesson_3/lesson03.html" data-nav="l3">L3</a>
@@ -49,12 +49,30 @@
       </div>
     </section>
 
+    <!-- LESSON SLIDES UPLOAD & DOWNLOAD SECTION -->
+    <section class="card" id="lesson-slides-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+        <div>
+          <span class="eyebrow" id="slides-eyebrow">Lecture Slides & Handout</span>
+          <h2 style="margin:0.15rem 0 0.25rem" id="slides-heading">Lesson Lecture Slides</h2>
+          <p style="margin:0;color:var(--soft);font-size:0.92rem" id="slides-status">
+            Default deck: <code>slides.pdf</code> — or upload a PDF / PPTX file to attach it to this lesson.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center">
+          <input type="file" id="slide-upload-input" accept=".pdf,.ppt,.pptx,.key" hidden />
+          <button type="button" class="btn btn-amber btn-sm" id="btn-upload-slide">📤 Upload Slides (.pdf / .pptx)</button>
+          <a class="btn btn-primary btn-sm" id="btn-open-slide" href="slides.pdf" target="_blank" rel="noopener">⬇ Open / Download Slides</a>
+        </div>
+      </div>
+    </section>
+
     <!-- LESSON 4 VIDEO WITH AUTO-PAUSE STOP CHECKPOINTS -->
     <section class="card" id="lesson-video">
       <div class="video-toolbar">
         <div>
           <span class="eyebrow" id="vid-eyebrow">Lesson 4 Narrated Video · Auto-Pause Checkpoints</span>
-          <h2 style="margin:0.15rem 0 0" id="vid-heading">Lesson 4 Video & Stop Checkpoints (0:29, 0:51, 1:13)</h2>
+          <h2 style="margin:0.15rem 0 0" id="vid-heading">Video & Interactive Checkpoints</h2>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
           <button type="button" class="btn btn-amber btn-sm" id="btn-play-lesson-vid">▶ Play / Resume Video</button>
@@ -64,9 +82,9 @@
       </div>
 
       <div class="video-stage" id="video-stage">
-        <video id="lesson-video-el" controls playsinline preload="metadata" src="lesson/lesson4_htree_narrated.mp4">
-          <track id="track-en" kind="subtitles" srclang="en" label="English" src="lesson/lesson4_htree.en.vtt" default />
-          <track id="track-zh" kind="subtitles" srclang="zh" label="中文" src="lesson/lesson4_htree.zh.vtt" />
+        <video id="lesson-video-el" controls playsinline preload="metadata" src="lesson4_htree_narrated.mp4">
+          <track id="track-en" kind="subtitles" srclang="en" label="English" src="lesson4_htree.en.vtt" default />
+          <track id="track-zh" kind="subtitles" srclang="zh" label="中文" src="lesson4_htree.zh.vtt" />
           Your browser does not support HTML5 video.
         </video>
 
@@ -137,6 +155,18 @@
           <h4 style="margin:0.9rem 0 0.35rem;font-size:0.92rem;color:var(--soft)" data-i18n="inspListTitle">Live Sink & Node Inspector (Click to Highlight)</h4>
           <div class="sink-list" id="sink-list"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- STANDALONE LESSON QUIZ -->
+    <section class="card" id="lesson-quiz-card">
+      <span class="eyebrow" id="quiz-eyebrow">Knowledge Check Quiz</span>
+      <h2 style="margin:0.15rem 0 0.85rem" id="quiz-heading">Lesson Practice Quiz</h2>
+      <div id="lesson-quiz-list" style="display:flex;flex-direction:column;gap:0.85rem"></div>
+      <div style="margin-top:0.95rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-check-quiz">Check All Answers</button>
+        <button type="button" class="btn btn-sm" id="btn-reset-quiz">↺ Reset Quiz</button>
+        <span id="lesson-quiz-score" style="font-weight:800;font-size:0.95rem"></span>
       </div>
     </section>
 
@@ -265,6 +295,45 @@
         }
       ]
     };
+
+    const QUIZ_DATA = {
+      enTitle: "Lesson 4 Quiz · Recursive H-Tree Synthesis",
+      zhTitle: "第 4 课测验 · 递归 H 树综合",
+      en: [
+        { prompt: "1. On a 12×8 chip, what is the depth-1 H-tree backbone length from root (6, 4) to each quadrant center?", choices: ["5.0 units (W/4 + H/4 = 3 + 2)", "10.0 units", "3.6 units"], answer: 0, explain: "Horizontal leg is 12/4 = 3, vertical leg is 8/4 = 2, giving 3 + 2 = 5.0." },
+        { prompt: "2. What is the depth-2 H-tree backbone length for 16 regular leaves on a 12×8 chip?", choices: ["7.5 units (5.0 + 2.5)", "8.75 units", "5.0 units"], answer: 0, explain: "Level 1 adds 5.0 and Level 2 adds half of that (2.5), totaling 7.5." },
+        { prompt: "3. If sink D moves from (9, 6) to (10, 7) with unit delay d=1, what does its arrival time become?", choices: ["7.0 units (5.0 backbone + 2.0 attachment tail)", "5.0 units", "9.0 units"], answer: 0, explain: "Attachment from leaf (9,6) to (10,7) adds |10−9| + |7−6| = 2, so 5 + 2 = 7.0." }
+      ],
+      zh: [
+        { prompt: "1. 在 12×8 芯片上，从根节点 (6, 4) 到每个一级象限叶中心的 H 树主干长度是多少？", choices: ["5.0 个单位（W/4 + H/4 = 3 + 2）", "10.0 个单位", "3.6 个单位"], answer: 0, explain: "水平分支为 12/4 = 3，垂直分支为 8/4 = 2，主干总长为 3 + 2 = 5.0。" },
+        { prompt: "2. 在 12×8 芯片上构建 2 层递归 H 树（16 个规则叶节点），每条主干路径总长为多少？", choices: ["7.5 个单位（5.0 + 2.5）", "8.75 个单位", "5.0 个单位"], answer: 0, explain: "第 1 层贡献 5.0，第 2 层尺寸减半贡献 2.5，总计 7.5。" },
+        { prompt: "3. 当单位线延迟 d=1 时，若接收端 D 从 (9, 6) 移动到 (10, 7)，其到达时间变为多少？", choices: ["7.0 个单位（5.0 主干 + 2.0 接入尾段）", "5.0 个单位", "9.0 个单位"], answer: 0, explain: "从叶中心 (9,6) 到 (10,7) 的接入线增加 |10−9| + |7−6| = 2，因此 5 + 2 = 7.0。" }
+      ]
+    };
+
+    /* ======================================================================
+       SLIDE UPLOAD & ATTACH HANDLER
+       ====================================================================== */
+    (function setupSlideUpload(cfg) {
+      const uploadBtn = document.getElementById("btn-upload-slide");
+      const fileInput = document.getElementById("slide-upload-input");
+      const openLink = document.getElementById("btn-open-slide");
+      const statusEl = document.getElementById("slides-status");
+      let blobUrl = null;
+
+      openLink.href = cfg.defaultSlidesHref || "slides.pdf";
+
+      uploadBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        blobUrl = URL.createObjectURL(file);
+        openLink.href = blobUrl;
+        openLink.setAttribute("download", file.name);
+        statusEl.innerHTML = `Attached slide deck: <strong>${file.name}</strong> (${Math.max(1, Math.round(file.size / 1024))} KB) — ready to open or download.`;
+      });
+    })(LESSON_CFG);
 
     (function bootstrapLessonPage(cfg) {
       document.title = `${cfg.enTitle} · Interactive & Python Lab`;
@@ -410,24 +479,102 @@
         if (stage.requestFullscreen) stage.requestFullscreen();
       });
 
+      /* Standalone Quiz State */
+      const quizAnswers = {};
+      let quizSubmitted = false;
+      const quizListEl = document.getElementById("lesson-quiz-list");
+      const quizScoreEl = document.getElementById("lesson-quiz-score");
+      const checkQuizBtn = document.getElementById("btn-check-quiz");
+      const resetQuizBtn = document.getElementById("btn-reset-quiz");
+
+      function renderQuiz() {
+        const isZh = (window.currentLang || "en") === "zh";
+        const qList = isZh ? QUIZ_DATA.zh : QUIZ_DATA.en;
+        document.getElementById("quiz-eyebrow").textContent = isZh ? "随堂知识测验" : "Knowledge Check Quiz";
+        document.getElementById("quiz-heading").textContent = isZh ? QUIZ_DATA.zhTitle : QUIZ_DATA.enTitle;
+        checkQuizBtn.textContent = isZh ? "提交并检查全部答案" : "Check All Answers";
+        resetQuizBtn.textContent = isZh ? "↺ 重置测验" : "↺ Reset Quiz";
+
+        quizListEl.innerHTML = qList.map((q, qi) => {
+          const picked = quizAnswers[qi];
+          const isOk = picked === q.answer;
+          return `
+            <div style="background:#F9FBFF;border:2px solid var(--line);border-radius:16px;padding:0.95rem 1.1rem">
+              <p style="font-weight:700;margin:0 0 0.6rem">${q.prompt}</p>
+              <div style="display:grid;gap:0.4rem">
+                ${q.choices.map((c, ci) => {
+                  let bg = "#fff", bd = "var(--line)", col = "var(--ink)";
+                  if (picked === ci && !quizSubmitted) {
+                    bg = "#EEF4FF";
+                    bd = "var(--blue)";
+                  } else if (quizSubmitted && picked === ci) {
+                    bg = isOk ? "#E7F9F0" : "#FFE9F0";
+                    bd = isOk ? "var(--green)" : "var(--pink)";
+                    col = isOk ? "#136B44" : "#9E1B4B";
+                  }
+                  return `<button type="button" data-qi="${qi}" data-ci="${ci}" style="text-align:left;padding:0.5rem 0.8rem;border-radius:12px;border:2px solid ${bd};background:${bg};color:${col};font-weight:600;cursor:pointer;font-family:inherit">${c}</button>`;
+                }).join("")}
+              </div>
+              ${quizSubmitted ? `
+                <div style="margin-top:0.55rem;padding:0.45rem 0.75rem;border-radius:10px;font-size:0.86rem;font-weight:700;background:${isOk ? "#D7F7E8" : "#FFE1EC"};color:${isOk ? "#136B44" : "#9E1B4B"}">
+                  ${isOk ? (isZh ? "✔ 回答正确！" : "✔ Correct! ") + q.explain : (picked !== undefined ? (isZh ? "✘ 回答有误，请重试。" : "✘ Not quite — try another option.") : (isZh ? "⚠ 请先选择一个选项。" : "⚠ Please select an option."))}
+                </div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        quizListEl.querySelectorAll("[data-ci]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            quizAnswers[Number(btn.dataset.qi)] = Number(btn.dataset.ci);
+            quizSubmitted = false;
+            quizScoreEl.textContent = "";
+            renderQuiz();
+          });
+        });
+
+        if (quizSubmitted) {
+          let right = 0;
+          qList.forEach((q, qi) => { if (quizAnswers[qi] === q.answer) right++; });
+          quizScoreEl.textContent = isZh
+            ? `测验得分：${right} / ${qList.length}（${Math.round((right / qList.length) * 100)}%）`
+            : `Score: ${right} / ${qList.length} (${Math.round((right / qList.length) * 100)}%)`;
+        }
+      }
+
+      checkQuizBtn.addEventListener("click", () => { quizSubmitted = true; renderQuiz(); });
+      resetQuizBtn.addEventListener("click", () => {
+        Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+        quizSubmitted = false;
+        quizScoreEl.textContent = "";
+        renderQuiz();
+      });
+
       const origApply = window.applyLanguage;
       window.applyLanguage = function(lang) {
         if (origApply) origApply(lang);
         const isZh = lang === "zh";
         document.getElementById("lesson-title").textContent = isZh ? cfg.zhTitle : cfg.enTitle;
         document.getElementById("lesson-sub").textContent = isZh ? cfg.zhSub : cfg.enSub;
+        document.getElementById("slides-eyebrow").textContent = isZh ? "课程讲义与附件" : "Lecture Slides & Handout";
+        document.getElementById("slides-heading").textContent = isZh ? `第 ${cfg.num} 课讲义幻灯片` : `Lesson ${cfg.num} Lecture Slides`;
+        document.getElementById("btn-upload-slide").textContent = isZh ? "📤 上传讲义 (.pdf / .pptx)" : "📤 Upload Slides (.pdf / .pptx)";
+        document.getElementById("btn-open-slide").textContent = isZh ? "⬇ 打开 / 下载讲义" : "⬇ Open / Download Slides";
+        
         if (video.textTracks && video.textTracks.length >= 2) {
           video.textTracks[0].mode = isZh ? "disabled" : "showing";
           video.textTracks[1].mode = isZh ? "showing" : "disabled";
         }
         renderPills();
+        renderQuiz();
         if (activeIdx !== null && !overlay.hidden) openCheckpoint(activeIdx);
       };
 
       if (window.initLab) initLab(cfg.id);
       if (window.initPythonLab) initPythonLab(cfg.id);
       if (window.applyLanguage) window.applyLanguage(window.currentLang || "en");
+      else renderQuiz();
     })(LESSON_CFG);
   </script>
+  <script src="../nav-shell.js"></script>
 </body>
 </html>

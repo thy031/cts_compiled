@@ -17,7 +17,7 @@
         <span data-i18n="brand">EDA CTS Capstone · Lessons 2–7</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite (index)</a>
+        <a href="../index.html" class="btn btn-green btn-sm" data-i18n="navMain">🏠 Main Suite </a>
         <a href="../toc.html" class="btn btn-amber btn-sm" data-i18n="navToc">📚 Table of Contents</a>
         <a href="../lesson_2/lesson02.html" data-nav="l2">L2</a>
         <a href="../lesson_3/lesson03.html" data-nav="l3">L3</a>
@@ -46,6 +46,24 @@
         <a class="btn btn-primary btn-sm" id="btn-live-tut" href="#" target="_blank" rel="noopener" data-i18n="openLiveTut">Live Tutorial ↗</a>
         <a class="btn btn-sm" id="btn-gh-repo" href="#" target="_blank" rel="noopener" data-i18n="openGithub">GitHub Repo ↗</a>
         <a class="btn btn-amber btn-sm" href="../toc.html" data-i18n="backToc">↑ Table of Contents</a>
+      </div>
+    </section>
+
+    <!-- LESSON SLIDES UPLOAD & DOWNLOAD SECTION -->
+    <section class="card" id="lesson-slides-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+        <div>
+          <span class="eyebrow" id="slides-eyebrow">Lecture Slides & Handout</span>
+          <h2 style="margin:0.15rem 0 0.25rem" id="slides-heading">Lesson Lecture Slides</h2>
+          <p style="margin:0;color:var(--soft);font-size:0.92rem" id="slides-status">
+            Default deck: <code>slides.pdf</code> — or upload a PDF / PPTX file to attach it to this lesson.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center">
+          <input type="file" id="slide-upload-input" accept=".pdf,.ppt,.pptx,.key" hidden />
+          <button type="button" class="btn btn-amber btn-sm" id="btn-upload-slide">📤 Upload Slides (.pdf / .pptx)</button>
+          <a class="btn btn-primary btn-sm" id="btn-open-slide" href="slides.pdf" target="_blank" rel="noopener">⬇ Open / Download Slides</a>
+        </div>
       </div>
     </section>
 
@@ -140,6 +158,18 @@
       </div>
     </section>
 
+    <!-- STANDALONE LESSON QUIZ -->
+    <section class="card" id="lesson-quiz-card">
+      <span class="eyebrow" id="quiz-eyebrow">Knowledge Check Quiz</span>
+      <h2 style="margin:0.15rem 0 0.85rem" id="quiz-heading">Lesson Practice Quiz</h2>
+      <div id="lesson-quiz-list" style="display:flex;flex-direction:column;gap:0.85rem"></div>
+      <div style="margin-top:0.95rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-check-quiz">Check All Answers</button>
+        <button type="button" class="btn btn-sm" id="btn-reset-quiz">↺ Reset Quiz</button>
+        <span id="lesson-quiz-score" style="font-weight:800;font-size:0.95rem"></span>
+      </div>
+    </section>
+
     <!-- IN-BROWSER PYTHON LAB -->
     <section class="card" id="python-lab">
       <span class="eyebrow" data-i18n="pyEyebrow">In-Browser Python Verification Lab</span>
@@ -206,6 +236,45 @@
         }
       ]
     };
+
+    const QUIZ_DATA = {
+      enTitle: "Lesson 5 Quiz · Method of Means & Medians",
+      zhTitle: "第 5 课测验 · 均值与中位数法 (MMM)",
+      en: [
+        { prompt: "1. In the Method of Means and Medians (MMM), what role does the MEDIAN play?", choices: ["It partitions the sorted sinks into two equal-sized subsets at each recursive cut", "It sets the physical coordinates of the clock generator PLL", "It calculates wire resistance"], answer: 0, explain: "The median splits the sink list by rank so left and right subtrees receive balanced sink counts." },
+        { prompt: "2. Where does MMM place the branch root node for a group of sinks?", choices: ["At the arithmetic mean (center of mass) of the sinks' (x, y) coordinates", "Always at the bottom-left corner (0, 0)", "At the farthest outlier sink"], answer: 0, explain: "Each subtree root is placed at the mean (average x, average y) of the sinks inside that subset." },
+        { prompt: "3. Why does MMM alternate cut axes (X cut, then Y cut, then X cut)?", choices: ["To recursively partition sinks across both horizontal and vertical 2D chip dimensions", "Because vertical wires cannot connect to horizontal wires", "To force all sinks onto a single row"], answer: 0, explain: "Alternating between X and Y cuts divides 2D regions into compact sub-boxes." }
+      ],
+      zh: [
+        { prompt: "1. 在均值与中位数法（MMM）中，“中位数（Median）”起什么作用？", choices: ["在每次递归切分时，将排序后的接收端划分为数量均衡的两个子集", "决定片上锁相环（PLL）的物理位置", "用于计算金属导线的单位电阻"], answer: 0, explain: "中位数按排序秩进行切分，确保左右子树包含均衡数量的接收端。" },
+        { prompt: "2. MMM 算法将每组接收端的分支根节点放置在哪里？", choices: ["该组接收端 (x, y) 坐标的算术平均值（质心）处", "始终放在芯片左下角 (0, 0)", "放在距离最远的孤立接收端处"], answer: 0, explain: "每棵子树的根节点都位于其所包含接收端集合的平均 x 与平均 y 坐标处。" },
+        { prompt: "3. 为什么 MMM 需要交替使用 X 轴和 Y 轴进行切分？", choices: ["为了在二维芯片的水平与垂直两个维度上均衡分割区域", "因为垂直导线无法与水平导线相连", "为了把所有接收端排列在同一行"], answer: 0, explain: "交替沿 X 轴和 Y 轴切分可将二维布局空间逐步划分为紧凑的子区域。" }
+      ]
+    };
+
+    /* ======================================================================
+       SLIDE UPLOAD & ATTACH HANDLER
+       ====================================================================== */
+    (function setupSlideUpload(cfg) {
+      const uploadBtn = document.getElementById("btn-upload-slide");
+      const fileInput = document.getElementById("slide-upload-input");
+      const openLink = document.getElementById("btn-open-slide");
+      const statusEl = document.getElementById("slides-status");
+      let blobUrl = null;
+
+      openLink.href = cfg.defaultSlidesHref || "slides.pdf";
+
+      uploadBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        blobUrl = URL.createObjectURL(file);
+        openLink.href = blobUrl;
+        openLink.setAttribute("download", file.name);
+        statusEl.innerHTML = `Attached slide deck: <strong>${file.name}</strong> (${Math.max(1, Math.round(file.size / 1024))} KB) — ready to open or download.`;
+      });
+    })(LESSON_CFG);
 
     /* ======================================================================
        SHARED PAGE HYDRATION & AUTO-PAUSE CHECKPOINT ENGINE
@@ -354,24 +423,101 @@
         if (stage.requestFullscreen) stage.requestFullscreen();
       });
 
+      /* Standalone Quiz State */
+      const quizAnswers = {};
+      let quizSubmitted = false;
+      const quizListEl = document.getElementById("lesson-quiz-list");
+      const quizScoreEl = document.getElementById("lesson-quiz-score");
+      const checkQuizBtn = document.getElementById("btn-check-quiz");
+      const resetQuizBtn = document.getElementById("btn-reset-quiz");
+
+      function renderQuiz() {
+        const isZh = (window.currentLang || "en") === "zh";
+        const qList = isZh ? QUIZ_DATA.zh : QUIZ_DATA.en;
+        document.getElementById("quiz-eyebrow").textContent = isZh ? "随堂知识测验" : "Knowledge Check Quiz";
+        document.getElementById("quiz-heading").textContent = isZh ? QUIZ_DATA.zhTitle : QUIZ_DATA.enTitle;
+        checkQuizBtn.textContent = isZh ? "提交并检查全部答案" : "Check All Answers";
+        resetQuizBtn.textContent = isZh ? "↺ 重置测验" : "↺ Reset Quiz";
+
+        quizListEl.innerHTML = qList.map((q, qi) => {
+          const picked = quizAnswers[qi];
+          const isOk = picked === q.answer;
+          return `
+            <div style="background:#F9FBFF;border:2px solid var(--line);border-radius:16px;padding:0.95rem 1.1rem">
+              <p style="font-weight:700;margin:0 0 0.6rem">${q.prompt}</p>
+              <div style="display:grid;gap:0.4rem">
+                ${q.choices.map((c, ci) => {
+                  let bg = "#fff", bd = "var(--line)", col = "var(--ink)";
+                  if (picked === ci && !quizSubmitted) {
+                    bg = "#EEF4FF";
+                    bd = "var(--blue)";
+                  } else if (quizSubmitted && picked === ci) {
+                    bg = isOk ? "#E7F9F0" : "#FFE9F0";
+                    bd = isOk ? "var(--green)" : "var(--pink)";
+                    col = isOk ? "#136B44" : "#9E1B4B";
+                  }
+                  return `<button type="button" data-qi="${qi}" data-ci="${ci}" style="text-align:left;padding:0.5rem 0.8rem;border-radius:12px;border:2px solid ${bd};background:${bg};color:${col};font-weight:600;cursor:pointer;font-family:inherit">${c}</button>`;
+                }).join("")}
+              </div>
+              ${quizSubmitted ? `
+                <div style="margin-top:0.55rem;padding:0.45rem 0.75rem;border-radius:10px;font-size:0.86rem;font-weight:700;background:${isOk ? "#D7F7E8" : "#FFE1EC"};color:${isOk ? "#136B44" : "#9E1B4B"}">
+                  ${isOk ? (isZh ? "✔ 回答正确！" : "✔ Correct! ") + q.explain : (picked !== undefined ? (isZh ? "✘ 回答有误，请重试。" : "✘ Not quite — try another option.") : (isZh ? "⚠ 请先选择一个选项。" : "⚠ Please select an option."))}
+                </div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        quizListEl.querySelectorAll("[data-ci]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            quizAnswers[Number(btn.dataset.qi)] = Number(btn.dataset.ci);
+            quizSubmitted = false;
+            quizScoreEl.textContent = "";
+            renderQuiz();
+          });
+        });
+
+        if (quizSubmitted) {
+          let right = 0;
+          qList.forEach((q, qi) => { if (quizAnswers[qi] === q.answer) right++; });
+          quizScoreEl.textContent = isZh
+            ? `测验得分：${right} / ${qList.length}（${Math.round((right / qList.length) * 100)}%）`
+            : `Score: ${right} / ${qList.length} (${Math.round((right / qList.length) * 100)}%)`;
+        }
+      }
+
+      checkQuizBtn.addEventListener("click", () => { quizSubmitted = true; renderQuiz(); });
+      resetQuizBtn.addEventListener("click", () => {
+        Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+        quizSubmitted = false;
+        quizScoreEl.textContent = "";
+        renderQuiz();
+      });
+
       const origApply = window.applyLanguage;
       window.applyLanguage = function(lang) {
         if (origApply) origApply(lang);
         const isZh = lang === "zh";
         document.getElementById("lesson-title").textContent = isZh ? cfg.zhTitle : cfg.enTitle;
         document.getElementById("lesson-sub").textContent = isZh ? cfg.zhSub : cfg.enSub;
+        document.getElementById("slides-eyebrow").textContent = isZh ? "课程讲义与附件" : "Lecture Slides & Handout";
+        document.getElementById("slides-heading").textContent = isZh ? `第 ${cfg.num} 课讲义幻灯片` : `Lesson ${cfg.num} Lecture Slides`;
+        document.getElementById("btn-upload-slide").textContent = isZh ? "📤 上传讲义 (.pdf / .pptx)" : "📤 Upload Slides (.pdf / .pptx)";
+        document.getElementById("btn-open-slide").textContent = isZh ? "⬇ 打开 / 下载讲义" : "⬇ Open / Download Slides";
         if (video.textTracks && video.textTracks.length >= 2) {
           video.textTracks[0].mode = isZh ? "disabled" : "showing";
           video.textTracks[1].mode = isZh ? "showing" : "disabled";
         }
         renderPills();
+        renderQuiz();
         if (activeIdx !== null && !overlay.hidden) openCheckpoint(activeIdx);
       };
 
       if (window.initLab) initLab(cfg.id);
       if (window.initPythonLab) initPythonLab(cfg.id);
       if (window.applyLanguage) window.applyLanguage(window.currentLang || "en");
+      else renderQuiz();
     })(LESSON_CFG);
   </script>
+  <script src="../nav-shell.js"></script>
 </body>
 </html>

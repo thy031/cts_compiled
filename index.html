@@ -21,7 +21,6 @@
       --purple: #9B5DFF;
       --shadow: 0 12px 30px rgba(31, 42, 90, 0.10);
       --r: 22px;
-      --sidebar-w: 295px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -31,141 +30,12 @@
       color: var(--ink);
       background: linear-gradient(180deg, #CBEBFF 0%, #EEF9FF 45%, #FFF7DC 100%);
       min-height: 100vh;
-      display: flex;
     }
     h1, h2, h3, h4 { font-family: 'Fredoka', system-ui, sans-serif; letter-spacing: -0.01em; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
 
-    /* Left Sticky Sidebar */
-    .sidebar {
-      width: var(--sidebar-w);
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-right: 3px solid var(--line);
-      height: 100vh;
-      position: sticky;
-      top: 0;
-      overflow-y: auto;
-      padding: 1.15rem 1rem 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      z-index: 40;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--ink);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-    .badge-star {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--pink), var(--amber));
-      color: #fff;
-      display: inline-grid;
-      place-items: center;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-    }
-    .lang-switch {
-      display: flex;
-      background: #EEF3FF;
-      padding: 3px;
-      border-radius: 999px;
-      width: 100%;
-    }
-    .lang-switch button {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      padding: 0.35rem 0.65rem;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--soft);
-      font-family: inherit;
-      font-size: 0.82rem;
-    }
-    .lang-switch button[aria-selected="true"] {
-      background: #fff;
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(31, 42, 90, 0.12);
-    }
-
-    .side-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--soft);
-      margin-top: 0.25rem;
-    }
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .side-link {
-      text-decoration: none;
-      color: var(--ink);
-      padding: 0.55rem 0.75rem;
-      border-radius: 14px;
-      border: 2px solid transparent;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 0.12rem;
-    }
-    .side-link:hover {
-      background: #F2F7FF;
-      border-color: var(--line);
-    }
-    .side-link.active {
-      background: #EEF4FF;
-      border-color: var(--blue);
-      box-shadow: 0 4px 12px rgba(61, 123, 255, 0.12);
-    }
-    .side-link-top {
-      font-weight: 800;
-      font-size: 0.84rem;
-      color: var(--blue);
-    }
-    .side-link-sub {
-      font-weight: 600;
-      font-size: 0.78rem;
-      color: var(--soft);
-    }
-    .side-sublinks {
-      padding-left: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      border-left: 2px solid var(--line);
-      margin-left: 0.5rem;
-    }
-    .side-sublinks a {
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--soft);
-      padding: 0.2rem 0.45rem;
-      border-radius: 8px;
-    }
-    .side-sublinks a:hover {
-      color: var(--ink);
-      background: #F4F8FF;
-    }
-
     /* Main Content Container */
     .content-wrap {
-      flex: 1;
-      min-width: 0;
       max-width: 1120px;
       margin: 0 auto;
       padding: 1.5rem 1.5rem 5rem;
@@ -298,16 +168,6 @@
     .lesson-title-link:hover {
       color: var(--blue);
       text-decoration: underline;
-    }
-    .lesson-file-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #E3EEFF;
-      color: var(--blue);
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      vertical-align: middle;
     }
 
     /* Buttons */
@@ -503,88 +363,18 @@
       border-color: #93C5FD;
       color: #fff;
     }
-
-    @media (max-width: 960px) {
-      body { flex-direction: column; }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        border-right: 0;
-        border-bottom: 3px solid var(--line);
-      }
-    }
   </style>
 </head>
 <body>
-  <!-- Sticky Left Navigation Sidebar -->
-  <aside class="sidebar" aria-label="Course Lessons Navigation">
-    <a class="brand" href="toc.html">
-      <span class="badge-star">★</span>
-      <span data-i18n="brand">EDA CTS Suite · L2–L7</span>
-    </a>
-
-    <div class="lang-switch" role="tablist" aria-label="Language Switch">
-      <button type="button" role="tab" data-ui-lang="en" aria-selected="true">English</button>
-      <button type="button" role="tab" data-ui-lang="zh" aria-selected="false">中文</button>
-    </div>
-
-    <a class="btn btn-primary btn-sm" href="toc.html" style="justify-content:center;width:100%" data-i18n="btnFullRepo">📚 Full GitHub Repo → toc.html</a>
-
-    <div class="side-label" data-i18n="sideCourseOverview">Course Overview</div>
-    <nav class="side-nav">
-      <a class="side-link active" href="#course-intro" data-nav-target="course-intro">
-        <span class="side-link-top" data-i18n="sideIntroTop">Introduction · Why CTS?</span>
-        <span class="side-link-sub" data-i18n="sideIntroSub">Clock Timing, Setup & Hold</span>
-      </a>
-      <a class="side-link" href="#compiled-overview-video" data-nav-target="compiled-overview-video">
-        <span class="side-link-top" data-i18n="sideVidTop">Compiled Overview Video</span>
-        <span class="side-link-sub" data-i18n="sideVidSub">CTS Course Synthesis (L2–L7)</span>
-      </a>
-
-      <div class="side-label" data-i18n="sideLessonsLabel">Course Lessons (2–7)</div>
-
-      <a class="side-link" href="#lesson-2" data-nav-target="lesson-2">
-        <span class="side-link-top" data-i18n="l2NavTop">Lesson 2</span>
-        <span class="side-link-sub" data-i18n="l2NavSub">Placement Sinks & Latency</span>
-      </a>
-      <div class="side-sublinks">
-        <a href="#lesson-2-media" data-i18n="subMedia">Interactive Walkthrough</a>
-        <a href="#lesson-2-lab" data-i18n="subLab">Interactive Grid Lab</a>
-      </div>
-
-      <a class="side-link" href="#lesson-3" data-nav-target="lesson-3">
-        <span class="side-link-top" data-i18n="l3NavTop">Lesson 3</span>
-        <span class="side-link-sub" data-i18n="l3NavSub">Steiner Hub & Skew (A=C)</span>
-      </a>
-      <a class="side-link" href="#lesson-4" data-nav-target="lesson-4">
-        <span class="side-link-top" data-i18n="l4NavTop">Lesson 4</span>
-        <span class="side-link-sub" data-i18n="l4NavSub">Recursive H-Tree Path</span>
-      </a>
-      <a class="side-link" href="#lesson-5" data-nav-target="lesson-5">
-        <span class="side-link-top" data-i18n="l5NavTop">Lesson 5</span>
-        <span class="side-link-sub" data-i18n="l5NavSub">Method of Means & Medians</span>
-      </a>
-      <a class="side-link" href="#lesson-6" data-nav-target="lesson-6">
-        <span class="side-link-top" data-i18n="l6NavTop">Lesson 6</span>
-        <span class="side-link-sub" data-i18n="l6NavSub">Zero-Skew Pairwise Merge</span>
-      </a>
-      <a class="side-link" href="#lesson-7" data-nav-target="lesson-7">
-        <span class="side-link-top" data-i18n="l7NavTop">Lesson 7</span>
-        <span class="side-link-sub" data-i18n="l7NavSub">Branch-Point Extraction</span>
-      </a>
-    </nav>
-  </aside>
-
-  <!-- Main Content -->
+  <!-- Main Content (Top Header & Slide-Out Menu injected automatically by nav-shell.js) -->
   <main class="content-wrap">
     <!-- Top Course Introduction Section -->
     <section class="hero" id="course-intro">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
-        <span class="eyebrow" style="margin-bottom:0" data-i18n="introEyebrow">EDA Physical Design · Clock Tree Synthesis (CTS)</span>
-        <a class="btn btn-ghost btn-sm" href="toc.html" data-i18n="btnFullRepo">📚 Full GitHub Repo → toc.html</a>
+      <span class="eyebrow" data-i18n="introEyebrow">EDA Physical Design · Clock Tree Synthesis (CTS)</span>
+      <h1 style="margin-top:0.35rem"><span data-i18n="introTitle1">Why </span><span class="grad-text" data-i18n="introTitleGrad">Clock Tree Synthesis</span><span data-i18n="introTitle2"> Matters</span></h1>
+      <div style="margin:0.65rem 0 1rem">
+        <a class="btn btn-primary btn-sm" href="toc.html" data-i18n="btnFullRepo">📚 Full GitHub Repo → toc.html</a>
       </div>
-      <h1 style="margin-top:0.55rem"><span data-i18n="introTitle1">Why </span><span class="grad-text" data-i18n="introTitleGrad">Clock Tree Synthesis</span><span data-i18n="introTitle2"> Matters</span></h1>
       <p class="lead" data-i18n-html="introLead">
         In modern synchronous digital chips, millions of flip-flops rely on a single periodic clock edge to capture and launch data in lockstep. Sitting directly between <strong>Cell Placement</strong> and <strong>Signal Routing</strong>, <strong>Clock Tree Synthesis (CTS)</strong> constructs a balanced distribution network from the clock root <code>CLK (6, 4)</code> to every sequential sink so the clock signal arrives simultaneously across the silicon die.
       </p>
@@ -658,22 +448,14 @@
   </main>
 
   <script>
+    window.currentLang = "en";
     let currentLang = "en";
 
     const UI = {
       en: {
         docTitle: "EDA CTS Capstone · Lessons 2–7 Interactive Suite",
-        brand: "EDA CTS Suite · L2–L7",
         btnFullRepo: "📚 Full GitHub Repo → toc.html",
         openStandalone: "Open lesson page & quiz →",
-        sideCourseOverview: "Course Overview",
-        sideIntroTop: "Introduction · Why CTS?",
-        sideIntroSub: "Clock Timing, Setup & Hold",
-        sideVidTop: "Compiled Overview Video",
-        sideVidSub: "CTS Course Synthesis (L2–L7)",
-        sideLessonsLabel: "Course Lessons (2–7)",
-        subMedia: "Interactive Walkthrough",
-        subLab: "Interactive Grid Lab",
         introEyebrow: "EDA Physical Design · Clock Tree Synthesis (CTS)",
         introTitle1: "Why ",
         introTitleGrad: "Clock Tree Synthesis",
@@ -718,17 +500,8 @@
       },
       zh: {
         docTitle: "EDA 时钟树综合 (CTS) · 第 2–7 课交互式实验套件",
-        brand: "EDA 时钟树套件 · 第 2–7 课",
         btnFullRepo: "📚 完整 GitHub 仓库目录 → toc.html",
         openStandalone: "打开独立课程与测验页 →",
-        sideCourseOverview: "课程总览",
-        sideIntroTop: "课程导论 · 为何需要 CTS？",
-        sideIntroSub: "时钟时序、建立与保持时间",
-        sideVidTop: "总览合成视频",
-        sideVidSub: "第 2–7 课知识串联总览",
-        sideLessonsLabel: "课程章节（第 2–7 课）",
-        subMedia: "交互式课程演练",
-        subLab: "12×8 交互拖拽实验",
         introEyebrow: "EDA 物理设计 · 时钟树综合 (CTS)",
         introTitle1: "为什么",
         introTitleGrad: "时钟树综合 (CTS)",
@@ -780,8 +553,6 @@
         mode: "l2",
         num: 2,
         en: {
-          navTop: "Lesson 2",
-          navSub: "Placement Sinks & Latency",
           eyebrow: "Lesson 2 · Placement Database & Manhattan Distance",
           title: "Lesson 2 · Placement Sinks, Direct Spokes & Skew Baseline",
           desc: "Extract register sink coordinates (A–F) from the placement database and measure direct Manhattan distance |Δx| + |Δy| from CLK (6, 4).",
@@ -795,8 +566,6 @@
           ]
         },
         zh: {
-          navTop: "第 2 课",
-          navSub: "布局接收端与曼哈顿延迟",
           eyebrow: "第 2 课 · 布局数据库与曼哈顿距离模型",
           title: "第 2 课 · 寄存器接收端提取、直连路径与偏斜基线",
           desc: "从布局数据库中提取寄存器接收端坐标（A–F），并计算从时钟源 CLK (6, 4) 出发的曼哈顿延迟 |Δx| + |Δy|。",
@@ -816,8 +585,6 @@
         mode: "l3",
         num: 3,
         en: {
-          navTop: "Lesson 3",
-          navSub: "Steiner Hub & Skew (A=C)",
           eyebrow: "Lesson 3 · Shared Steiner Hubs & Branch Equalization",
           title: "Lesson 3 · Steiner Hub Routing & Equalizing Branches A and C",
           desc: "Share a trunk wire from CLK (6, 4) to a draggable Steiner hub, then slide the hub downward from (3, 4) to (3, 3) so sinks A and C arrive simultaneously at 8.0.",
@@ -831,8 +598,6 @@
           ]
         },
         zh: {
-          navTop: "第 3 课",
-          navSub: "斯坦纳枢纽与分支平衡",
           eyebrow: "第 3 课 · 共享斯坦纳枢纽与分支等长调节",
           title: "第 3 课 · 斯坦纳枢纽布线与平衡接收端 A、C 延迟",
           desc: "从 CLK (6, 4) 引出共享主干至可拖动的斯坦纳枢纽，将枢纽从 (3, 4) 向下滑至 (3, 3)，使接收端 A 和 C 同时在 8.0 到达。",
@@ -852,8 +617,6 @@
         mode: "l4",
         num: 4,
         en: {
-          navTop: "Lesson 4",
-          navSub: "Recursive H-Tree Path",
           eyebrow: "Lesson 4 · Symmetric Recursive H-Tree Topology",
           title: "Lesson 4 · Recursive H-Tree Backbone & Quadrant Attachments",
           desc: "Construct a geometric H-tree on a W×H chip. Level 1 splits horizontally by W/4 and vertically by H/4 to reach four quadrant centers with identical backbone length.",
@@ -867,8 +630,6 @@
           ]
         },
         zh: {
-          navTop: "第 4 课",
-          navSub: "递归 H 树对称时钟路径",
           eyebrow: "第 4 课 · 几何对称递归 H 树拓扑",
           title: "第 4 课 · 递归 H 树主干与象限中心接入线",
           desc: "在 W×H 芯片上构建几何对称的 H 树。第 1 层沿水平方向走 W/4、垂直方向走 H/4，以完全相等的主干长度到达四个象限中心。",
@@ -888,8 +649,6 @@
         mode: "l5",
         num: 5,
         en: {
-          navTop: "Lesson 5",
-          navSub: "Method of Means & Medians",
           eyebrow: "Lesson 5 · Top-Down Geometric Bipartitioning (MMM)",
           title: "Lesson 5 · Method of Means & Medians (MMM)",
           desc: "Handle non-uniform sink distributions by sorting sinks along alternating axes, splitting at the median rank, and placing each subtree root at the center of mass (mean).",
@@ -903,8 +662,6 @@
           ]
         },
         zh: {
-          navTop: "第 5 课",
-          navSub: "均值与中位数法 (MMM)",
           eyebrow: "第 5 课 · 自顶向下几何二分法 (MMM)",
           title: "第 5 课 · 均值与中位数法（Method of Means & Medians）",
           desc: "针对非均匀分布的寄存器接收端，沿交替坐标轴按中位数秩划分集合，并将每棵子树的根节点放置在质心（算术平均坐标）处。",
@@ -924,8 +681,6 @@
         mode: "l6",
         num: 6,
         en: {
-          navTop: "Lesson 6",
-          navSub: "Zero-Skew Pairwise Merge",
           eyebrow: "Lesson 6 · Bottom-Up Deferred-Merge Embedding (DME)",
           title: "Lesson 6 · Zero-Skew Pairwise Merge & Tapping Point Formula",
           desc: "Merge two subtrees with internal delays d_A and d_B separated by Manhattan distance L by placing the parent tapping point at distance s = (L + d_B − d_A) / 2 from A.",
@@ -939,8 +694,6 @@
           ]
         },
         zh: {
-          navTop: "第 6 课",
-          navSub: "零偏斜成对合并 (ZST)",
           eyebrow: "第 6 课 · 自底向上延迟合并嵌入 (DME)",
           title: "第 6 课 · 零偏斜成对合并与抽头位置公式",
           desc: "给定两棵内部延迟分别为 d_A 和 d_B、曼哈顿距离为 L 的子树，将父合并抽头放置在距离 A 为 s = (L + d_B − d_A) / 2 处即可实现精确零偏斜。",
@@ -960,8 +713,6 @@
         mode: "l7",
         num: 7,
         en: {
-          navTop: "Lesson 7",
-          navSub: "Branch-Point Extraction",
           eyebrow: "Lesson 7 · Graph Topology & Degree Classification",
           title: "Lesson 7 · Clock Network Graph & Branch-Point Extraction (deg ≥ 3)",
           desc: "Represent the clock network as an undirected graph G = (V, E). Count incident edges per vertex in O(V + E) time to separate leaf pins (deg = 1), wire bends (deg = 2), and true branch points (deg ≥ 3).",
@@ -975,8 +726,6 @@
           ]
         },
         zh: {
-          navTop: "第 7 课",
-          navSub: "分支点提取与图度数统计",
           eyebrow: "第 7 课 · 时钟网络图拓扑与节点度数分类",
           title: "第 7 课 · 时钟树图模型与分支点提取（deg ≥ 3）",
           desc: "将时钟网络抽象为无向图 G = (V, E)。在 O(V + E) 时间内统计每个顶点的关联边数，区分叶节点（deg = 1）、导线拐角（deg = 2）与真实时钟分支点（deg ≥ 3）。",
@@ -1212,20 +961,19 @@
         return `
           <article id="${L.id}" class="lesson-block">
             <div class="lesson-header-banner">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap">
-                <span class="eyebrow blue" style="margin-bottom:0">${loc.eyebrow}</span>
-                <a class="btn btn-primary btn-sm" href="${L.href}">${u.openStandalone} <code>${L.href}</code></a>
-              </div>
-              <h2 style="margin-top:0.45rem">
-                <a class="lesson-title-link" href="${L.href}">
+              <span class="eyebrow blue" style="margin-bottom:0.35rem">${loc.eyebrow}</span>
+              <h2 style="margin:0.25rem 0 0.65rem">
+                <a class="lesson-title-link">
                   <span>${loc.title}</span>
-                  <span class="lesson-file-pill">${L.href} ↗</span>
                 </a>
               </h2>
+              <div style="margin:0 0 0.85rem;display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">
+                <a class="btn btn-primary btn-sm" href="${L.href}">${u.openStandalone} </a>
+              </div>
               <p class="lead" style="margin:0">${loc.desc}</p>
             </div>
 
-            <!-- Interactive Walkthrough Strip (Slides Upload Removed) -->
+            <!-- Interactive Walkthrough Strip -->
             <section class="card" id="${L.id}-media">
               <div class="video-box">
                 <div class="video-screen">
@@ -1483,15 +1231,13 @@
       });
     })();
 
-    function applyLanguage(lang) {
+    window.applyLanguage = function applyLanguage(lang) {
+      window.currentLang = lang;
       currentLang = lang;
       document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
       const u = UI[lang];
       document.title = u.docTitle;
 
-      document.querySelectorAll("[data-ui-lang]").forEach(b => {
-        b.setAttribute("aria-selected", String(b.dataset.uiLang === lang));
-      });
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (u[k]) el.textContent = u[k];
@@ -1509,25 +1255,10 @@
       }
 
       buildAllLessons();
-    }
-
-    document.querySelectorAll("[data-ui-lang]").forEach(btn => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.uiLang));
-    });
-
-    window.addEventListener("scroll", () => {
-      const ids = ["course-intro", "compiled-overview-video", ...LESSONS.map(l => l.id)];
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 160) current = id;
-      }
-      document.querySelectorAll("[data-nav-target]").forEach(a => {
-        a.classList.toggle("active", a.dataset.navTarget === current);
-      });
-    });
+    };
 
     buildAllLessons();
   </script>
+  <script src="nav-shell.js"></script>
 </body>
 </html>
